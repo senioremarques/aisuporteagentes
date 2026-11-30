@@ -1,0 +1,39 @@
+{
+  "caseId": "default",
+  "classificacao": "Contexto Insuficiente/Incorreto",
+  "confianca": "alto",
+  "necessidadeKcs": "nenhuma",
+  "identificacao": {
+    "ticketOriginal": "1422504",
+    "ticketCuradoria": "1422511",
+    "produto": "HCM",
+    "moduloOuAplicacao": "Gestao de Desempenho",
+    "tenantOuCliente": "Cliente exemplo",
+    "ambiente": "Producao",
+    "dataAnalise": "2026-09-22"
+  },
+  "secoes": {
+    "resumoExecutivo": "A resposta da Sara estava tecnicamente correta quanto ao conceito de metas minimas do ciclo de avaliacao, mas nao atendeu a demanda porque a consulta enviada omitiu o cenario real do cliente: a validacao ocorria na etapa de aprovacao, e nao no cadastro. O feedback negativo do avaliador atribuiu a falha a Sara, porem a causa provavel e contexto insuficiente na consulta.\n\nNao ha divergencia entre o comportamento do produto e a documentacao oficial. A orientacao correta ja existe na base, o que afasta a necessidade de novo artigo KCS.\n\nRecomenda-se orientar o avaliador sobre como enriquecer a consulta e revisar a classificacao do feedback.",
+    "comparacaoProblemaConsulta": "**Problema apresentado no ticket:** o cliente relatou que o sistema exigia numero minimo de metas na etapa de aprovacao do ciclo, impedindo o avanco.\n\n**Consulta enviada a Sara:** perguntou apenas \"como funciona o numero minimo de metas\", sem indicar a etapa nem a mensagem exibida.\n\n**Avaliacao do contexto:** Contexto insuficiente.\n\n**Analise:** a consulta preservou o conceito, mas omitiu a etapa (aprovacao) e a mensagem de bloqueio. Com isso, a Sara respondeu sobre o cadastro de metas, e nao sobre a validacao na aprovacao, que era o ponto real.",
+    "referencias": [
+      {
+        "titulo": "Configuracao de metas do ciclo de avaliacao",
+        "tipo": "Documentação oficial",
+        "linkOuArquivo": "https://documentacao.senior.com.br/hcm/metas-ciclo",
+        "efetivamenteConsultada": true,
+        "aderencia": "Aderente",
+        "observacao": "Documento cobre o comportamento esperado, inclusive a validacao na aprovacao."
+      }
+    ],
+    "causaProvavel": "**Fatos confirmados:** o produto valida o numero minimo de metas na aprovacao do ciclo, conforme documentacao oficial.\n\n**Evidencias:** documentacao aderente ao cenario; ausencia da etapa na consulta enviada.\n\n**Hipoteses:** o avaliador presumiu erro da Sara sem considerar o contexto omitido.\n\n**Lacunas:** nao ha lacuna que impeca a conclusao.\n\n**Causa provavel:** contexto insuficiente na consulta enviada a Sara, e nao falha cognitiva nem tecnica.",
+    "acaoRecomendada": "**Acao:** Orientar o avaliador sobre o uso da Sara e revisar o feedback.\n\n**Descricao:** explicar que a resposta estava correta para o contexto informado e que a inclusao da etapa e da mensagem levaria a uma resposta aderente.\n\n**Area responsavel:** Curadoria.\n\n**Dependencias:** nenhuma.",
+    "orientacaoAvaliador": "A resposta da Sara estava correta para o contexto informado na consulta. O ponto que faltou foi indicar que a validacao do numero minimo de metas ocorre na etapa de aprovacao do ciclo, alem da mensagem exibida. Ao incluir esses dois detalhes em uma nova consulta, a Sara tende a responder diretamente sobre a etapa de aprovacao. Sugerimos revisar a avaliacao negativa, pois a limitacao esteve no contexto enviado, nao na resposta.",
+    "novaConsultaSugerida": "No HCM, na Gestao de Desempenho, ao aprovar um ciclo de avaliacao aparece uma mensagem exigindo numero minimo de metas e o avanco fica bloqueado. Como configurar ou contornar essa validacao na etapa de aprovacao?",
+    "proximaValidacao": "Nenhuma validacao adicional e necessaria.",
+    "conclusaoFinal": "Causa principal: contexto insuficiente na consulta. Qualificacao recomendada: Contexto Insuficiente/Incorreto. Acao: orientar o avaliador e revisar o feedback. Limitacoes: nenhuma relevante. Nao ha necessidade de investigacao complementar nem de novo KCS."
+  },
+  "origem": {
+    "adaptador": "replay",
+    "observacao": "Parecer de exemplo para demonstracao do fluxo web."
+  }
+}

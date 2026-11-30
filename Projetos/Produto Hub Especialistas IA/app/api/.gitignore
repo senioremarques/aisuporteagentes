@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+*.log
+# Arquivos gerados na fila (mantem as pastas via .gitkeep)
+fila/pendentes/*.json
+fila/prontos/*.json
+fila/erros/*.json
+
+# Logs de execucao (gerados)
+logs/
+# Prints temporarios das analises e cache do OCR (gerados)
+tmp/
+# Dados de usuarios cadastrados (contem tokens hash)
+data/

@@ -1,0 +1,46 @@
+<section class="hero" aria-labelledby="home-titulo">
+  <div class="hero-texto">
+    <p class="eyebrow">Inteligência aplicada ao suporte</p>
+    <h1 id="home-titulo">Qual desafio vamos resolver hoje?</h1>
+    <p class="hero-desc">
+      Escolha um especialista para apoiar sua análise técnica, validar respostas e organizar o conhecimento.
+    </p>
+  </div>
+  <!-- Identidade Senior (decorativo): degrade oficial + simbolo oficial em branco. -->
+  <div class="hero-forma" aria-hidden="true">
+    <span class="f f1"></span>
+    <span class="f f4"></span>
+    <span class="marca-tile">
+      <img src="marca/senior-simbolo.svg" alt="" width="44" height="83" />
+    </span>
+  </div>
+</section>
+
+<section class="especialistas" aria-labelledby="esp-titulo">
+  <h2 id="esp-titulo" class="esp-titulo">Seus especialistas</h2>
+
+  @if (carregando()) {
+    <div class="estado" role="status">Carregando especialistas...</div>
+  }
+
+  @if (erro()) {
+    <div class="estado erro" role="alert">{{ erro() }}</div>
+  }
+
+  <ul class="grid">
+    @for (agente of agentes(); track agente.id) {
+      <li>
+        <app-specialist-card
+          [id]="agente.id"
+          [titulo]="agente.nome"
+          [descricao]="descricao(agente)"
+          [icone]="icone(agente)"
+          [cta]="cta(agente)"
+          [disponivel]="agente.disponivel"
+          [fase]="agente.fase"
+          (acionar)="abrir(agente)"
+        />
+      </li>
+    }
+  </ul>
+</section>

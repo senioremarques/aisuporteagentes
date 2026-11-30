@@ -1,0 +1,31 @@
+ 565  _Outros
+  11  Assinatura e Documentos
+  23  Astro (Design System)
+  20  Bibliotecas Go
+  35  Connect e Integracoes
+  65  Dados e Analytics
+   6  Documentacao
+ 124  Ferramentas e Utilitarios
+  18  HCM - Admissao e Onboarding
+  29  HCM - Carreira e Desempenho
+  21  HCM - Clima e Engajamento
+  45  HCM - Contratos e Cadastros
+  22  HCM - eSocial
+  70  HCM - Folha (Payroll)
+  69  HCM - Geral
+  11  HCM - Gestao de Pessoas - Fontes e Legado
+  27  HCM - Integracao e Replicacao
+  15  HCM - Offboarding
+  63  HCM - Ponto (Clocking)
+  20  HCM - Recrutamento e Selecao
+  15  HCM - Remuneracao
+  22  HCM - Treinamento (LMS)
+  70  IA e Agentes
+ 120  Infra e DevOps (IaC, K8s, Terraform)
+  20  LGPD e Seguranca
+ 125  Plataforma Senior X
+  25  Processamento e Batch - CF e Lambdas
+  44  Qualidade e Testes
+  11  Sara (KCS)
+  46  Senior Flow e BPM
+TOTAL_DIRETOS=1757  FRAGMENTOS_RESTANTES=0

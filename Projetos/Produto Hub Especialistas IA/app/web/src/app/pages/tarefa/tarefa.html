@@ -1,0 +1,297 @@
+<a routerLink="/" class="voltar">← Voltar ao Hub</a>
+
+<div class="titulo">
+  <h1>{{ tituloPagina() }}</h1>
+  <p class="sub">
+    Monta a tarefa do Azure a partir do ticket do Zendesk, no template do time. Nada é publicado:
+    você revisa o rascunho e copia (texto e prints juntos).
+  </p>
+</div>
+
+<!-- ===================== FORMULARIO ===================== -->
+@if (estado() === 'form') {
+  <div class="card">
+    <h3 class="section-title">1. Tipo da tarefa <span class="req">*</span></h3>
+    <div class="tipos" role="radiogroup" aria-label="Tipo da tarefa">
+      @for (t of tipos; track t.id) {
+        <label class="tipo" [class.ativo]="opcao() === t.id">
+          <input type="radio" name="tipo" [checked]="opcao() === t.id" (change)="escolherTipo(t.id)" />
+          <span class="tipo-nome">{{ t.nome }}</span>
+          <span class="tipo-desc">{{ t.descricao }}</span>
+        </label>
+      }
+    </div>
+
+    @if (opcao() === 'incidente-erro') {
+      <div class="campo">
+        <span id="subtipo-rotulo" class="rotulo-grupo">Escolha Incidente ou Erro <span class="req">*</span></span>
+        <div class="tipos subtipos" role="radiogroup" aria-labelledby="subtipo-rotulo" aria-describedby="subtipo-ajuda">
+          <label class="tipo" [class.ativo]="subtipo() === 'incidente'">
+            <input type="radio" name="subtipo" [checked]="subtipo() === 'incidente'" (change)="escolherSubtipo('incidente')" />
+            <span class="tipo-nome">Incidente</span>
+          </label>
+          <label class="tipo" [class.ativo]="subtipo() === 'erro'">
+            <input type="radio" name="subtipo" [checked]="subtipo() === 'erro'" (change)="escolherSubtipo('erro')" />
+            <span class="tipo-nome">Erro</span>
+          </label>
+        </div>
+        <small id="subtipo-ajuda" class="ajuda">Vira o campo "Tipo" da tarefa.</small>
+      </div>
+    }
+
+    @if (opcaoTipo(); as op) {
+      <p class="obrigatorios">
+        <strong>Obrigatórios para {{ op.nome }}:</strong> {{ op.obrigatorios.join(' · ') }}.
+        @if (temSimulacao()) {
+          Todos os campos são obrigatórios, exceto o arquivo .har.
+        } @else {
+          O agente procura cada um no ticket; o que não achar aparece em "O que falta".
+        }
+      </p>
+      @if (alertaObrigatorios(); as alerta) {
+        <div id="alerta-obrig" class="alerta-obrig" role="alert">{{ alerta }}</div>
+      }
+
+      <h3 class="section-title">2. Ticket e evidências</h3>
+      @if (op.id === 'servico') {
+        <p class="aviso" role="note">Serviço é tratado como exceção: justifique a necessidade.</p>
+      }
+      @if (temSimulacao()) {
+        <div class="dica-evidencias" role="note" aria-labelledby="dica-titulo">
+          <strong id="dica-titulo">O desenvolvimento (e a IA deles) analisa a tarefa pelas evidências. Inclua:</strong>
+          <ul>
+            <li><strong>Prints do F12</strong> (aba Rede) mostrando a primitiva/chamada acionada ao clicar no botão ou executar a ação, mesmo que ela não dê erro.</li>
+            <li><strong>Arquivo .har</strong>: F12 &gt; aba Rede &gt; reproduza a ação &gt; clique com o botão direito na lista &gt; "Salvar tudo como HAR". O Hub lê o arquivo sem IA e lista as chamadas, sem tokens nem valores.</li>
+            <li><strong>Logs (Kibana)</strong>: cole no relato o resultado da Consulta de Logs (serviço, primitiva, contextId, mensagem e horário).</li>
+          </ul>
+        </div>
+      }
+      <div class="grade">
+        <div class="campo">
+          <label for="ticket">Ticket do Zendesk (PDF exportado) @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
+          <input id="ticket" type="file" accept=".pdf,.txt,.md" [class.invalido]="falta('ticket')" [attr.aria-invalid]="falta('ticket')"
+                 (change)="onTicket($event)" aria-describedby="ticket-ajuda" />
+          @if (falta('ticket')) { <small class="msg-campo">Campo obrigatório.</small> }
+          @if (ticket()) {
+            <small class="arquivo-ok">{{ ticket()!.name }}</small>
+          }
+          <small id="ticket-ajuda" class="ajuda">O texto e os prints do ticket são lidos juntos.</small>
+        </div>
+        @if (tipo() !== 'documentacao') {
+          <div class="campo">
+            <label for="har">Arquivo .har do F12 (opcional)</label>
+            <input id="har" type="file" accept=".har,.json" (change)="onHar($event)" aria-describedby="har-ajuda" />
+            @if (har()) {
+              <small class="arquivo-ok">{{ har()!.name }}</small>
+            }
+            <small id="har-ajuda" class="ajuda">Até 40 MB. Headers, cookies e valores enviados não são usados.</small>
+          </div>
+        }
+      </div>
+      <div class="campo">
+        <label for="relato">@if (temSimulacao()) { Relato / contexto <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> } @else { Relato / contexto (opcional se anexar o ticket) }</label>
+        <textarea id="relato" class="txt" rows="4" maxlength="5000" [class.invalido]="falta('relato')" [attr.aria-invalid]="falta('relato')"
+                  [ngModel]="relato()" (ngModelChange)="relato.set($event)"
+                  placeholder="Cole o trecho do ticket, descreva o caso ou cole o resultado da Consulta de Logs."></textarea>
+        @if (falta('relato')) { <small class="msg-campo">Campo obrigatório.</small> }
+        <small class="ajuda" aria-live="polite">{{ relato().length }}/5000 caracteres</small>
+      </div>
+
+      <h3 class="section-title">3. Artefatos @if (!temSimulacao()) { (preencha o que já souber) }</h3>
+      <div class="grade">
+        @if (!ehServico()) {
+          <div class="campo">
+            <label for="amb">Ambiente @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
+            <select id="amb" class="txt" [class.invalido]="falta('ambiente')" [attr.aria-invalid]="falta('ambiente')"
+                    [ngModel]="ambiente()" (ngModelChange)="ambiente.set($event)">
+              @if (temSimulacao()) {
+                <option value="" disabled>Selecione</option>
+              } @else {
+                <option value="">(o agente busca no ticket)</option>
+              }
+              <option value="Produção">Produção</option>
+              <option value="Homologação">Homologação</option>
+            </select>
+            @if (falta('ambiente')) { <small class="msg-campo">Campo obrigatório.</small> }
+          </div>
+        }
+        <div class="campo">
+          <label for="ten">Tenant @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
+          <input id="ten" class="txt" maxlength="200" [class.invalido]="falta('tenant')" [attr.aria-invalid]="falta('tenant')"
+                 [ngModel]="tenant()" (ngModelChange)="tenant.set($event)" placeholder="ex.: acme.com.br" />
+          @if (falta('tenant')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+        <div class="campo">
+          <label for="cli">Cliente @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
+          <input id="cli" class="txt" maxlength="200" [class.invalido]="falta('clienteNome')" [attr.aria-invalid]="falta('clienteNome')"
+                 [ngModel]="clienteNome()" (ngModelChange)="clienteNome.set($event)"
+                 placeholder="ex.: TAXCO SERVICOS CONTABEIS S S /37319/" aria-describedby="cli-ajuda" />
+          @if (falta('clienteNome')) { <small class="msg-campo">Campo obrigatório.</small> }
+          <small id="cli-ajuda" class="ajuda">Como vem no campo "Nome do Cliente" do Zendesk (nome e código juntos).</small>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="ctx">Módulo (produto / módulo / tela) @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
+        <input id="ctx" class="txt" maxlength="200" [class.invalido]="falta('contexto')" [attr.aria-invalid]="falta('contexto')"
+               [ngModel]="contexto()" (ngModelChange)="contexto.set($event)"
+               placeholder="ex.: HCM / Gestão de Desempenho / Avaliação por competências" />
+        @if (falta('contexto')) { <small class="msg-campo">Campo obrigatório.</small> }
+      </div>
+      <div class="campo">
+        <label for="imp">{{ ehServico() ? 'Impacto ao cliente (operacional, legal, financeiro, negócio)' : 'Impacto no negócio' }} @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
+        <textarea id="imp" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('impacto')" [attr.aria-invalid]="falta('impacto')"
+                  [ngModel]="impacto()" (ngModelChange)="impacto.set($event)"
+                  [placeholder]="ehServico() ? 'O que acontece se a solicitação não for atendida? Operacional, legal, financeiro ou de negócio.' : 'Quantos usuários ou quais operações são afetadas? O trabalho está impedido?'"></textarea>
+        @if (falta('impacto')) { <small class="msg-campo">Campo obrigatório.</small> }
+      </div>
+      @if (temSimulacao()) {
+        <div class="campo">
+          <label for="cto">Existe contorno temporário? (texto curto) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+          <textarea id="cto" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('contorno')" [attr.aria-invalid]="falta('contorno')"
+                    [ngModel]="contorno()" (ngModelChange)="contorno.set($event)"
+                    placeholder="ex.: Não existe. / Sim: o cliente lança manualmente pela tela X."></textarea>
+          @if (falta('contorno')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+      }
+
+      @if (tipo() === 'documentacao') {
+        <div class="campo">
+          <label for="pag">Página da documentação (se houver)</label>
+          <input id="pag" class="txt" maxlength="500" [ngModel]="paginaDocumentacao()" (ngModelChange)="paginaDocumentacao.set($event)"
+                 placeholder="https://documentacao.senior.com.br/..." />
+        </div>
+      }
+
+      @if (temSimulacao()) {
+        <div class="campo simulacao">
+          <label for="sim">Simulação interna (descreva do seu jeito) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+          <small id="sim-ajuda" class="ajuda">
+            O agente separa em ambiente, passos, resultado, etapa em que parou, o que foi validado e o que falta testar.
+            Fica separada dos passos do cliente. Nunca informe senha.
+          </small>
+          <textarea id="sim" class="txt" rows="4" maxlength="5000" [class.invalido]="falta('simulacao')" [attr.aria-invalid]="falta('simulacao')"
+                    [ngModel]="simulacao()" (ngModelChange)="simulacao.set($event)"
+                    aria-describedby="sim-ajuda"
+                    placeholder="ex.: Simulei na base interna 9.1 com o usuário rh.teste: acessei Férias > Programação, informei 10 dias de abono e salvei. Deu o mesmo erro. Sem abono grava normal; falta testar com menos dias."></textarea>
+          @if (falta('simulacao')) { <small class="msg-campo">Campo obrigatório.</small> }
+          <label for="teni">Tenant interno da simulação <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+          <input id="teni" class="txt" maxlength="200" [class.invalido]="falta('tenantInterno')" [attr.aria-invalid]="falta('tenantInterno')"
+                 [ngModel]="tenantInterno()" (ngModelChange)="tenantInterno.set($event)"
+                 placeholder="ex.: teste.local" />
+          @if (falta('tenantInterno')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+      }
+
+<h3 class="section-title">4. Prints @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório, ao menos 1)</span> }</h3>
+      <app-imagens-caso [(imagens)]="imagens" [(enviar)]="enviarImagens" />
+      @if (falta('imagens')) { <small class="msg-campo">Campo obrigatório: anexe ao menos 1 print.</small> }
+
+      <div class="acoes">
+        <button class="btn btn-primary" [disabled]="!podeGerar()" (click)="gerar()">
+          {{ rascunho() ? 'Gerar de novo' : 'Gerar rascunho' }}
+        </button>
+        @if (rascunho()) {
+          <button class="btn btn-tertiary" (click)="estado.set('rascunho')">Voltar ao rascunho</button>
+        }
+        @if (temSimulacao()) {
+          <span class="ajuda">Preencha todos os campos obrigatórios (exceto o .har).</span>
+        } @else if (!podeGerar()) {
+          <span class="ajuda">Anexe o ticket, escreva o relato, envie prints ou o arquivo .har.</span>
+        }
+      </div>
+    }
+
+    @if (erro()) {
+      <div class="erro-box" role="alert">{{ erro() }}</div>
+    }
+  </div>
+}
+
+<!-- ===================== PROCESSANDO ===================== -->
+@if (estado() === 'processando') {
+  <div class="card processando" role="status">
+    <div class="spinner"></div>
+    <div>
+      @if (fila()?.situacao === 'fila') {
+        <strong>⏳ Na fila: posição {{ fila()!.posicao }}</strong>
+        <p class="sub">{{ fila()!.rodando }} de {{ fila()!.vagas }} vagas em uso. O rascunho começa sozinho quando abrir uma vaga — não precisa reenviar.</p>
+      } @else {
+        <strong>Montando o rascunho...</strong>
+        <p class="sub">Lendo o ticket, os prints e o .har. Leva cerca de 1 a 2 minutos.</p>
+      }
+    </div>
+  </div>
+}
+
+<!-- ===================== RASCUNHO ===================== -->
+@if (estado() === 'rascunho' && rascunho(); as r) {
+  <div class="card topo">
+    <div class="chips">
+      <span class="chip chip-tipo">{{ r.tipoRotulo }}</span>
+      <span class="chip score" [class]="'chip score ' + classeScore(r.score)">Nota {{ r.score }}/100</span>
+      @if (r.pendencias.length === 0) {
+        <span class="chip ok">Completo</span>
+      } @else {
+        <span class="chip pend">{{ r.pendencias.length }} pendência(s){{ pendenciasObrigatorias(r) ? ' · obrigatórias: ' + pendenciasObrigatorias(r) : '' }}</span>
+      }
+    </div>
+
+    <!-- Botao principal: sempre liberado (pedido do Evan/Rodrigo, 10/11) -->
+    <div class="copiar-destaque">
+      <button class="btn btn-primary btn-copiar" (click)="copiarTarefa()" aria-describedby="copiar-ajuda">
+        @switch (copiado()) {
+          @case ('tarefa') { ✔ Copiado! Cole na descrição da tarefa no Azure }
+          @case ('tarefa-incompleta') { ✔ Copiado (com pendências) }
+          @default { 📋 Revisar e copiar (texto + prints) }
+        }
+      </button>
+      <small id="copiar-ajuda" class="ajuda">
+        Revise o preview abaixo. O botão copia o texto e os prints na ordem; é só colar (Ctrl+V) no Azure.
+      </small>
+    </div>
+    @if (copiado() === 'falha') {
+      <small class="aviso" role="status">Não foi possível copiar automaticamente. Selecione o preview e copie com Ctrl+C.</small>
+    }
+
+    @if (r.perguntas.length) {
+      <div class="o-que-falta" role="note" aria-labelledby="falta-titulo">
+        <strong id="falta-titulo">O que falta (você pode copiar mesmo assim):</strong>
+        <ul class="notranslate" translate="no">
+          @for (p of r.perguntas; track $index) { <li>{{ p }}</li> }
+        </ul>
+        <small class="ajuda">Para completar: clique em "Ajustar campos e gerar de novo", preencha e gere outra vez.</small>
+      </div>
+    }
+
+    <div class="export">
+      <button class="btn btn-secondary mini" (click)="ajustarCampos()">Ajustar campos e gerar de novo</button>
+      <button class="btn btn-tertiary mini" (click)="verScore.set(!verScore())">
+        {{ verScore() ? 'Ocultar nota' : 'Como a nota foi calculada' }}
+      </button>
+      <button class="btn btn-tertiary mini" (click)="novaTarefa()">Nova tarefa</button>
+    </div>
+    @if (verScore()) {
+      <table class="score-tabela">
+        <caption>Nota calculada pelo Hub (referência; não bloqueia a cópia)</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Pontos</th></tr></thead>
+        <tbody>
+          @for (i of r.detalheScore; track i.item) {
+            <tr [class.zerado]="i.pontos < i.maximo"><td>{{ i.item }}</td><td>{{ i.pontos }} / {{ i.maximo }}</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+    @for (a of r.avisos; track a) {
+      <small class="aviso">{{ a }}</small>
+    }
+    @if (erro()) {
+      <div class="erro-box" role="alert">{{ erro() }}</div>
+    }
+  </div>
+
+  <!-- Preview no template, com os prints no lugar (protegido contra tradutor do navegador) -->
+  <div class="card preview notranslate" translate="no" lang="pt-BR">
+    <h3 class="section-title">Preview da tarefa</h3>
+    <div class="doc" [innerHTML]="previewHtml()"></div>
+  </div>
+}

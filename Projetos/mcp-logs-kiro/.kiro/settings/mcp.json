@@ -1,0 +1,54 @@
+{
+    "mcpServers": {
+        "logs-platform": {
+            "command": "python",
+            "args": [
+                "c:\\Users\\evan.marques\\Desktop\\Workstation\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+                "--env",
+                "production_platform"
+            ],
+            "env": {
+                "PYTHONIOENCODING": "utf-8"
+            },
+            "disabled": false,
+            "autoApprove": [
+                "search_logs",
+                "get_full_log_details",
+                "analyze_patterns",
+                "health_check",
+                "compare_periods",
+                "discover_services_structure"
+            ]
+        },
+        "logs-legacy": {
+            "command": "python",
+            "args": [
+                "c:\\Users\\evan.marques\\Desktop\\Workstation\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+                "--env",
+                "production_legacy"
+            ],
+            "env": {
+                "PYTHONIOENCODING": "utf-8"
+            },
+            "disabled": false,
+            "autoApprove": [
+                "search_logs",
+                "get_full_log_details",
+                "analyze_patterns",
+                "health_check",
+                "compare_periods",
+                "discover_services_structure"
+            ]
+        },
+        "angular-cli": {
+            "command": "npx",
+            "args": ["-y", "@angular/cli", "mcp"],
+            "disabled": false
+        },
+        "primeng": {
+            "command": "npx",
+            "args": ["-y", "@primeng/mcp"],
+            "disabled": false
+        }
+    }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "investigador-logs-extracao",
+  "description": "Etapa 1 do Investigador de Logs: busca e extrai SOMENTE os logs (sem codigo). So os MCPs de logs, para subir rapido e nunca travar.",
+  "prompt": "file://../../Produto Hub Especialistas IA/Agentes/Investigador Logs/investigador-logs.md",
+  "mcpServers": {
+    "logs-platform": {
+      "command": "C:\\Program Files\\Python314\\python.exe",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_platform",
+        "--tool-prefix",
+        "platform_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "logs-legacy": {
+      "command": "C:\\Program Files\\Python314\\python.exe",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_legacy",
+        "--tool-prefix",
+        "legacy_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  },
+  "tools": [
+    "@logs-legacy",
+    "@logs-platform",
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch"
+  ],
+  "allowedTools": [
+    "@logs-platform",
+    "@logs-legacy",
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch"
+  ]
+}

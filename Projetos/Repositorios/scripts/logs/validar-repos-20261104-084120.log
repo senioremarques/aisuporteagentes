@@ -1,0 +1,3 @@
+﻿2026-11-04 08:41:22 [INFO] Inicio. Entradas=1 DryRun=True Limite=5 Destino=C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositorios\Gestao de pessoas HCM X
+2026-11-04 08:41:22 [INFO] snr-seniorflow-mobilidade-module -> JA EXISTE em C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositorios\Plataforma Senior X\snr-seniorflow-mobilidade-module. A falha foi de indexacao/busca, nao de clone.
+2026-11-04 08:41:22 [INFO] Fim. Clonados=0 Resolvidos=1. Log: C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositorios\scripts\logs\validar-repos-20261104-084120.log

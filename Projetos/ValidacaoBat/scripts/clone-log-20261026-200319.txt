@@ -1,0 +1,2 @@
+snr-hcm-frontend : erro update
+snr-d2j : erro clone

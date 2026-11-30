@@ -1,0 +1,237 @@
+<a routerLink="/" class="voltar">← Voltar ao Hub</a>
+
+<div class="titulo">
+  <h1>{{ agente()?.nome || 'Especialista' }}</h1>
+  <p class="sub">{{ agente()?.descricao }}</p>
+</div>
+
+<!-- ===================== FORMULARIO ===================== -->
+@if (estado() === 'form') {
+  <div class="card">
+    @if (ehLogs()) {
+        <div class="campo">
+          <label>Fonte de log</label>
+          <div class="radios">
+            <label class="rad">
+              <input type="radio" name="fonte" [checked]="fonte() === 'opensearch'" (change)="setFonte('opensearch')" />
+              OpenSearch — Plataforma (campo <code>log</code>, contextId)
+            </label>
+            <label class="rad">
+              <input type="radio" name="fonte" [checked]="fonte() === 'elastic'" (change)="setFonte('elastic')" />
+              ElasticSearch — Legado HCM (campo <code>message</code>, requestId)
+            </label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="idx">Index pattern</label>
+          <select id="idx" class="txt" [ngModel]="indexPattern()" (ngModelChange)="indexPattern.set($event)">
+            <option value="">(padrao) {{ indexDisponiveis()[0] }}</option>
+            @for (ip of indexDisponiveis(); track ip) {
+              <option [value]="ip">{{ ip }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Modo de busca</label>
+          <div class="radios">
+            <label class="rad">
+              <input type="radio" name="modo" [checked]="modo() === 'id'" (change)="modo.set('id')" />
+              Por ID de correlacao ({{ idLabel() }})
+            </label>
+            <label class="rad">
+              <input type="radio" name="modo" [checked]="modo() === 'lucene'" (change)="modo.set('lucene')" />
+              Por tenant + mensagem (Lucene)
+            </label>
+          </div>
+        </div>
+
+        @if (modo() === 'id') {
+          <div class="campo">
+            <label for="corr">{{ idLabel() }} <span class="req">*</span></label>
+            <input id="corr" class="txt" [ngModel]="correlationId()" (ngModelChange)="correlationId.set($event)"
+                   placeholder="ex.: 3215e33f-11f6-4e5c-b404-dc6685984558" />
+          </div>
+        } @else {
+          <div class="campo">
+            <label for="msg">Mensagem de erro <span class="req">*</span></label>
+            <input id="msg" class="txt" [ngModel]="mensagemErro()" (ngModelChange)="mensagemErro.set($event)"
+                   placeholder="ex.: NullPointerException" />
+            <small class="ajuda">Busca no campo <code>{{ campoMensagem() }}</code> com curinga.</small>
+          </div>
+        }
+
+        <div class="campo">
+          <label for="tenant">Tenant (recomendado)</label>
+          <input id="tenant" class="txt" [ngModel]="tenant()" (ngModelChange)="tenant.set($event)" placeholder="ex.: acme" />
+        </div>
+
+        <div class="campo">
+          <label for="periodo">Periodo</label>
+          <input id="periodo" class="txt" [ngModel]="periodo()" (ngModelChange)="periodo.set($event)" placeholder="now-24h" />
+        </div>
+    } @else {
+      <!-- ---------------- Agentes de consulta (codigo, doc, KCS, codigo x doc) ---------------- -->
+      <div class="campo">
+        <label for="perg">Pergunta ou assunto <span class="req">*</span></label>
+        <textarea id="perg" class="txt" rows="4" [ngModel]="pergunta()" (ngModelChange)="pergunta.set($event)"
+                  placeholder="ex.: O que a rotina de fechamento do ciclo faz quando o colaborador foi transferido?"></textarea>
+        <small class="ajuda">Informe a pergunta, anexe o ticket ou envie prints (ao menos um).</small>
+      </div>
+      <div class="campo">
+        <label for="prod">Produto / módulo (se souber)</label>
+        <input id="prod" class="txt" [ngModel]="produtoModulo()" (ngModelChange)="produtoModulo.set($event)"
+               placeholder="ex.: HCM / Gestão de Desempenho" />
+      </div>
+      <div class="campo">
+        <label for="ticket">Anexar ticket (opcional)</label>
+        <input id="ticket" type="file" accept=".txt,.md,.pdf,.png,.jpg,.jpeg" (change)="onTicket($event)"
+               aria-describedby="ticket-ajuda" />
+        @if (ticket()) {
+          <small class="arquivo-ok">{{ ticket()!.name }}</small>
+        }
+        <small id="ticket-ajuda" class="ajuda">
+          PDF exportado do Zendesk: o texto e os prints do ticket são lidos juntos, e cada print fica
+          marcado no ponto da conversa em que aparece.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label>Fontes de análise</label>
+        <div class="configs">
+          @for (f of todasFontes; track f) {
+            @if (fonteVisivel(f)) {
+              <label class="chk">
+                <input type="checkbox" [checked]="fontesSel()[f]" [disabled]="fonteFixa(f)"
+                       (change)="alternarFonte(f, $any($event.target).checked)" />
+                {{ rotuloFonte[f] }}{{ fonteFixa(f) ? ' (principal)' : '' }}
+              </label>
+            }
+          }
+        </div>
+        @if (fontesSel().kcs) {
+          <small class="ajuda">A base KCS usa a pasta local de artigos e páginas públicas; sem acesso ao Zendesk.</small>
+        }
+        @if (ehConsultaProduto() && !temFonte()) {
+          <small class="ajuda" style="color:#D94444">Selecione ao menos uma fonte para liberar a análise.</small>
+        }
+      </div>
+
+      @if (mostraPaginaDoc()) {
+        <div class="campo">
+          <label for="pagdoc">Página da documentação (se souber)</label>
+          <input id="pagdoc" class="txt" [ngModel]="paginaDoc()" (ngModelChange)="paginaDoc.set($event)"
+                 placeholder="https://documentacao.senior.com.br/..." />
+        </div>
+      }
+
+      @if (mostraOpcoesKcs()) {
+        <div class="campo">
+          <label>Resultado</label>
+          <div class="radios">
+            <label class="rad">
+              <input type="radio" name="acaoKcs" [checked]="acaoKcs() === 'verificar'" (change)="acaoKcs.set('verificar')" />
+              Verificar se existe artigo
+            </label>
+            <label class="rad">
+              <input type="radio" name="acaoKcs" [checked]="acaoKcs() === 'verificar_gerar'" (change)="acaoKcs.set('verificar_gerar')" />
+              Verificar e gerar rascunho se necessário
+            </label>
+          </div>
+        </div>
+        @if (acaoKcs() === 'verificar_gerar') {
+          <div class="campo">
+            <label>Tipo de artigo</label>
+            <div class="radios">
+              <label class="rad">
+                <input type="radio" name="tipoKcs" [checked]="tipoKcs() === 'auto'" (change)="tipoKcs.set('auto')" />
+                Automático
+              </label>
+              <label class="rad">
+                <input type="radio" name="tipoKcs" [checked]="tipoKcs() === 'duvida'" (change)="tipoKcs.set('duvida')" />
+                Dúvida
+              </label>
+              <label class="rad">
+                <input type="radio" name="tipoKcs" [checked]="tipoKcs() === 'incidente'" (change)="tipoKcs.set('incidente')" />
+                Incidente
+              </label>
+            </div>
+          </div>
+        }
+      }
+    }
+
+    <!-- Prints do caso (comum a todos) -->
+    <app-imagens-caso [(imagens)]="imagens" [(enviar)]="enviarImagens" />
+
+    <!-- Dicas do analista (comum a todos) -->
+    <div class="campo">
+      <label for="pontos">Pontos que a resposta precisa cobrir (opcional)</label>
+      <textarea id="pontos" class="txt" rows="2" maxlength="2000" [ngModel]="pontos()" (ngModelChange)="pontos.set($event)"
+                aria-describedby="pontos-ajuda"
+                placeholder="ex.: diferença entre os dois valores; qual parâmetro do cadastro controla; se está documentado"></textarea>
+      <small id="pontos-ajuda" class="ajuda">
+        Direciona a análise para o que importa no caso. Use termos da tela ou da mensagem de erro, entre aspas
+        quando forem textos exatos: o Hub também os procura no código antes da análise.
+      </small>
+    </div>
+
+    <!-- Observacoes (comum a todos) -->
+    <div class="campo">
+      <label for="obs">Observacoes (opcional)</label>
+      <textarea id="obs" class="txt" rows="2" [ngModel]="observacoes()" (ngModelChange)="observacoes.set($event)"></textarea>
+    </div>
+
+    <div class="acoes">
+      <button class="btn btn-primary" [disabled]="!podeAnalisar()" (click)="analisar()">Analisar</button>
+    </div>
+
+    @if (erro()) {
+      <div class="erro-box">{{ erro() }}</div>
+    }
+  </div>
+}
+
+<!-- ===================== PROCESSANDO ===================== -->
+@if (estado() === 'processando') {
+  <div class="card processando">
+    <div class="spinner"></div>
+    <div>
+      <strong>Analisando...</strong>
+      <p class="sub">O especialista esta consultando as fontes. Isso pode levar alguns instantes.</p>
+    </div>
+  </div>
+}
+
+<!-- ===================== RESULTADO ===================== -->
+@if (estado() === 'resultado') {
+  <div class="card resultado-topo">
+    <div class="chips">
+      @if (caseIdAtual()) { <span class="chip chip-id">Caso {{ caseIdAtual() }}</span> }
+      @if (explicativa()) { <span class="chip chip-id" title="Seu perfil recebe a explicação sem trechos de código">Resposta explicativa (sem código)</span> }
+      <span class="chip chip-classe">{{ agente()?.nome }}</span>
+    </div>
+    <div class="export">
+      <button class="btn btn-tertiary mini" (click)="copiar()">{{ copiado() ? 'Copiado!' : 'Copiar' }}</button>
+      <button class="btn btn-tertiary mini" (click)="baixar()">Baixar .md</button>
+      <button class="btn btn-secondary mini" (click)="novaAnalise()">Nova analise</button>
+    </div>
+  </div>
+
+  @for (secao of secoes(); track $index) {
+    <div class="card bloco">
+      @if (secao.titulo) {
+        <button type="button" class="bloco-head" (click)="toggleSecao($index)">
+          <span>{{ secao.titulo }}</span>
+          <span class="chevron">{{ abertos()[$index] ? '▲' : '▼' }}</span>
+        </button>
+        @if (abertos()[$index]) {
+          <div class="bloco-body" [innerHTML]="secao.html"></div>
+        }
+      } @else {
+        <div class="bloco-body sem-titulo" [innerHTML]="secao.html"></div>
+      }
+    </div>
+  }
+}

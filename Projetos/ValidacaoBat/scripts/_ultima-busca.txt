@@ -1,0 +1,7 @@
+snr-gestao-ponto-calendar
+snr-gestao-ponto-documentacao
+snr-gestao-ponto-frontend
+snr-gestao-ponto-g6
+snr-gestao-ponto-g7
+snr-gestao-ponto-nova-interface-testes
+snr-gestao-ponto-package

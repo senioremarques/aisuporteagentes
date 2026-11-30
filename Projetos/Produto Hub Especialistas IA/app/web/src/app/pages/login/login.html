@@ -1,0 +1,56 @@
+<div class="auth-wrap">
+  <div class="auth-card card">
+    <h1>Entrar</h1>
+    <p class="sub">Acesse o Hub de Especialistas IA.</p>
+
+    @if (aviso()) {
+      <div class="aviso">{{ aviso() }}</div>
+    }
+
+    <div class="campo">
+      <label class="label-bold" for="login-email">Email</label>
+      <input id="login-email" type="email" class="txt" [ngModel]="email()" (ngModelChange)="email.set($event)"
+        [disabled]="trocando()" (keyup.enter)="entrar()" />
+    </div>
+    <div class="campo">
+      <label class="label-bold" for="login-senha">{{ trocando() ? 'Senha temporária (atual)' : 'Senha' }}</label>
+      <input id="login-senha" type="password" class="txt" [ngModel]="senha()" (ngModelChange)="senha.set($event)"
+        [disabled]="trocando()" (keyup.enter)="entrar()" />
+    </div>
+
+    @if (trocando()) {
+      <div class="campo">
+        <label class="label-bold" for="login-nova">Nova senha</label>
+        <input id="login-nova" type="password" class="txt" autocomplete="new-password"
+          [ngModel]="novaSenha()" (ngModelChange)="novaSenha.set($event)" />
+      </div>
+      <div class="campo">
+        <label class="label-bold" for="login-confirma">Confirmar nova senha</label>
+        <input id="login-confirma" type="password" class="txt" autocomplete="new-password"
+          [ngModel]="confirmaSenha()" (ngModelChange)="confirmaSenha.set($event)"
+          (keyup.enter)="trocarSenha()" />
+      </div>
+    }
+
+    @if (erro()) { <p class="erro-msg">{{ erro() }}</p> }
+
+    @if (trocando()) {
+      <button class="btn btn-primary full" [disabled]="carregando()" (click)="trocarSenha()">
+        {{ carregando() ? 'Salvando...' : 'Definir nova senha e entrar' }}
+      </button>
+    } @else {
+      <button class="btn btn-primary full" [disabled]="carregando()" (click)="entrar()">
+        {{ carregando() ? 'Entrando...' : 'Entrar' }}
+      </button>
+      <p class="rodape">Esqueceu a senha? Solicite a redefinição ao administrador do Hub.</p>
+    }
+
+    <p class="rodape">
+      Nao tem cadastro?
+      <a routerLink="/cadastro">Criar conta</a>
+    </p>
+    <p class="rodape admin-link">
+      <a routerLink="/admin-usuarios">Sou administrador</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+{
+  "name": "criador-tarefas",
+  "description": "Monta o rascunho da tarefa do Azure a partir do ticket do Zendesk (template do time). Somente leitura; nao publica nada.",
+  "prompt": "file://C:/Users/Evan.Marques/Desktop/Workspace/Projetos/Produto Hub Especialistas IA/Agentes/Criador Tarefas/criador-tarefas.md",
+  "tools": [
+    "fs_read"
+  ],
+  "allowedTools": [
+    "fs_read"
+  ],
+  "toolsSettings": {
+    "read": {
+      "deniedPaths": [
+        ".env",
+        "**/.env",
+        "**/secrets/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.angular/**",
+        "**/target/**",
+        "**/coverage/**"
+      ]
+    }
+  }
+}

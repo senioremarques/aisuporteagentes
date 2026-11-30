@@ -1,0 +1,366 @@
+.voltar {
+  display: inline-block;
+  margin-bottom: var(--space-default);
+  font-size: 14px;
+}
+.titulo {
+  margin-bottom: var(--space-xmedium);
+}
+.sub {
+  color: var(--gray-70);
+  margin-top: var(--space-xxsmall);
+}
+.section-title {
+  margin: var(--space-big) 0 var(--space-default);
+}
+.card > .section-title:first-child {
+  margin-top: 0;
+}
+.req {
+  color: var(--red);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.msg-campo {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+}
+.txt.invalido,
+input[type='file'].invalido {
+  border-color: var(--red);
+}
+.alerta-obrig {
+  margin: 0 0 var(--space-medium);
+  padding: var(--space-small) var(--space-default);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  border: 1px solid var(--red);
+  border-radius: var(--radius-medium);
+  color: var(--red);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- tipo ---------- */
+.tipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-small);
+}
+.tipo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxsmall);
+  padding: var(--space-default);
+  border: 1px solid var(--gray-30);
+  border-radius: var(--radius-big);
+  cursor: pointer;
+  background: var(--gray-0);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.tipo:hover {
+  border-color: var(--primary);
+}
+.tipo:focus-within {
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.25);
+}
+.tipo.ativo {
+  border-color: var(--primary);
+  background: rgba(91, 155, 213, 0.08);
+}
+.tipo input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.tipo-nome {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--gray-100);
+}
+.tipo-desc {
+  font-size: 12px;
+  color: var(--gray-70);
+}
+.obrigatorios {
+  margin: var(--space-default) 0 0;
+  padding: var(--space-small) var(--space-default);
+  background: rgba(74, 143, 202, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius-medium);
+  font-size: 14px;
+  color: var(--gray-90);
+}
+
+/* ---------- orientacao de evidencias (F12, .har, Kibana) ---------- */
+.dica-evidencias {
+  margin: 0 0 var(--space-medium);
+  padding: var(--space-small) var(--space-default);
+  background: rgba(74, 143, 202, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius-medium);
+  font-size: 14px;
+  color: var(--gray-90);
+}
+.dica-evidencias ul {
+  margin: var(--space-xxsmall) 0 0;
+  padding-left: var(--space-medium);
+}
+.dica-evidencias li {
+  margin-bottom: var(--space-xxsmall);
+}
+
+/* ---------- formulario ---------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 var(--space-xmedium);
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxsmall);
+  margin-bottom: var(--space-medium);
+}
+.campo > label,
+.rotulo-grupo {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gray-100);
+}
+/* toggle Incidente x Erro: reaproveita .tipo, so mais estreito */
+.subtipos {
+  grid-template-columns: repeat(2, minmax(120px, 200px));
+}
+p.aviso {
+  margin: 0 0 var(--space-medium);
+}
+.txt {
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-medium);
+  padding: 12px 16px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--gray-0);
+}
+.txt:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.2);
+}
+textarea.txt {
+  resize: vertical;
+}
+input[type='file'] {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+}
+.ajuda {
+  font-size: 12px;
+  color: var(--gray-60);
+  line-height: 1.5;
+}
+.arquivo-ok {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+.simulacao {
+  border: 1px solid var(--gray-20);
+  border-radius: var(--radius-big);
+  padding: var(--space-default) var(--space-xmedium);
+  background: var(--gray-5);
+}
+.acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-default);
+  margin-top: var(--space-xmedium);
+}
+.erro-box {
+  margin-top: var(--space-default);
+  padding: var(--space-small) var(--space-default);
+  background: rgba(217, 68, 68, 0.08);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius-medium);
+  color: var(--red);
+}
+
+/* ---------- processando ---------- */
+.processando {
+  display: flex;
+  align-items: center;
+  gap: var(--space-default);
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--gray-20);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- topo do rascunho ---------- */
+.topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+}
+.chips,
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xsmall);
+}
+.chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-medium);
+  background: var(--gray-10);
+  color: var(--gray-70);
+}
+.chip-tipo {
+  background: var(--gray-100);
+  color: var(--gray-0);
+}
+.chip.ok {
+  background: rgba(15, 169, 88, 0.12);
+  color: #0a7a3f;
+}
+.chip.medio {
+  background: rgba(245, 158, 66, 0.15);
+  color: #9a5a12;
+}
+.chip.baixo,
+.chip.pend {
+  background: rgba(217, 68, 68, 0.1);
+  color: #b03030;
+}
+.mini {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.aviso {
+  font-size: 12px;
+  color: #9a5a12;
+}
+
+/* Botao principal de copia: sempre liberado e bem visivel */
+.copiar-destaque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xxsmall);
+  padding: var(--space-small) 0;
+}
+.btn-copiar {
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 28px;
+  min-height: 48px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.btn-copiar:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* "O que falta": aviso, nao bloqueio */
+.o-que-falta {
+  padding: var(--space-small) var(--space-default);
+  background: rgba(245, 200, 66, 0.12);
+  border-left: 3px solid var(--yellow);
+  border-radius: var(--radius-medium);
+  font-size: 14px;
+  color: var(--gray-90);
+}
+.o-que-falta ul {
+  margin: var(--space-xxsmall) 0 var(--space-xxsmall);
+  padding-left: var(--space-medium);
+}
+.o-que-falta li {
+  margin-bottom: var(--space-xxsmall);
+}
+
+.score-tabela {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 520px;
+  font-size: 14px;
+}
+.score-tabela caption {
+  text-align: left;
+  font-size: 12px;
+  color: var(--gray-60);
+  padding-bottom: var(--space-xxsmall);
+}
+.score-tabela th {
+  text-align: left;
+  background: var(--gray-5);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.score-tabela th,
+.score-tabela td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gray-20);
+}
+.score-tabela tr.zerado td {
+  color: #b03030;
+}
+
+/* ---------- preview ---------- */
+.doc {
+  background: var(--gray-0);
+  border: 1px solid var(--gray-20);
+  border-radius: var(--radius-medium);
+  padding: var(--space-default) var(--space-xmedium);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--gray-100);
+  overflow-x: auto;
+}
+.doc ::ng-deep p {
+  margin: 0 0 var(--space-xxsmall);
+}
+.doc ::ng-deep ol,
+.doc ::ng-deep ul {
+  margin: 0 0 var(--space-xsmall);
+  padding-left: var(--space-medium);
+}
+/* Prints dentro do texto: tamanho original, so encolhem para caber (sem perder qualidade) */
+.doc ::ng-deep img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-xsmall) 0 var(--space-xxsmall);
+  border: 1px solid var(--gray-20);
+  border-radius: var(--radius-medium);
+}
+.doc ::ng-deep em {
+  font-size: 12px;
+  color: var(--gray-60);
+}
+
+@media (max-width: 640px) {
+  .btn-copiar {
+    width: 100%;
+  }
+}

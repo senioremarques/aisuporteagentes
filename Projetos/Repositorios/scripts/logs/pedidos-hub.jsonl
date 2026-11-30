@@ -1,0 +1,1128 @@
+{"id":"mw9yei9q-rdg18t","acao":"atualizar","repo":"snr-analytics-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-hp6m9a","acao":"atualizar","repo":"snr-analytics-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-jnkp4g","acao":"atualizar","repo":"snr-analytics-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-aek08y","acao":"atualizar","repo":"snr-bpm-form-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-59d3z9","acao":"atualizar","repo":"snr-bpm-form-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-xs0wf5","acao":"atualizar","repo":"snr-connect-events-product-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-j0j1uy","acao":"atualizar","repo":"snr-data-studio-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-djuuby","acao":"atualizar","repo":"snr-data-studio-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-q8m2ua","acao":"atualizar","repo":"snr-datalake-commons","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-xans5p","acao":"atualizar","repo":"snr-datalake-etl-jobs","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-2bxycv","acao":"atualizar","repo":"snr-hcm-ai-assistants","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-24b8xr","acao":"atualizar","repo":"snr-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-dbqlwd","acao":"atualizar","repo":"snr-hcm-benefits-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-3jmmex","acao":"atualizar","repo":"snr-hcm-benefits-data-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ijvflo","acao":"atualizar","repo":"snr-hcm-benefits-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-o55f3m","acao":"atualizar","repo":"snr-hcm-carga-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-6qcnno","acao":"atualizar","repo":"snr-hcm-catalog","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-warj4f","acao":"atualizar","repo":"snr-hcm-clocking-event-angular-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-3g5mui","acao":"atualizar","repo":"snr-hcm-clocking-event-calculation-definition","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-mt4dbw","acao":"atualizar","repo":"snr-hcm-clocking-event-collector-foundation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-3iisgt","acao":"atualizar","repo":"snr-hcm-clocking-event-collector-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-me3giu","acao":"atualizar","repo":"snr-hcm-clocking-event-collector-foundation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-41wc6n","acao":"atualizar","repo":"snr-hcm-clocking-event-data-cache","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-xkecu3","acao":"atualizar","repo":"snr-hcm-clocking-event-events-data-cache","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-iwut47","acao":"atualizar","repo":"snr-hcm-clocking-event-file-collector","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-roqhw3","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-y1vimv","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7j39v3","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-8satjg","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-c0ar6d","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-schedules-histories-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ejqus8","acao":"atualizar","repo":"snr-hcm-clocking-event-rule-data","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ljjrkq","acao":"atualizar","repo":"snr-hcm-clocking-event-rule-nodejs","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ot2i33","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-analytics-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-o0e87p","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-analytics-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-1x6cxo","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-clocking-file-generator","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-apxtis","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-data-persist","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-cglfy0","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-2nawb7","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-1r78u5","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-engine-bff-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-cw7v0j","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-event-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-i1pa21","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-event-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ygi648","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-event-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7jidbp","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-r2l4zc","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-3d15hr","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-hour-bank-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-no4eo5","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-hour-bank-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-dd0ohs","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-hour-bank-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-u6wcz6","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-incident-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-h0cqvt","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-incident-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-0v8w7f","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-integrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-am18vf","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-integrator-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7tbdwj","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-orchestrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-bzpqa5","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-process-manager-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-xlnmp5","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-process-manager-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-5m2xws","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7v90mu","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-report-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-i7af62","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-shared","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7jkmv9","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-time-card-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-gobkux","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-time-card-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-l5k6d0","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-time-card-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-mg18mj","acao":"atualizar","repo":"snr-hcm-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-4vqyxj","acao":"atualizar","repo":"snr-hcm-contract-employment-additional-info-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-xf1ckr","acao":"atualizar","repo":"snr-hcm-contract-employment-additional-info-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-dfdc9p","acao":"atualizar","repo":"snr-hcm-contract-employment-additional-info-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-pgg9hb","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-admission-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-lqgnow","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-hbur66","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-r1h3kz","acao":"atualizar","repo":"snr-hcm-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-y2l5zu","acao":"atualizar","repo":"snr-hcm-diversity-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-oljxrf","acao":"atualizar","repo":"snr-hcm-diversity-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-vv7w2k","acao":"atualizar","repo":"snr-hcm-employee-contract-evaluation-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-j9vgt5","acao":"atualizar","repo":"snr-hcm-employee-contract-evaluation-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-xav4bi","acao":"atualizar","repo":"snr-hcm-employee-journey","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-9pg6fb","acao":"atualizar","repo":"snr-hcm-employee-journey-docs","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-2t18tw","acao":"atualizar","repo":"snr-hcm-esocial-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ox2s9i","acao":"atualizar","repo":"snr-hcm-esocial-consolidate","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-gtfqcn","acao":"atualizar","repo":"snr-hcm-esocial-erpx-consolidate-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7fvnyf","acao":"atualizar","repo":"snr-hcm-esocial-generator-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-y1xkx3","acao":"atualizar","repo":"snr-hcm-esocial-generator-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-wmsp2j","acao":"atualizar","repo":"snr-hcm-esocial-generator-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-4zkz59","acao":"atualizar","repo":"snr-hcm-esocial-generator-pendency-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-joowyr","acao":"atualizar","repo":"snr-hcm-esocial-generator-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-3sljeq","acao":"atualizar","repo":"snr-hcm-esocial-manager-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-jjo3zu","acao":"atualizar","repo":"snr-hcm-esocial-manager-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ohze2g","acao":"atualizar","repo":"snr-hcm-esocial-manager-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-zs4dnk","acao":"atualizar","repo":"snr-hcm-esocial-manager-integrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-2u829z","acao":"atualizar","repo":"snr-hcm-esocial-manager-notificator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-i2erlt","acao":"atualizar","repo":"snr-hcm-foundation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-dzhhco","acao":"atualizar","repo":"snr-hcm-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-tlgeg1","acao":"atualizar","repo":"snr-hcm-foundation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-5zg81v","acao":"atualizar","repo":"snr-hcm-foundation-instructions","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-dzq7u2","acao":"atualizar","repo":"snr-hcm-foundation-position-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-g3mdhu","acao":"atualizar","repo":"snr-hcm-foundation-position-snapshot","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-6ayjlm","acao":"atualizar","repo":"snr-hcm-foundation-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ttiavw","acao":"atualizar","repo":"snr-hcm-foundation-shared","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ebd28r","acao":"atualizar","repo":"snr-hcm-foundation-work-schedule-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7v32wd","acao":"atualizar","repo":"snr-hcm-foundation-work-schedule-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-kliefr","acao":"atualizar","repo":"snr-hcm-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-itao1q","acao":"atualizar","repo":"snr-hcm-ged-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-84p5hc","acao":"atualizar","repo":"snr-hcm-ged-database-migrate","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-txi4we","acao":"atualizar","repo":"snr-hcm-ged-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-drh1ra","acao":"atualizar","repo":"snr-hcm-hierarchy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-lb3fpn","acao":"atualizar","repo":"snr-hcm-integracao","grupo":"Integrador HCM","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-z0q8gd","acao":"atualizar","repo":"snr-hcm-jornadas-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-k8r70o","acao":"atualizar","repo":"snr-hcm-legacy-integration-manager-backend","grupo":"Integrador HCM","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7k9n8f","acao":"atualizar","repo":"snr-hcm-legacy-integration-manager-frontend","grupo":"Integrador HCM","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-5n0q2o","acao":"atualizar","repo":"snr-hcm-legacy-integration-orchestrator-backend","grupo":"Integrador HCM","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ygqa6x","acao":"atualizar","repo":"snr-hcm-legacy-integration-x-commons","grupo":"Integrador HCM","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7gejpq","acao":"atualizar","repo":"snr-hcm-management-panel-employee-journey","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-v8cmbg","acao":"atualizar","repo":"snr-hcm-moods-dpsi-config","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-f8xoat","acao":"atualizar","repo":"snr-hcm-offboarding-analytics-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-f0bnkq","acao":"atualizar","repo":"snr-hcm-offboarding-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-w6u934","acao":"atualizar","repo":"snr-hcm-offboarding-gateway-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-q9ql1x","acao":"atualizar","repo":"snr-hcm-offboarding-legacy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-b33psk","acao":"atualizar","repo":"snr-hcm-offboarding-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7dr7ev","acao":"atualizar","repo":"snr-hcm-offboarding-replication-lib","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-v85oqp","acao":"atualizar","repo":"snr-hcm-offboarding-request-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-0ux8zi","acao":"atualizar","repo":"snr-hcm-offboarding-signature-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-rrkix8","acao":"atualizar","repo":"snr-hcm-offboarding-survey-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-zdo0ll","acao":"atualizar","repo":"snr-hcm-payroll-ai-assistant","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-tj7zbr","acao":"atualizar","repo":"snr-hcm-payroll-cache-data","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-epdjnl","acao":"atualizar","repo":"snr-hcm-payroll-calculation-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-g7qlmi","acao":"atualizar","repo":"snr-hcm-payroll-calculation-manager-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-5pm8zx","acao":"atualizar","repo":"snr-hcm-payroll-calculation-manager-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-rq8yw5","acao":"atualizar","repo":"snr-hcm-payroll-calculation-monitor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-dclv99","acao":"atualizar","repo":"snr-hcm-payroll-calculation-orchestrator-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-va6lmm","acao":"atualizar","repo":"snr-hcm-payroll-calculation-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-wokc3l","acao":"atualizar","repo":"snr-hcm-payroll-client","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-53jfh8","acao":"atualizar","repo":"snr-hcm-payroll-dismissal-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-r23lf7","acao":"atualizar","repo":"snr-hcm-payroll-dismissal-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-jtsoux","acao":"atualizar","repo":"snr-hcm-payroll-dismissal-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-lfw1nr","acao":"atualizar","repo":"snr-hcm-payroll-dismissal-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-yqec4a","acao":"atualizar","repo":"snr-hcm-payroll-employee-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-i3q58d","acao":"atualizar","repo":"snr-hcm-payroll-employee-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-3zes3y","acao":"atualizar","repo":"snr-hcm-payroll-employee-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-80mm84","acao":"atualizar","repo":"snr-hcm-payroll-employee-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-b2goxh","acao":"atualizar","repo":"snr-hcm-payroll-entry-consolidator-orchestrator-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-nqayqh","acao":"atualizar","repo":"snr-hcm-payroll-entry-consolidator-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-u8xqyw","acao":"atualizar","repo":"snr-hcm-payroll-entry-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-oao3ak","acao":"atualizar","repo":"snr-hcm-payroll-entry-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-bn3910","acao":"atualizar","repo":"snr-hcm-payroll-entry-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-sbth53","acao":"atualizar","repo":"snr-hcm-payroll-entry-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-w97dv5","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-h15a4c","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ilpd57","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-3s99r3","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-38kb3c","acao":"atualizar","repo":"snr-hcm-payroll-foundation-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-n8xywz","acao":"atualizar","repo":"snr-hcm-payroll-foundation-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-xcoi56","acao":"atualizar","repo":"snr-hcm-payroll-foundation-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-l1tghx","acao":"atualizar","repo":"snr-hcm-payroll-foundation-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-sf063e","acao":"atualizar","repo":"snr-hcm-payroll-integration-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-hzsfx2","acao":"atualizar","repo":"snr-hcm-payroll-integration-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-whruyf","acao":"atualizar","repo":"snr-hcm-payroll-jenkins-test-correlator","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-8vrpqx","acao":"atualizar","repo":"snr-hcm-payroll-report-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-369ezb","acao":"atualizar","repo":"snr-hcm-payroll-report-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-rtx4bi","acao":"atualizar","repo":"snr-hcm-payroll-shared-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-7mr6lg","acao":"atualizar","repo":"snr-hcm-payroll-tax-cache-data","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-dc8rbj","acao":"atualizar","repo":"snr-hcm-payroll-time-evaluation-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-e4c92d","acao":"atualizar","repo":"snr-hcm-payroll-time-evaluation-monitor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-apbtjd","acao":"atualizar","repo":"snr-hcm-payroll-time-evaluation-orchestrator-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-1863sf","acao":"atualizar","repo":"snr-hcm-payroll-time-evaluation-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-klh177","acao":"atualizar","repo":"snr-hcm-payroll-vacation-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-2q24fy","acao":"atualizar","repo":"snr-hcm-payroll-vacation-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-49kot4","acao":"atualizar","repo":"snr-hcm-payroll-vacation-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ri3pf8","acao":"atualizar","repo":"snr-hcm-payroll-vacation-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-5m5lw4","acao":"atualizar","repo":"snr-hcm-payroll-wage-type-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-55absf","acao":"atualizar","repo":"snr-hcm-payroll-wage-type-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-740s2m","acao":"atualizar","repo":"snr-hcm-payroll-wage-type-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-knpz80","acao":"atualizar","repo":"snr-hcm-payroll-wage-type-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-ckatqh","acao":"atualizar","repo":"snr-hcm-remuneration-analytics-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-z5vvti","acao":"atualizar","repo":"snr-hcm-remuneration-bonus-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-y2p05o","acao":"atualizar","repo":"snr-hcm-remuneration-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-wn8hg8","acao":"atualizar","repo":"snr-hcm-remuneration-proposal-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-git1by","acao":"atualizar","repo":"snr-hcm-replication-contract-employment-contract","grupo":"Integrador HCM","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-oxsi5u","acao":"atualizar","repo":"snr-hcm-salary-survey-analysis-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-r1wlzl","acao":"atualizar","repo":"snr-hcm-salary-survey-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-stsgwz","acao":"atualizar","repo":"snr-hcm-salary-survey-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-j591ln","acao":"atualizar","repo":"snr-hcm-scripts","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-wl4i48","acao":"atualizar","repo":"snr-hcm-senior-x","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-nu97ah","acao":"atualizar","repo":"snr-hcm-senior-x-notas","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-uwragt","acao":"atualizar","repo":"snr-hcm-talent-sourcing-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-tm13km","acao":"atualizar","repo":"snr-hcm-talent-sourcing-datalake","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-lh5end","acao":"atualizar","repo":"snr-hcm-tax-conference-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9q-1tjd1x","acao":"atualizar","repo":"snr-hcm-tax-conference-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.254Z"}
+{"id":"mw9yei9r-lx9xpw","acao":"atualizar","repo":"snr-hcm-tax-conference-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-jn8ytt","acao":"atualizar","repo":"snr-hcm-tax-conference-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-p1mdnh","acao":"atualizar","repo":"snr-hcm-ui-testes","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-vvjdrd","acao":"atualizar","repo":"snr-hcm-xt","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-2ncktr","acao":"atualizar","repo":"snr-hcm-xt-notas","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-u6ycgm","acao":"atualizar","repo":"snr-hcmxt-alert-center-frontend","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-99yj28","acao":"atualizar","repo":"snr-platform-crac","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-lb96bh","acao":"atualizar","repo":"snr-platform-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-xrmeuu","acao":"atualizar","repo":"snr-remuneracao-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-0g9481","acao":"atualizar","repo":"snr-remuneracao-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-8qlbt4","acao":"atualizar","repo":"snr-remuneracao-pre-processamento-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-lcuerx","acao":"atualizar","repo":"snr-remuneration-batch-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-1i5zax","acao":"atualizar","repo":"snr-senior-flow","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-xhrv7c","acao":"atualizar","repo":"snr-senior-x-menu-components","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-hafljv","acao":"atualizar","repo":"snr-senior-xt-frontend","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-8byq04","acao":"atualizar","repo":"snr-seniorflow-integrations-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-qzp0r3","acao":"atualizar","repo":"snr-seniorflow-mobilidade-module","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-ijg3tz","acao":"atualizar","repo":"snr-sign-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-m1q5ql","acao":"atualizar","repo":"snr-sign-studio","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yei9r-u5ypxx","acao":"atualizar","repo":"snr-xt-mcp-platform","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-10T00:30:24.255Z"}
+{"id":"mw9yu8gc-41n5k3","acao":"clonar","repo":"snr-agentx","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-ed2z63","acao":"clonar","repo":"snr-ats-document-process-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-b5608l","acao":"clonar","repo":"snr-ats-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-agq7r2","acao":"clonar","repo":"snr-ats-notifications","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-tld68r","acao":"clonar","repo":"snr-cache-config","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-fvjptv","acao":"clonar","repo":"snr-candidatesearch-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-wn5w88","acao":"clonar","repo":"snr-careers-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-2dht2q","acao":"clonar","repo":"snr-careers-automacao-test-ui","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-a4owf2","acao":"clonar","repo":"snr-careers-candidature-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-tzcumy","acao":"clonar","repo":"snr-careers-corporate-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-3yag39","acao":"clonar","repo":"snr-careers-corporate-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-tkz4iy","acao":"clonar","repo":"snr-careers-domain-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-ej9o0b","acao":"clonar","repo":"snr-careers-event-bridge","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-fb759t","acao":"clonar","repo":"snr-careers-files-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-mv2c12","acao":"clonar","repo":"snr-careers-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-uvb1n9","acao":"clonar","repo":"snr-careers-hub-processor","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-x226nq","acao":"clonar","repo":"snr-careers-internal-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-6mkpk1","acao":"clonar","repo":"snr-careers-manager-candidate","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-nvpwyn","acao":"clonar","repo":"snr-careers-manager-recruiter","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-98irm0","acao":"clonar","repo":"snr-careers-notification-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-osz5k3","acao":"clonar","repo":"snr-careers-notification-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-d2oqr3","acao":"clonar","repo":"snr-careers-preferences-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-8hattv","acao":"clonar","repo":"snr-careers-privacy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-7tt0e3","acao":"clonar","repo":"snr-careers-report-processor","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-8p04d9","acao":"clonar","repo":"snr-careers-resume-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-9pnxdk","acao":"clonar","repo":"snr-careers-search-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-grvmx2","acao":"clonar","repo":"snr-careers-settings-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-4y9ksg","acao":"clonar","repo":"snr-common-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-6su9d9","acao":"clonar","repo":"snr-conector-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-c6aj4a","acao":"clonar","repo":"snr-contest-management-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-tq6dne","acao":"clonar","repo":"snr-curriculo-web-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-zvp2t0","acao":"clonar","repo":"snr-digital-hiring-automation-api","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-1gmey6","acao":"clonar","repo":"snr-digital-hiring-automation-ui","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-wplv5y","acao":"clonar","repo":"snr-digital-hiring-bridge-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-kdtnjf","acao":"clonar","repo":"snr-digital-hiring-candidate-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-putf5w","acao":"clonar","repo":"snr-digital-hiring-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-n9vqgg","acao":"clonar","repo":"snr-digital-hiring-internal-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-nalcxt","acao":"clonar","repo":"snr-digital-hiring-mcp-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-zmamd5","acao":"clonar","repo":"snr-digital-hiring-ocr-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-cjlobk","acao":"clonar","repo":"snr-digital-hiring-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-tgbs79","acao":"clonar","repo":"snr-digital-hiring-recruiter-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-ovppc1","acao":"clonar","repo":"snr-ecm-ged-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-n1qi78","acao":"clonar","repo":"snr-erpx-fnd-financeiro-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-y8yhmi","acao":"clonar","repo":"snr-erpx-fnd-financeiro-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-cehs24","acao":"clonar","repo":"snr-erpx-replication-fnd-financeiro","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-g5ykmy","acao":"clonar","repo":"snr-gestao-recrutamento-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-85sr2e","acao":"clonar","repo":"snr-jobboard-integration","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-wk1mqy","acao":"clonar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-ojeuec","acao":"clonar","repo":"snr-management-training-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-kb5liq","acao":"clonar","repo":"snr-management-training-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-yelvv6","acao":"clonar","repo":"snr-management-training-employee-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-5kantx","acao":"clonar","repo":"snr-management-training-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-nykq5x","acao":"clonar","repo":"snr-management-training-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-y2gxru","acao":"clonar","repo":"snr-management-training-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-ytk3hy","acao":"clonar","repo":"snr-management-training-ui-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-bhq2tg","acao":"clonar","repo":"snr-mcp-database-connect","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-m80cfv","acao":"clonar","repo":"snr-mcp-logs","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-hfamoc","acao":"clonar","repo":"snr-mcp-maven","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-c8dout","acao":"clonar","repo":"snr-mcp-senior-tasks-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-lnqvx5","acao":"clonar","repo":"snr-module-lambda-careers-share-vacancy","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-mvevhq","acao":"clonar","repo":"snr-onboarding-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-ae9br4","acao":"clonar","repo":"snr-onboarding-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-6f6wal","acao":"clonar","repo":"snr-onboarding-frontend-employee","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-c5pvny","acao":"clonar","repo":"snr-payroll-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-rxfn7x","acao":"clonar","repo":"snr-profileassessments-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-93ugs9","acao":"clonar","repo":"snr-profileassessments-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-kpi7cc","acao":"clonar","repo":"snr-questionnaire-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-4kc8t7","acao":"clonar","repo":"snr-recruitment-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-2luchz","acao":"clonar","repo":"snr-recruitment-bff-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-gp0dyu","acao":"clonar","repo":"snr-recruitment-process-management","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-6adqd4","acao":"clonar","repo":"snr-recruitment-settings-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-odkrrt","acao":"clonar","repo":"snr-scl-cli","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-fplzye","acao":"clonar","repo":"snr-talent-acquisition-jira-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-5a7q81","acao":"clonar","repo":"snr-usuarios-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-g1njf0","acao":"clonar","repo":"snr-vacancymanagement-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yu8gc-p29v24","acao":"clonar","repo":"snr-vacancymanagement-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:42:38.028Z"}
+{"id":"mw9yvpgw-1okjwb","acao":"clonar","repo":"snr-ats-document-process-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-6qiqez","acao":"clonar","repo":"snr-ats-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-d2w97s","acao":"clonar","repo":"snr-ats-notifications","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-bmwgcf","acao":"clonar","repo":"snr-cache-config","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-0p5nkx","acao":"clonar","repo":"snr-candidatesearch-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-wp9p73","acao":"clonar","repo":"snr-careers-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-8ywkkb","acao":"clonar","repo":"snr-careers-automacao-test-ui","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-7xa3sf","acao":"clonar","repo":"snr-careers-candidature-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-kxu0ey","acao":"clonar","repo":"snr-careers-corporate-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-0fe5my","acao":"clonar","repo":"snr-careers-corporate-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-fx9yjz","acao":"clonar","repo":"snr-careers-domain-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-j8c47c","acao":"clonar","repo":"snr-careers-event-bridge","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-8f13as","acao":"clonar","repo":"snr-careers-files-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-0npdld","acao":"clonar","repo":"snr-careers-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-6gd6o5","acao":"clonar","repo":"snr-careers-hub-processor","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-w8njpx","acao":"clonar","repo":"snr-careers-internal-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-1v97nx","acao":"clonar","repo":"snr-careers-manager-candidate","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-jp02g2","acao":"clonar","repo":"snr-careers-manager-recruiter","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-pn0z9a","acao":"clonar","repo":"snr-careers-notification-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-2jhqro","acao":"clonar","repo":"snr-careers-notification-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-g3jh3k","acao":"clonar","repo":"snr-careers-preferences-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-lcxajw","acao":"clonar","repo":"snr-careers-privacy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-oukuwc","acao":"clonar","repo":"snr-careers-report-processor","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-0czoth","acao":"clonar","repo":"snr-careers-resume-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-ddiw1k","acao":"clonar","repo":"snr-careers-search-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-mrulsm","acao":"clonar","repo":"snr-careers-settings-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-7bavu2","acao":"clonar","repo":"snr-contest-management-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-mxy5ye","acao":"clonar","repo":"snr-curriculo-web-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-t4bxg0","acao":"clonar","repo":"snr-digital-hiring-automation-api","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-665l6q","acao":"clonar","repo":"snr-digital-hiring-automation-ui","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-t1eebn","acao":"clonar","repo":"snr-digital-hiring-bridge-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-w4rovt","acao":"clonar","repo":"snr-digital-hiring-candidate-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-7owbrs","acao":"clonar","repo":"snr-digital-hiring-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-ks44la","acao":"clonar","repo":"snr-digital-hiring-internal-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-4yn8u3","acao":"clonar","repo":"snr-digital-hiring-mcp-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-v2uwyb","acao":"clonar","repo":"snr-digital-hiring-ocr-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-c0xzs4","acao":"clonar","repo":"snr-digital-hiring-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-7wvmr4","acao":"clonar","repo":"snr-digital-hiring-recruiter-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-x3kb1q","acao":"clonar","repo":"snr-gestao-recrutamento-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-nhitm5","acao":"clonar","repo":"snr-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-20050h","acao":"clonar","repo":"snr-jobboard-integration","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-mf6gng","acao":"clonar","repo":"snr-lambda-compartilhar-vaga","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-wn9nm8","acao":"clonar","repo":"snr-lambda-compartilhar-vaga-slash","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-shf78j","acao":"clonar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-9pxhdt","acao":"clonar","repo":"snr-linkeparser-java","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-9n2sow","acao":"clonar","repo":"snr-management-training-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-wisdcr","acao":"clonar","repo":"snr-management-training-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-vodq6g","acao":"clonar","repo":"snr-management-training-employee-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-vwze2v","acao":"clonar","repo":"snr-management-training-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-f6u10d","acao":"clonar","repo":"snr-management-training-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-ylgb7i","acao":"clonar","repo":"snr-management-training-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-chbej4","acao":"clonar","repo":"snr-management-training-ui-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-vb09nz","acao":"clonar","repo":"snr-matcher","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-awmqa2","acao":"clonar","repo":"snr-matcher-candidato","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-d5so4f","acao":"clonar","repo":"snr-matcher-candidato-api","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-brvx9d","acao":"clonar","repo":"snr-mcp-logs","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-y3bzmh","acao":"clonar","repo":"snr-mcp-maven","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-kwuaah","acao":"clonar","repo":"snr-module-lambda-careers-share-vacancy","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-xxpsqi","acao":"clonar","repo":"snr-onboarding-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-q2pvxa","acao":"clonar","repo":"snr-onboarding-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-r1v88i","acao":"clonar","repo":"snr-onboarding-frontend-employee","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-a3cb5m","acao":"clonar","repo":"snr-profileassessments-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-2qrj2z","acao":"clonar","repo":"snr-profileassessments-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-h97j2q","acao":"clonar","repo":"snr-questionnaire-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-7imvv8","acao":"clonar","repo":"snr-recruitment-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-bkubxm","acao":"clonar","repo":"snr-recruitment-bff-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-n71vde","acao":"clonar","repo":"snr-recruitment-process-management","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-irb2em","acao":"clonar","repo":"snr-recruitment-settings-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-yr1onp","acao":"clonar","repo":"snr-scl-cli","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-wat00v","acao":"clonar","repo":"snr-talent-acquisition-jira-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-x7nzc6","acao":"clonar","repo":"snr-vacancymanagement-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yvpgw-9igd17","acao":"clonar","repo":"snr-vacancymanagement-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:43:46.736Z"}
+{"id":"mw9yxqfw-ev4m60","acao":"clonar","repo":"snr-ai-agile-assistant","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-as2biw","acao":"clonar","repo":"snr-angularjs-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-w6v2w7","acao":"clonar","repo":"snr-common-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-sob5u1","acao":"clonar","repo":"snr-dependent-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-hrt53a","acao":"clonar","repo":"snr-dependent-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-whmxk0","acao":"clonar","repo":"snr-entry-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-wsqlen","acao":"clonar","repo":"snr-entry-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-r2dkfo","acao":"clonar","repo":"snr-esocial-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-8rb544","acao":"clonar","repo":"snr-esocial-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-8kdqbl","acao":"clonar","repo":"snr-esocial-frontend-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-jac3u8","acao":"clonar","repo":"snr-esocial4integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfw-572rro","acao":"clonar","repo":"snr-esocial4integration-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.308Z"}
+{"id":"mw9yxqfx-94j97p","acao":"clonar","repo":"snr-gdp-copilot-instructions","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-5khxxd","acao":"clonar","repo":"snr-general-register-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-a32r57","acao":"clonar","repo":"snr-general-register-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-vkus2n","acao":"clonar","repo":"snr-gestao-pessoas-angular-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-22p84h","acao":"clonar","repo":"snr-gestao-pessoas-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-228ba4","acao":"clonar","repo":"snr-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-baxmae","acao":"clonar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-li24f2","acao":"clonar","repo":"snr-organization-register-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-0lhndf","acao":"clonar","repo":"snr-organization-register-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-hkhu40","acao":"clonar","repo":"snr-payroll-admission-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-gffniy","acao":"clonar","repo":"snr-payroll-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-oivm9a","acao":"clonar","repo":"snr-payroll-core-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-reiz95","acao":"clonar","repo":"snr-payroll-movimentation-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-9byuj3","acao":"clonar","repo":"snr-pendency-legacy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-libb20","acao":"clonar","repo":"snr-scl-cli","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-gscnxm","acao":"clonar","repo":"snr-script-n8n-installer","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-nno05t","acao":"clonar","repo":"snr-seniorx-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mw9yxqfx-nke6ey","acao":"clonar","repo":"snr-sst-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T00:45:21.309Z"}
+{"id":"mwa00f68-nflgov","acao":"clonar","repo":"snr-agentx-plugin-gestao-desempenho","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-ejookc","acao":"clonar","repo":"snr-agentx-service","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-j7gd6c","acao":"clonar","repo":"snr-angularjs-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-hd0c3y","acao":"clonar","repo":"snr-career-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-2577ud","acao":"clonar","repo":"snr-career-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-ky2i0q","acao":"clonar","repo":"snr-career-questionnaire-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-1mb7y5","acao":"clonar","repo":"snr-career-questionnaire-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-w26flc","acao":"clonar","repo":"snr-competency-management-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-bexuml","acao":"clonar","repo":"snr-competency-management-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-ici444","acao":"clonar","repo":"snr-gestao-pessoas-angular-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-jubqto","acao":"clonar","repo":"snr-gestao-pessoas-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-kbds09","acao":"clonar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-mnw45r","acao":"clonar","repo":"snr-management-matrix-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-oks71c","acao":"clonar","repo":"snr-management-matrix-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-daz4e9","acao":"clonar","repo":"snr-management-matrix-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-7grh7o","acao":"clonar","repo":"snr-n8n-gestao-desempenho","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-6d8dqb","acao":"clonar","repo":"snr-one-management-flow-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-3n3cf8","acao":"clonar","repo":"snr-one-management-flow-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-9699u7","acao":"clonar","repo":"snr-performance-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-vjyu7x","acao":"clonar","repo":"snr-performance-hub-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-f1gbm7","acao":"clonar","repo":"snr-performance-hub-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-lsezez","acao":"clonar","repo":"snr-performance-management-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-gw990g","acao":"clonar","repo":"snr-performance-management-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-oakh8r","acao":"clonar","repo":"snr-questionnaire-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa00f69-9c3l7c","acao":"clonar","repo":"snr-scl-cli","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T01:15:26.289Z"}
+{"id":"mwa07ck5-5qwedx","acao":"clonar","repo":"snr-angularjs-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-1oluv7","acao":"clonar","repo":"snr-auditing-log-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-zpvxzo","acao":"clonar","repo":"snr-clocking-event-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-k9hfsc","acao":"clonar","repo":"snr-gestao-pessoas-angular-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-li4c5a","acao":"clonar","repo":"snr-gestao-pessoas-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-l83wfx","acao":"clonar","repo":"snr-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-d3vl0r","acao":"clonar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-yvam5a","acao":"clonar","repo":"snr-management-panel-ai-assistant","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-p32cnl","acao":"clonar","repo":"snr-management-panel-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-xe4db1","acao":"clonar","repo":"snr-management-panel-bom","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-29rwlf","acao":"clonar","repo":"snr-maven-dependency-hell","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-xt7i1d","acao":"clonar","repo":"snr-payroll-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-h7a14y","acao":"clonar","repo":"snr-pendency-legacy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-unvb0q","acao":"clonar","repo":"snr-questionnaire-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-qgab7f","acao":"clonar","repo":"snr-scl-cli","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-omcyrw","acao":"clonar","repo":"snr-service-model","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-wzns15","acao":"clonar","repo":"snr-social-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-no67fh","acao":"clonar","repo":"snr-social-frontend-deprecated","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-81xa35","acao":"clonar","repo":"snr-vacation-management-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwa07ck5-mfkegd","acao":"clonar","repo":"snr-vacation-management-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T01:20:49.493Z"}
+{"id":"mwb5jnlw-jfa1ww","acao":"atualizar","repo":"snr-agentx","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-j5f3yy","acao":"atualizar","repo":"snr-agentx-service","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-jirkk5","acao":"atualizar","repo":"snr-analytics-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-dzyxjk","acao":"atualizar","repo":"snr-analytics-payroll-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-xd802a","acao":"atualizar","repo":"snr-analytics-payroll-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-qvpck5","acao":"atualizar","repo":"snr-analytics-sst-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-hpj6c4","acao":"atualizar","repo":"snr-analytics-sst-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-zhyivl","acao":"atualizar","repo":"snr-ats-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-43uy1w","acao":"atualizar","repo":"snr-bpm-workflow-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-kxgamu","acao":"atualizar","repo":"snr-candidatesearch-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-veu0u8","acao":"atualizar","repo":"snr-career-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-6hsk7z","acao":"atualizar","repo":"snr-careers-settings-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-by80sq","acao":"atualizar","repo":"snr-data-studio-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-zshuc0","acao":"atualizar","repo":"snr-data-studio-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-38qse9","acao":"atualizar","repo":"snr-datalake-etl-jobs","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-0zvdtk","acao":"atualizar","repo":"snr-dependent-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-ub4fa4","acao":"atualizar","repo":"snr-ecm-ged-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-ifqkgx","acao":"atualizar","repo":"snr-entry-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-l2gp0o","acao":"atualizar","repo":"snr-entry-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-0vgili","acao":"atualizar","repo":"snr-erpx-fnd-financeiro-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-72tqm2","acao":"atualizar","repo":"snr-esocial4integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-nq460a","acao":"atualizar","repo":"snr-esocial4integration-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-u4viuq","acao":"atualizar","repo":"snr-general-register-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-ortp61","acao":"atualizar","repo":"snr-general-register-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-aqi2e6","acao":"atualizar","repo":"snr-gestao-recrutamento-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-q2a5yu","acao":"atualizar","repo":"snr-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-7xqt1h","acao":"atualizar","repo":"snr-hcm-benefits-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-q9r6he","acao":"atualizar","repo":"snr-hcm-benefits-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-4x3s05","acao":"atualizar","repo":"snr-hcm-carga-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-e8nqrm","acao":"atualizar","repo":"snr-hcm-clocking-event-events-data-cache","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-8rvo84","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-hdju7l","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-ywqdcl","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-bl0rja","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-re0rkr","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-event-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-qls08w","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-8o3rnw","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-dezqs2","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-incident-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-aaulps","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-orchestrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-09zlmb","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-process-manager-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-aspsef","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-time-card-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-unh5wd","acao":"atualizar","repo":"snr-hcm-contract-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-ftt8ou","acao":"atualizar","repo":"snr-hcm-contract-employee-history-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-i00o25","acao":"atualizar","repo":"snr-hcm-contract-employment-additional-info-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-z89zhg","acao":"atualizar","repo":"snr-hcm-esocial-generator-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-hp0aje","acao":"atualizar","repo":"snr-hcm-esocial-generator-pendency-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-0e8kil","acao":"atualizar","repo":"snr-hcm-esocial-manager-notificator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-84iamf","acao":"atualizar","repo":"snr-hcm-foundation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-m1oja0","acao":"atualizar","repo":"snr-hcm-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-y6q1um","acao":"atualizar","repo":"snr-hcm-foundation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-sk6h1q","acao":"atualizar","repo":"snr-hcm-foundation-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-20mplx","acao":"atualizar","repo":"snr-hcm-foundation-shared","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-2aj2lo","acao":"atualizar","repo":"snr-hcm-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-0tg7o4","acao":"atualizar","repo":"snr-hcm-hierarchy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-f7l0pp","acao":"atualizar","repo":"snr-hcm-integracao","grupo":"Integrador HCM","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-7rllkm","acao":"atualizar","repo":"snr-hcm-payroll-entry-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-rcurpk","acao":"atualizar","repo":"snr-hcm-payroll-foundation-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-6ngs7e","acao":"atualizar","repo":"snr-hcm-payroll-report-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-rnxwmn","acao":"atualizar","repo":"snr-hcm-payroll-shared-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-73osbe","acao":"atualizar","repo":"snr-hcm-payroll-wage-type-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-e45wif","acao":"atualizar","repo":"snr-hcm-payroll-wage-type-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-vtwixv","acao":"atualizar","repo":"snr-hcm-senior-x","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-clj94a","acao":"atualizar","repo":"snr-hcm-senior-x-notas","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-590n0l","acao":"atualizar","repo":"snr-hcm-ui-testes","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-hie3jj","acao":"atualizar","repo":"snr-hcm-xt","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-39ap2w","acao":"atualizar","repo":"snr-integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-pmvayh","acao":"atualizar","repo":"snr-jobboard-integration","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-xtcs3t","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-u2ksjs","acao":"atualizar","repo":"snr-onboarding-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-22q8o0","acao":"atualizar","repo":"snr-onboarding-frontend-employee","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-kf6h3a","acao":"atualizar","repo":"snr-organization-register-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-t1lfu9","acao":"atualizar","repo":"snr-organization-register-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-r9r2s1","acao":"atualizar","repo":"snr-payroll-admission-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-fwmibk","acao":"atualizar","repo":"snr-payroll-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-qkhgqb","acao":"atualizar","repo":"snr-payroll-movimentation-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-2r7uei","acao":"atualizar","repo":"snr-performance-management-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-023dea","acao":"atualizar","repo":"snr-platform-app-manager","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-d8hs5y","acao":"atualizar","repo":"snr-platform-crac","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-ndssvk","acao":"atualizar","repo":"snr-profileassessments-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-sh2777","acao":"atualizar","repo":"snr-profileassessments-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-cfcqcm","acao":"atualizar","repo":"snr-recruitment-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-ignmyl","acao":"atualizar","repo":"snr-recruitment-process-management","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-twqp46","acao":"atualizar","repo":"snr-recruitment-settings-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-hqqd33","acao":"atualizar","repo":"snr-senior-x-menu-components","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlw-h58hso","acao":"atualizar","repo":"snr-sign-studio","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-10T20:38:07.940Z"}
+{"id":"mwb5jnlx-mlnmob","acao":"atualizar","repo":"snr-vacancymanagement-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.941Z"}
+{"id":"mwb5jnlx-1yulxh","acao":"atualizar","repo":"snr-vacancymanagement-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-10T20:38:07.941Z"}
+{"id":"mwbey26n-ay3ed7","acao":"clonar","repo":"snr-angularjs-img-http-src","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-rnutrk","acao":"clonar","repo":"snr-angularjs-visible","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-46nxy4","acao":"clonar","repo":"snr-arp-clocking-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-mx6oak","acao":"clonar","repo":"snr-arp-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-4xabv8","acao":"clonar","repo":"snr-arp-contract-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-bg9jze","acao":"clonar","repo":"snr-arp-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-2u7o35","acao":"clonar","repo":"snr-arp-export-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-kbuv56","acao":"clonar","repo":"snr-arp-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-73nwuq","acao":"clonar","repo":"snr-arp-hash","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-ccw63t","acao":"clonar","repo":"snr-association-user-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-co8mqx","acao":"clonar","repo":"snr-automacao-gpolite","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-h2qp2q","acao":"clonar","repo":"snr-automacao-ponto-g7","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-g1xruo","acao":"clonar","repo":"snr-cache-api","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-jdosqe","acao":"clonar","repo":"snr-clocking-calculation-engine","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-s3wxsi","acao":"clonar","repo":"snr-dart-mobile-authentication","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-1boby0","acao":"clonar","repo":"snr-dart-mobile-clocking-event","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-it3ksl","acao":"clonar","repo":"snr-domain-filter-api","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-uqklrx","acao":"clonar","repo":"snr-domain-filter-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-z14fy6","acao":"clonar","repo":"snr-erpx-fnd-empresa-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-ohblyq","acao":"clonar","repo":"snr-erpx-fnd-empresa-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-elgcic","acao":"clonar","repo":"snr-erpx-fnd-pessoa-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-70euco","acao":"clonar","repo":"snr-erpx-fnd-pessoa-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-0anw94","acao":"clonar","repo":"snr-erpx-migrations-lib","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-qe3xwp","acao":"clonar","repo":"snr-gestao-pessoas-acesso","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-rxdphq","acao":"clonar","repo":"snr-gestao-pessoas-fontes","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-gi022p","acao":"clonar","repo":"snr-gestao-pessoas-testes","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-qshvn4","acao":"clonar","repo":"snr-gestao-ponto-calendar","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-ivdmxe","acao":"clonar","repo":"snr-gestao-ponto-documentacao","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-8xro56","acao":"clonar","repo":"snr-gestao-ponto-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-hb8b59","acao":"clonar","repo":"snr-gestao-ponto-g6","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-bet4pi","acao":"clonar","repo":"snr-gestao-ponto-g7","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-wg1x4w","acao":"clonar","repo":"snr-journey-flexibilization-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-et9cus","acao":"clonar","repo":"snr-journey-flexibilization-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-g2o6ux","acao":"clonar","repo":"snr-leaf-hcm-cem-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-hg2cxw","acao":"clonar","repo":"snr-leaf-hcm-folha04-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-iiv6vz","acao":"clonar","repo":"snr-leaf-hcm-folha05-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-ihul6s","acao":"clonar","repo":"snr-leaf-hcm-folha06-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-9q9d8m","acao":"clonar","repo":"snr-leaf-hcm-qa2-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-nc9s4k","acao":"clonar","repo":"snr-leaf-hcm-qa3-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-72uka8","acao":"clonar","repo":"snr-leaf-hcm-qa4-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-025t2s","acao":"clonar","repo":"snr-legal-register-shared-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-moaipn","acao":"clonar","repo":"snr-legal-register-shared-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-k63zt9","acao":"clonar","repo":"snr-localization-shared-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-nv7l8l","acao":"clonar","repo":"snr-logs-detail-process-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-ahfekx","acao":"clonar","repo":"snr-logs-detail-process-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-7yxw79","acao":"clonar","repo":"snr-logs-process-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-ocd8l3","acao":"clonar","repo":"snr-logs-process-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-n6oawn","acao":"clonar","repo":"snr-maven-utils","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-vp5tg7","acao":"clonar","repo":"snr-mcp-payroll-tasks-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-pwftdd","acao":"clonar","repo":"snr-mobilidade","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-3hhm2y","acao":"clonar","repo":"snr-mobilidade-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-dxo8nv","acao":"clonar","repo":"snr-mobilidade-client","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-uua723","acao":"clonar","repo":"snr-mobilidade-client-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-uuysep","acao":"clonar","repo":"snr-mobilidade-updater","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-rca7b1","acao":"clonar","repo":"snr-module-lambda-arp-healthcheck","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-1oenb9","acao":"clonar","repo":"snr-ponto-mobile","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-nyce6v","acao":"clonar","repo":"snr-ponto-mobile-collector","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-0dmo1t","acao":"clonar","repo":"snr-pontomobile-bff-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-w8krib","acao":"clonar","repo":"snr-pontomobile-clocking-event","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-gkk1bg","acao":"clonar","repo":"snr-pontomobile-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-9k8vyk","acao":"clonar","repo":"snr-pontomobile-gestor-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-xetq6c","acao":"clonar","repo":"snr-pontomobile-hris-integrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-r7wq1q","acao":"clonar","repo":"snr-projeto-base-playwright","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwbey26n-2jh3k5","acao":"clonar","repo":"snr-seniorx-mcp","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-11T01:01:16.559Z"}
+{"id":"mwdg6bkw-r7djn6","acao":"atualizar","repo":"snr-bpm-dpsi-config","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-873h1j","acao":"atualizar","repo":"snr-data-studio-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-q4tb9m","acao":"atualizar","repo":"snr-datalake-etl-jobs","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-mqplyk","acao":"atualizar","repo":"snr-ecm-ged-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-mm3yr2","acao":"atualizar","repo":"snr-erpx-fnd-empresa-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-9tpywc","acao":"atualizar","repo":"snr-erpx-fnd-empresa-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-0o4o1p","acao":"atualizar","repo":"snr-erpx-fnd-pessoa-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-b0uk3i","acao":"atualizar","repo":"snr-erpx-fnd-pessoa-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-44yq0i","acao":"atualizar","repo":"snr-esocial4integration-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-4n2hwd","acao":"atualizar","repo":"snr-gestao-pessoas-acesso","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-sknm7i","acao":"atualizar","repo":"snr-gestao-ponto-g6","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-9ibbaw","acao":"atualizar","repo":"snr-hcm-ai-assistants","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-4c52r4","acao":"atualizar","repo":"snr-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-erbfa7","acao":"atualizar","repo":"snr-hcm-benefits-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-owj48n","acao":"atualizar","repo":"snr-hcm-benefits-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-jaayqx","acao":"atualizar","repo":"snr-hcm-clocking-event-angular-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-dwm2tx","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-je647m","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-analytics-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-d9fp81","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-fxed30","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-v6iset","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-engine-bff-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-4mumee","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-event-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-u9xy17","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-ylgmbt","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-xbng4i","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-orchestrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-amlxqf","acao":"atualizar","repo":"snr-hcm-contract-employment-additional-info-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-cig3fi","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-lpokwx","acao":"atualizar","repo":"snr-hcm-esocial-erpx-consolidate-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-wkcvhw","acao":"atualizar","repo":"snr-hcm-esocial-generator-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-i3i1ik","acao":"atualizar","repo":"snr-hcm-esocial-generator-pendency-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-6wkg07","acao":"atualizar","repo":"snr-hcm-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-4mg6tf","acao":"atualizar","repo":"snr-hcm-foundation-instructions","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-swz4zv","acao":"atualizar","repo":"snr-hcm-foundation-position-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-ir6rf7","acao":"atualizar","repo":"snr-hcm-foundation-work-schedule-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-q097jf","acao":"atualizar","repo":"snr-hcm-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-5nrhnw","acao":"atualizar","repo":"snr-hcm-jornadas-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-djjzgl","acao":"atualizar","repo":"snr-hcm-legacy-foundation-extractor-backend","grupo":"Integrador HCM","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-08a8rm","acao":"atualizar","repo":"snr-hcm-payroll-dismissal-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-amuan6","acao":"atualizar","repo":"snr-hcm-payroll-dismissal-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-g07bhz","acao":"atualizar","repo":"snr-hcm-payroll-dismissal-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-t06b3a","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-cd940q","acao":"atualizar","repo":"snr-hcm-payroll-vacation-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-zwhn5e","acao":"atualizar","repo":"snr-hcm-replication-clocking-event-foundation-general","grupo":"Integrador HCM","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-gbc5p8","acao":"atualizar","repo":"snr-hcm-senior-x","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-y6bthz","acao":"atualizar","repo":"snr-hcm-senior-x-notas","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-yzwbbt","acao":"atualizar","repo":"snr-hcm-tax-calculate","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-9l180a","acao":"atualizar","repo":"snr-hcm-tax-conference-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-whwkjz","acao":"atualizar","repo":"snr-hcm-ui-testes","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-ntu1q9","acao":"atualizar","repo":"snr-hcm-xt","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-3cm7s2","acao":"atualizar","repo":"snr-leaf-hcm-cem-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-ze5uxm","acao":"atualizar","repo":"snr-leaf-hcm-folha04-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-8719ff","acao":"atualizar","repo":"snr-leaf-hcm-folha05-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-31e62i","acao":"atualizar","repo":"snr-leaf-hcm-folha06-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-0u50hk","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-2rlwlq","acao":"atualizar","repo":"snr-leaf-hcm-qa2-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-3jov27","acao":"atualizar","repo":"snr-leaf-hcm-qa4-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-jmq7jm","acao":"atualizar","repo":"snr-logs-process-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-vzgyts","acao":"atualizar","repo":"snr-logs-process-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-ljdszl","acao":"atualizar","repo":"snr-onboarding-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-97t7nx","acao":"atualizar","repo":"snr-onboarding-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-o1fzqe","acao":"atualizar","repo":"snr-onboarding-frontend-employee","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-cqztv5","acao":"atualizar","repo":"snr-senior-xt-frontend","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-zkrfja","acao":"atualizar","repo":"snr-seniorx-mcp","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-mf3pt6","acao":"atualizar","repo":"snr-sign-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdg6bkw-9cj5qh","acao":"atualizar","repo":"snr-xt-telemetry-commons","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-12T11:11:13.952Z"}
+{"id":"mwdob5y4-79otsb","acao":"atualizar","repo":"snr-candidatesearch-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-rp8vkk","acao":"atualizar","repo":"snr-digital-hiring-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-weq9nl","acao":"atualizar","repo":"snr-erpx-fnd-empresa-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-jzdgnw","acao":"atualizar","repo":"snr-gestao-pessoas-acesso","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-4auku9","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-xhsgmx","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-n1c6xl","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-ujvl8k","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-b6tk98","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-integrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-48u3b7","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-process-manager-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-ou53rn","acao":"atualizar","repo":"snr-hcm-legacy-integration-manager-frontend","grupo":"Integrador HCM","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-7v1r25","acao":"atualizar","repo":"snr-hcm-offboarding-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-c8l3s3","acao":"atualizar","repo":"snr-hcm-remuneration-analytics-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-dmv03t","acao":"atualizar","repo":"snr-hcm-replication-contract-employment-contract","grupo":"Integrador HCM","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-0tggp4","acao":"atualizar","repo":"snr-hcm-scripts","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-30o2xk","acao":"atualizar","repo":"snr-hcm-senior-x","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-p4zg62","acao":"atualizar","repo":"snr-hcm-tax-conference-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-rn6zs4","acao":"atualizar","repo":"snr-hcm-tax-conference-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-m7lhks","acao":"atualizar","repo":"snr-jobboard-integration","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-3b6kvh","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-wovhqx","acao":"atualizar","repo":"snr-leaf-hcm-qa2-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-upfagk","acao":"atualizar","repo":"snr-management-training-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-h3578e","acao":"atualizar","repo":"snr-onboarding-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-lgxov9","acao":"atualizar","repo":"snr-one-management-flow-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-3e024l","acao":"atualizar","repo":"snr-profileassessments-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-tw23dc","acao":"atualizar","repo":"snr-recruitment-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdob5y4-nvwe0o","acao":"atualizar","repo":"snr-recruitment-bff-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T14:58:56.860Z"}
+{"id":"mwdt2i4h-71glyw","acao":"atualizar","repo":"snr-arp-export-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-7j4yjg","acao":"atualizar","repo":"snr-career-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-zs7qey","acao":"atualizar","repo":"snr-clocking-calculation-engine","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-3c6o90","acao":"atualizar","repo":"snr-data-studio-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-7beezr","acao":"atualizar","repo":"snr-digital-hiring-recruiter-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-bkfdzq","acao":"atualizar","repo":"snr-ecm-ged-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-gr7ojp","acao":"atualizar","repo":"snr-gestao-pessoas-acesso","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-mbqx09","acao":"atualizar","repo":"snr-hcm-ai-assistants","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-uqiq9s","acao":"atualizar","repo":"snr-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-rh64lq","acao":"atualizar","repo":"snr-hcm-foundation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-dvtehq","acao":"atualizar","repo":"snr-hcm-foundation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-ih3379","acao":"atualizar","repo":"snr-hcm-foundation-position-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-067xo2","acao":"atualizar","repo":"snr-hcm-hierarchy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-qm20gt","acao":"atualizar","repo":"snr-hcm-hierarchy-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-jvda43","acao":"atualizar","repo":"snr-hcm-integracao","grupo":"Integrador HCM","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-0fol5x","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-uhhi3e","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-8t4wqv","acao":"atualizar","repo":"snr-hcm-remuneration-proposal-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-0l19q3","acao":"atualizar","repo":"snr-hcm-ui-testes","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-q3erv5","acao":"atualizar","repo":"snr-hcm-xt-notas","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-lv22p0","acao":"atualizar","repo":"snr-leaf-hcm-cem-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-9iwfi5","acao":"atualizar","repo":"snr-leaf-hcm-qa4-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwdt2i4h-nf5djx","acao":"atualizar","repo":"snr-remuneracao-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:12:10.817Z"}
+{"id":"mwduk4xd-4ovzf1","acao":"atualizar","repo":"snr-hcm-foundation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-aoyenf","acao":"atualizar","repo":"snr-hcm-foundation-position-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-g3luuo","acao":"atualizar","repo":"snr-hcm-hierarchy-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-p0nwfr","acao":"atualizar","repo":"snr-hcm-hierarchy-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-ck3y6k","acao":"atualizar","repo":"snr-hcm-integracao","grupo":"Integrador HCM","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-rgjs0w","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-database-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-b4s500","acao":"atualizar","repo":"snr-hcm-payroll-financial-statement-general-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-bjyizq","acao":"atualizar","repo":"snr-hcm-remuneration-proposal-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-1lly0z","acao":"atualizar","repo":"snr-hcm-ui-testes","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-e6mbmw","acao":"atualizar","repo":"snr-hcm-xt-notas","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-l15dji","acao":"atualizar","repo":"snr-leaf-hcm-cem-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-mq0rdy","acao":"atualizar","repo":"snr-leaf-hcm-qa4-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwduk4xd-qe9exp","acao":"atualizar","repo":"snr-remuneracao-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-12T17:53:53.137Z"}
+{"id":"mwev9bep-5d5tqu","acao":"atualizar","repo":"snr-agentx-service","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-jyflqz","acao":"atualizar","repo":"snr-analytics-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-qgcyid","acao":"atualizar","repo":"snr-analytics-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-c88769","acao":"atualizar","repo":"snr-analytics-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-apctez","acao":"atualizar","repo":"snr-auditing-log-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-3i6juf","acao":"atualizar","repo":"snr-career-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-5efpav","acao":"atualizar","repo":"snr-careers-search-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-iy4df4","acao":"atualizar","repo":"snr-clocking-event-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-6va1rm","acao":"atualizar","repo":"snr-data-studio-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-zr01i3","acao":"atualizar","repo":"snr-datalake-etl-jobs","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-y51oza","acao":"atualizar","repo":"snr-digital-hiring-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-r3849v","acao":"atualizar","repo":"snr-erpx-fnd-empresa-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-fi3p2e","acao":"atualizar","repo":"snr-gestao-pessoas-acesso","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-t3xe26","acao":"atualizar","repo":"snr-gestao-pessoas-angular-components","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-9p13d6","acao":"atualizar","repo":"snr-gestao-pessoas-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-acyxxn","acao":"atualizar","repo":"snr-hcm-ai-assistants","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-9zbiab","acao":"atualizar","repo":"snr-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-dcklj2","acao":"atualizar","repo":"snr-hcm-benefits-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-ci6x3x","acao":"atualizar","repo":"snr-hcm-benefits-data-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-8w7npi","acao":"atualizar","repo":"snr-hcm-benefits-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-iwjlqw","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-analytics-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-hfo8u9","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-m7snrc","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-hour-bank-engine-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-uakc5c","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-albqe9","acao":"atualizar","repo":"snr-hcm-database-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-0pbwqv","acao":"atualizar","repo":"snr-hcm-diversity-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-wh8bfh","acao":"atualizar","repo":"snr-hcm-diversity-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-supfxz","acao":"atualizar","repo":"snr-hcm-employee-contract-evaluation-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-vs1hmv","acao":"atualizar","repo":"snr-hcm-esocial-generator-pendency-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-q7b66i","acao":"atualizar","repo":"snr-hcm-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-ixgywc","acao":"atualizar","repo":"snr-hcm-ged-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-1kvndv","acao":"atualizar","repo":"snr-hcm-ged-database-migrate","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-wxme4z","acao":"atualizar","repo":"snr-hcm-ged-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-bvllz6","acao":"atualizar","repo":"snr-hcm-monthly-metrics-manager","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-euc887","acao":"atualizar","repo":"snr-hcm-offboarding-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-q3flwe","acao":"atualizar","repo":"snr-hcm-offboarding-request-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-m9paby","acao":"atualizar","repo":"snr-hcm-payroll-foundation-general-frontend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-oyiwx1","acao":"atualizar","repo":"snr-hcm-xt","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-kjaj6x","acao":"atualizar","repo":"snr-leaf-hcm-cem-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-fq5s16","acao":"atualizar","repo":"snr-leaf-hcm-folha04-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-eq46lp","acao":"atualizar","repo":"snr-leaf-hcm-folha05-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-fgbwac","acao":"atualizar","repo":"snr-leaf-hcm-folha06-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-17sjto","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-ah1w6o","acao":"atualizar","repo":"snr-leaf-hcm-qa3-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-fq10m4","acao":"atualizar","repo":"snr-leaf-hcm-qa4-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-mbgfzc","acao":"atualizar","repo":"snr-logs-process-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-hxsphp","acao":"atualizar","repo":"snr-management-panel-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-7o41rp","acao":"atualizar","repo":"snr-management-training-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-7ai2sw","acao":"atualizar","repo":"snr-onboarding-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-2p5jfh","acao":"atualizar","repo":"snr-senior-xt-frontend","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-0gn1r1","acao":"atualizar","repo":"snr-seniorx-mcp","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-710ggm","acao":"atualizar","repo":"snr-social-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-yukx0e","acao":"atualizar","repo":"snr-social-frontend-deprecated","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-ku8qwy","acao":"atualizar","repo":"snr-vacation-management-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwev9bep-hj8u4t","acao":"atualizar","repo":"snr-vacation-management-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T11:01:14.113Z"}
+{"id":"mwf04uko-6jnq8r","acao":"clonar","repo":"snr-audit-authorization","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:17:43.752Z"}
+{"id":"mwf04ys2-3mozkr","acao":"clonar","repo":"snr-audit-authorization-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:17:49.202Z"}
+{"id":"mwf053rh-6p9tal","acao":"clonar","repo":"snr-s3-sync","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:17:55.662Z"}
+{"id":"mwf057hl-jfsgg8","acao":"clonar","repo":"snr-multi-surveys-hcm-sync-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:18:00.489Z"}
+{"id":"mwf05su9-y6fhtm","acao":"atualizar","repo":"snr-audit-authorization","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:18:28.161Z"}
+{"id":"mwf05z0n-3uu9mh","acao":"atualizar","repo":"snr-audit-authorization","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:18:36.167Z"}
+{"id":"mwf05z0n-bbysa3","acao":"atualizar","repo":"snr-audit-authorization-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:18:36.167Z"}
+{"id":"mwf08fvw-dvyznl","acao":"clonar","repo":"snr-hcm-legacy-clocking-event-foundation-extractor-back","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:20:31.340Z"}
+{"id":"mwf08fvw-8juhee","acao":"clonar","repo":"snr-hcm-legacy-clocking-event-time-evaluation-extractor-back","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:20:31.340Z"}
+{"id":"mwf08yxb-jnoy7z","acao":"clonar","repo":"snr-atualizador-base-hcm","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf08yxb-r4nlp5","acao":"clonar","repo":"snr-fluxo-integracoes-hcm-x","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf08yxb-fakeer","acao":"clonar","repo":"snr-hcm-legacy-clocking-event-foundation-extractor-back","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf08yxb-2dnrcx","acao":"clonar","repo":"snr-hcm-legacy-clocking-event-time-evaluation-extractor-back","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf08yxb-vmp8zt","acao":"clonar","repo":"snr-integracao-erp-hcm","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf08yxb-lpgudk","acao":"clonar","repo":"snr-multi-surveys-hcm-employee-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf08yxb-3fvsre","acao":"clonar","repo":"snr-sara-hcm","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf08yxb-j5o042","acao":"clonar","repo":"snr-terraform-f5xc-hcm-prod","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:20:56.015Z"}
+{"id":"mwf0ohyn-2poqw7","acao":"clonar","repo":"snr-erpx-bnk-onboarding-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:33:00.527Z"}
+{"id":"mwf0ohyn-wnhvjo","acao":"clonar","repo":"snr-erpx-bnk-onboarding-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:33:00.527Z"}
+{"id":"mwf0ohyn-j0gq75","acao":"clonar","repo":"snr-onboarding","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:33:00.527Z"}
+{"id":"mwf0ohyn-7l53j2","acao":"clonar","repo":"snr-onboarding-template","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:33:00.527Z"}
+{"id":"mwf0q710-qd874b","acao":"clonar","repo":"snr-botfactory-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-heon18","acao":"clonar","repo":"snr-botfactory-conversation","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-1mlfeq","acao":"clonar","repo":"snr-botfactory-customization","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-kfd2od","acao":"clonar","repo":"snr-botfactory-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-q6whai","acao":"clonar","repo":"snr-botfactory-websocket-server","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-lmg8f8","acao":"clonar","repo":"snr-bpm-form-external-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-9mtv91","acao":"clonar","repo":"snr-cockpit-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-vod95l","acao":"clonar","repo":"snr-conector-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-jfozst","acao":"clonar","repo":"snr-conector-utils","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-u3r7pd","acao":"clonar","repo":"snr-contact-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-trr94o","acao":"clonar","repo":"snr-contact-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-e9drp9","acao":"clonar","repo":"snr-deadlock-killer","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-887ha9","acao":"clonar","repo":"snr-e-signature","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-ccuiga","acao":"clonar","repo":"snr-ecm-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-5zpm61","acao":"clonar","repo":"snr-ecm-form-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-7aeema","acao":"clonar","repo":"snr-ecm-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-qnsl34","acao":"clonar","repo":"snr-ecm-ged-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-cxyqof","acao":"clonar","repo":"snr-ecm-ged-sign","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-rmdp56","acao":"clonar","repo":"snr-ecm-sign-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-ygliwh","acao":"clonar","repo":"snr-entity-manager","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-n5a5y6","acao":"clonar","repo":"snr-facial-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-uuljp9","acao":"clonar","repo":"snr-flow-jira","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-nnwl0t","acao":"clonar","repo":"snr-flowai-agent-builder-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-fqv787","acao":"clonar","repo":"snr-flowai-agent-builder-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-805o09","acao":"clonar","repo":"snr-formio-angular-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-18hep4","acao":"clonar","repo":"snr-formio-bootstrap-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-fryzgx","acao":"clonar","repo":"snr-formio-core-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-hksed9","acao":"clonar","repo":"snr-formio-js-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-ai4rzd","acao":"clonar","repo":"snr-formio-text-mask-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-rgjfd8","acao":"clonar","repo":"snr-hom-flow-k8s-manifests","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-4sgrtz","acao":"clonar","repo":"snr-instant-messaging-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-kiqix5","acao":"clonar","repo":"snr-instant-messaging-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-vvpsww","acao":"clonar","repo":"snr-integrations-service-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-hvzpcm","acao":"clonar","repo":"snr-leaf-flow-k8s-manifests","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-l0l4bx","acao":"clonar","repo":"snr-leaf-xplatform-k8s-manifests","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-debw6d","acao":"clonar","repo":"snr-modelador-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-uimoww","acao":"clonar","repo":"snr-plutao-app-libs","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-9fc5kn","acao":"clonar","repo":"snr-pocs-senior-flow","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-p4e7m0","acao":"clonar","repo":"snr-process-pdf-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-qy8eof","acao":"clonar","repo":"snr-process-pdf-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-7dwrxm","acao":"clonar","repo":"snr-rating-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-4tsoz5","acao":"clonar","repo":"snr-simple-process-editor","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-yjvgs7","acao":"clonar","repo":"snr-tecnologia-aplicativos-lib","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-kdtgqw","acao":"clonar","repo":"snr-template-provider-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-g9rul3","acao":"clonar","repo":"snr-workflow-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-bw20n8","acao":"clonar","repo":"snr-workflow-cockpit","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-lci8hh","acao":"clonar","repo":"snr-workflow-cockpit-angular","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-f5hoah","acao":"clonar","repo":"snr-workflow-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-7drb0u","acao":"clonar","repo":"snr-xplatform-infra-as-code-leaf","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-japg8n","acao":"clonar","repo":"snr-xplatform-infra-terraform","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-3lh9e4","acao":"clonar","repo":"snr-xplatform-owner-management-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-igm4wg","acao":"clonar","repo":"snr-xplatform-owner-management-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0q710-p1d2za","acao":"clonar","repo":"snr-xplatform-ui-testes","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:19.668Z"}
+{"id":"mwf0qndp-s3ejl9","acao":"clonar","repo":"snr-authorization-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-ogs8fp","acao":"clonar","repo":"snr-botfactory-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-d08f9u","acao":"clonar","repo":"snr-botfactory-conversation","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-ag58da","acao":"clonar","repo":"snr-botfactory-customization","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-kt2tgb","acao":"clonar","repo":"snr-botfactory-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-lea772","acao":"clonar","repo":"snr-botfactory-websocket-server","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-pkrn9e","acao":"clonar","repo":"snr-bpm-form-external-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-txx4f5","acao":"clonar","repo":"snr-cockpit-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-a5j5xv","acao":"clonar","repo":"snr-conector-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-mi0t2w","acao":"clonar","repo":"snr-conector-utils","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-19pzt4","acao":"clonar","repo":"snr-contact-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-p5hkzz","acao":"clonar","repo":"snr-contact-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-sm8y14","acao":"clonar","repo":"snr-deadlock-killer","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-tt1xn9","acao":"clonar","repo":"snr-e-signature","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-b5o376","acao":"clonar","repo":"snr-ecm-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-an2wq7","acao":"clonar","repo":"snr-ecm-form-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-vah9z7","acao":"clonar","repo":"snr-ecm-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-3rp1v2","acao":"clonar","repo":"snr-ecm-ged-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-vf50u8","acao":"clonar","repo":"snr-ecm-ged-sign","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-wmvysw","acao":"clonar","repo":"snr-ecm-sign-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-lu32s0","acao":"clonar","repo":"snr-entity-manager","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-cp9jmn","acao":"clonar","repo":"snr-facial-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-wff09z","acao":"clonar","repo":"snr-flow-jira","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-3ulmxe","acao":"clonar","repo":"snr-flowai-agent-builder-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-3w0wgi","acao":"clonar","repo":"snr-flowai-agent-builder-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-kpp6bp","acao":"clonar","repo":"snr-formio-angular-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-qhomgu","acao":"clonar","repo":"snr-formio-bootstrap-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-vusd1w","acao":"clonar","repo":"snr-formio-core-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-jq58ej","acao":"clonar","repo":"snr-formio-js-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-p6uaxg","acao":"clonar","repo":"snr-formio-text-mask-fork","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-gvw98g","acao":"clonar","repo":"snr-hom-flow-k8s-manifests","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-6a67s8","acao":"clonar","repo":"snr-iassist","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-3dch87","acao":"clonar","repo":"snr-iassist-chatbot","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-1yc1ga","acao":"clonar","repo":"snr-iassist-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-3gh3cm","acao":"clonar","repo":"snr-iassist-webhook-flex","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-sowezm","acao":"clonar","repo":"snr-instant-messaging-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-aratui","acao":"clonar","repo":"snr-instant-messaging-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-q1ozp6","acao":"clonar","repo":"snr-integrations-service-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-m3q77w","acao":"clonar","repo":"snr-java-iassist-client","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-uvw6hi","acao":"clonar","repo":"snr-leaf-flow-k8s-manifests","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-k6x74b","acao":"clonar","repo":"snr-leaf-xplatform-k8s-manifests","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-dlxp70","acao":"clonar","repo":"snr-modelador-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-y130d3","acao":"clonar","repo":"snr-plutao-app-libs","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-zvuo0t","acao":"clonar","repo":"snr-pocs-senior-flow","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-v3q8pd","acao":"clonar","repo":"snr-process-pdf-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-ymfdax","acao":"clonar","repo":"snr-process-pdf-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-vmdu61","acao":"clonar","repo":"snr-rating-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-dw9ejb","acao":"clonar","repo":"snr-seniorx-platform-roles-iac","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-r74n9u","acao":"clonar","repo":"snr-simple-process-editor","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-lax22f","acao":"clonar","repo":"snr-superapp-jornadas-mobile","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-3hhupa","acao":"clonar","repo":"snr-tecnologia-aplicativos-lib","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-hcgrzo","acao":"clonar","repo":"snr-template-provider-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-emiyg4","acao":"clonar","repo":"snr-user-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-lgn3au","acao":"clonar","repo":"snr-whatsapp-authentication-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-r42yb5","acao":"clonar","repo":"snr-workflow-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-vzbdwv","acao":"clonar","repo":"snr-workflow-cockpit","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-gvt6q4","acao":"clonar","repo":"snr-workflow-cockpit-angular","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-m5i6c9","acao":"clonar","repo":"snr-workflow-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-zchmgh","acao":"clonar","repo":"snr-xplatform-infra-as-code-leaf","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-j52ltm","acao":"clonar","repo":"snr-xplatform-infra-terraform","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-16de16","acao":"clonar","repo":"snr-xplatform-owner-management-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-jk36zt","acao":"clonar","repo":"snr-xplatform-owner-management-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0qndp-pbh3kl","acao":"clonar","repo":"snr-xplatform-ui-testes","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T13:34:40.861Z"}
+{"id":"mwf0rjgi-jc92h2","acao":"atualizar","repo":"snr-multi-surveys-hcm-employee-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T13:35:22.434Z"}
+{"id":"mwfb5lj9-wcwta9","acao":"clonar","repo":"snr-authorization-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T18:26:14.469Z"}
+{"id":"mwfb6buk-j7q776","acao":"clonar","repo":"snr-user-account","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T18:26:48.572Z"}
+{"id":"mwfb6buk-fv5rwl","acao":"clonar","repo":"snr-user-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T18:26:48.572Z"}
+{"id":"mwfb6buk-gf88bq","acao":"clonar","repo":"snr-users-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T18:26:48.572Z"}
+{"id":"mwfb7ds4-je3q5c","acao":"clonar","repo":"snr-dataset-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:27:37.732Z"}
+{"id":"mwfb7ds4-lfkfwg","acao":"clonar","repo":"snr-dataset-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:27:37.732Z"}
+{"id":"mwfb7ukf-kn5uej","acao":"clonar","repo":"snr-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T18:27:59.487Z"}
+{"id":"mwfb8crp-quotz8","acao":"clonar","repo":"snr-crm-senior-views-visao-dinamica","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:28:23.077Z"}
+{"id":"mwfb8crp-mphxo5","acao":"clonar","repo":"snr-gdc-data-viewer","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:28:23.077Z"}
+{"id":"mwfb8crp-vl0q0h","acao":"clonar","repo":"snr-gitlab-copilot-reviewer","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T18:28:23.077Z"}
+{"id":"mwfbb0ac-2dmc7t","acao":"clonar","repo":"snr-agro-shared-reports-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-ajftkz","acao":"clonar","repo":"snr-datalake-report","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-8qom26","acao":"clonar","repo":"snr-go-platform-report-database-client","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-89d2iw","acao":"clonar","repo":"snr-jasper-report-engine","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-uoz8cp","acao":"clonar","repo":"snr-jasperreports-functions","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-gnokhn","acao":"clonar","repo":"snr-pbi-reports-dse","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-axtf8a","acao":"clonar","repo":"snr-report-database","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-az9y2t","acao":"clonar","repo":"snr-report-database-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-04b7pd","acao":"clonar","repo":"snr-report-database-updater","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-6eiru5","acao":"clonar","repo":"snr-report-datasource","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-aum1n7","acao":"clonar","repo":"snr-report-datatypes","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-7ftx5u","acao":"clonar","repo":"snr-report-driver","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-rjuqys","acao":"clonar","repo":"snr-report-engine","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-qot2p4","acao":"clonar","repo":"snr-report-executor","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-7lmy8n","acao":"clonar","repo":"snr-report-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfbb0ac-7iafn0","acao":"clonar","repo":"snr-reports-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T18:30:26.868Z"}
+{"id":"mwfkby0w-gxzw94","acao":"atualizar","repo":"snr-agentx","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-8lz6yj","acao":"atualizar","repo":"snr-agentx-service","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-73632w","acao":"atualizar","repo":"snr-bpm-executor-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-iwx8tz","acao":"atualizar","repo":"snr-career-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-fldiqy","acao":"atualizar","repo":"snr-career-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-6cd7yq","acao":"atualizar","repo":"snr-datalake-etl-jobs","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-qo87e2","acao":"atualizar","repo":"snr-erpx-fnd-empresa-backend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-hrvh3x","acao":"atualizar","repo":"snr-erpx-fnd-empresa-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-16seaz","acao":"atualizar","repo":"snr-ged-utils","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-purxhq","acao":"atualizar","repo":"snr-gestao-pessoas-acesso","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-qjb1eg","acao":"atualizar","repo":"snr-hcm-advanced-filter-engine","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-wwx3t1","acao":"atualizar","repo":"snr-hcm-advanced-filter-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-ddszoc","acao":"atualizar","repo":"snr-hcm-advanced-filter-general-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-3ix4uv","acao":"atualizar","repo":"snr-hcm-ai-assistants","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-llwwvg","acao":"atualizar","repo":"snr-hcm-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-g613cy","acao":"atualizar","repo":"snr-hcm-carga-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-h9tx9f","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-general-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-f3a27d","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-process-manager-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-9xmwfn","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-aywoq5","acao":"atualizar","repo":"snr-hcm-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-agtins","acao":"atualizar","repo":"snr-hcm-contract-employee-history-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-9f0v7s","acao":"atualizar","repo":"snr-hcm-contract-employment-additional-info-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-db9qtw","acao":"atualizar","repo":"snr-hcm-contract-employment-additional-info-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-f7o8fq","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-admission-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-yr150t","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-qe9y2k","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-3cs883","acao":"atualizar","repo":"snr-hcm-contract-report-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-f8m6vm","acao":"atualizar","repo":"snr-hcm-entity-lookups","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-vaz325","acao":"atualizar","repo":"snr-hcm-esocial-erpx-consolidate-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-b39ft5","acao":"atualizar","repo":"snr-hcm-esocial-generator-pendency-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-jf6mmy","acao":"atualizar","repo":"snr-hcm-esocial-generator-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-uch8x7","acao":"atualizar","repo":"snr-hcm-esocial-manager-integrator-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-czyqfs","acao":"atualizar","repo":"snr-hcm-foundation-person-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-9r8ikn","acao":"atualizar","repo":"snr-hcm-foundation-position-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-m5rcm0","acao":"atualizar","repo":"snr-hcm-foundation-processor-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-644eck","acao":"atualizar","repo":"snr-hcm-foundation-shared","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-xe19vo","acao":"atualizar","repo":"snr-hcm-foundation-work-schedule-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-u9jo5k","acao":"atualizar","repo":"snr-hcm-frontend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-cgcznq","acao":"atualizar","repo":"snr-hcm-job-scheduler","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-xhfiw0","acao":"atualizar","repo":"snr-hcm-jornadas-api-test","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-b19jad","acao":"atualizar","repo":"snr-hcm-legacy-contract-extractor-backend","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-tslf4s","acao":"atualizar","repo":"snr-hcm-parallel-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-zq7nyz","acao":"atualizar","repo":"snr-hcm-payroll-cache-data","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-bfejgh","acao":"atualizar","repo":"snr-hcm-payroll-vacation-general-processor-backend","grupo":"Gestao de pessoas HCM Folha X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-u9r60o","acao":"atualizar","repo":"snr-hcm-replication-clocking-event-foundation-general","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-ijmowc","acao":"atualizar","repo":"snr-hcm-replication-contract-employment-additional-info","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-th9ldx","acao":"atualizar","repo":"snr-hcm-replication-contract-employment-contract","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-t0jgr8","acao":"atualizar","repo":"snr-hcm-replication-foundation-general","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-bq00b5","acao":"atualizar","repo":"snr-hcm-replication-foundation-position","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-rj2zyv","acao":"atualizar","repo":"snr-hcm-replication-work-schedule","grupo":"Integrador HCM","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-nsg5jg","acao":"atualizar","repo":"snr-hcm-senior-x","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-hv328d","acao":"atualizar","repo":"snr-hcm-test-commons","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-j38i0l","acao":"atualizar","repo":"snr-hcm-ui-testes","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-lypg9z","acao":"atualizar","repo":"snr-hcm-xt","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-u2ha1w","acao":"atualizar","repo":"snr-hcm-xt-notas","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-h4c6yh","acao":"atualizar","repo":"snr-jasper-report-engine","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-hymir8","acao":"atualizar","repo":"snr-leaf-hcm-cem-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-147kdl","acao":"atualizar","repo":"snr-leaf-hcm-folha04-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-f49kdt","acao":"atualizar","repo":"snr-leaf-hcm-folha05-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-6wrzpu","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-yketxg","acao":"atualizar","repo":"snr-leaf-hcm-qa2-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-9vzq9l","acao":"atualizar","repo":"snr-leaf-hcm-qa4-k8s-manifests","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-fsvjw8","acao":"atualizar","repo":"snr-leaf-xplatform-k8s-manifests","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-pwcey2","acao":"atualizar","repo":"snr-logs-process-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-nert6u","acao":"atualizar","repo":"snr-mcp-senior-tasks-toolkit","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-ulxval","acao":"atualizar","repo":"snr-payroll-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-dt29zt","acao":"atualizar","repo":"snr-platform-app-manager","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-m0nsoo","acao":"atualizar","repo":"snr-platform-data","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-wyffni","acao":"atualizar","repo":"snr-senior-platform-authentication-ui","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-5jegc1","acao":"atualizar","repo":"snr-seniorx-mcp","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-hvlgau","acao":"atualizar","repo":"snr-seniorx-platform-roles-iac","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-bvt0qv","acao":"atualizar","repo":"snr-social-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-17k3ap","acao":"atualizar","repo":"snr-vacancymanagement-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwfkby0w-q1cx55","acao":"atualizar","repo":"snr-whatsapp-authentication-frontend","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-13T22:43:07.136Z"}
+{"id":"mwgdebm3-ibrhfo","acao":"clonar","repo":"snr-wiipo","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-14T12:16:46.923Z"}
+{"id":"mwgdebm3-s5mkfq","acao":"clonar","repo":"snr-wiipo-notas","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-14T12:16:46.923Z"}
+{"id":"mwgdeu81-3tra87","acao":"clonar","repo":"snr-app-employee","grupo":"Integrador HCM","solicitadoEm":"2026-11-14T12:17:11.041Z"}
+{"id":"mwgdeu81-yvck0a","acao":"clonar","repo":"snr-app-employee-notification-backend","grupo":"Integrador HCM","solicitadoEm":"2026-11-14T12:17:11.041Z"}
+{"id":"mwgdeu81-fy2z2q","acao":"clonar","repo":"snr-happiness-index-backend","grupo":"Integrador HCM","solicitadoEm":"2026-11-14T12:17:11.041Z"}
+{"id":"mwgdeu81-cn6fx7","acao":"clonar","repo":"snr-waapi-jornadas","grupo":"Integrador HCM","solicitadoEm":"2026-11-14T12:17:11.041Z"}
+{"id":"mwgg6qnu-vdfd3w","acao":"clonar","repo":"snr-ats-document-process-backend","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T13:34:52.026Z"}
+{"id":"mwgjebw0-0oficf","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T15:04:44.976Z"}
+{"id":"mwgjebw0-blvcmj","acao":"atualizar","repo":"snr-leaf-hcm-qa3-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T15:04:44.976Z"}
+{"id":"mwgjebw0-bcu3t9","acao":"atualizar","repo":"snr-report-executor","pasta":"Plataforma Senior X","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-14T15:04:44.976Z"}
+{"id":"mwglbn3i-9k380l","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T15:58:38.766Z"}
+{"id":"mwglbn3i-dkn8yh","acao":"atualizar","repo":"snr-leaf-hcm-qa3-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T15:58:38.766Z"}
+{"id":"mwglbn3i-wzg8os","acao":"atualizar","repo":"snr-report-executor","pasta":"Plataforma Senior X","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-14T15:58:38.766Z"}
+{"id":"mwgnoapd-uhoi48","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:04:28.465Z"}
+{"id":"mwgp8ah8-6r9u3v","acao":"clonar","repo":"snr-cognitive-squad","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-kuj8yx","acao":"clonar","repo":"snr-erpx-bnk-pag-register-payroll-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-lpvdj6","acao":"clonar","repo":"snr-erpx-bnk-pag-salario-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-hietkw","acao":"clonar","repo":"snr-erpx-datacenter-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-96k043","acao":"clonar","repo":"snr-erpx-entity-lib","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-vlr096","acao":"clonar","repo":"snr-erpx-fin-database-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-h911ch","acao":"clonar","repo":"snr-erpx-fin-financas-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-4gif4n","acao":"clonar","repo":"snr-erpx-fin-financeiro-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-odh66t","acao":"clonar","repo":"snr-erpx-fin-rat-database-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-698qkf","acao":"clonar","repo":"snr-erpx-fin-rat-foundation","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah8-lc8b5u","acao":"clonar","repo":"snr-erpx-fin-rateio-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.908Z"}
+{"id":"mwgp8ah9-58jwqj","acao":"clonar","repo":"snr-erpx-fin-rateio-foundation-frontend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-yp4xjv","acao":"clonar","repo":"snr-erpx-fin-rateio-frontend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-nr7h6e","acao":"clonar","repo":"snr-erpx-fnd-database-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-nyce3q","acao":"clonar","repo":"snr-erpx-fnd-fiscal-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-uvpgs7","acao":"clonar","repo":"snr-erpx-fnd-fiscal-frontend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-qb3hcu","acao":"clonar","repo":"snr-erpx-replication-fnd-empresa","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-ujiebx","acao":"clonar","repo":"snr-gestao-pessoas-aplicativos","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-9epyjk","acao":"clonar","repo":"snr-mcp-proxy","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-6wjnn1","acao":"clonar","repo":"snr-replication-journey-flexibilization-general","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-77c5j5","acao":"clonar","repo":"snr-replication-legal-register-shared","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-6cijgo","acao":"clonar","repo":"snr-replication-tax-obligation-shared","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-xbvcob","acao":"clonar","repo":"snr-tax-obligation-shared-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-413xvs","acao":"clonar","repo":"snr-tax-obligation-shared-frontend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwgp8ah9-2go3l3","acao":"clonar","repo":"snr-vetorhxt-app","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-14T17:48:00.909Z"}
+{"id":"mwhtndbv-kr6i34","acao":"clonar","repo":"snr-erpx-fnd-api-tests","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T12:39:29.083Z"}
+{"id":"mwhuq9ft-fg7jcu","acao":"clonar","repo":"snr-biometric-interfaces-lib","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:09:43.625Z"}
+{"id":"mwhuq9ft-6q8kvb","acao":"clonar","repo":"snr-gestao-ponto-package","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:09:43.625Z"}
+{"id":"mwhuq9ft-6upbi3","acao":"clonar","repo":"snr-ponto-jornadas-mobile","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:09:43.625Z"}
+{"id":"mwhus16x-8q1yj7","acao":"atualizar","repo":"snr-arp-clocking-backend","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:11:06.249Z"}
+{"id":"mwhus16x-m8c52f","acao":"atualizar","repo":"snr-automacao-ponto-g7","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:11:06.249Z"}
+{"id":"mwhus16x-gy7ibt","acao":"atualizar","repo":"snr-biometric-interfaces-lib","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:11:06.249Z"}
+{"id":"mwhus16x-00600u","acao":"atualizar","repo":"snr-gestao-ponto-package","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:11:06.249Z"}
+{"id":"mwhus16x-6y6ejs","acao":"atualizar","repo":"snr-ponto-jornadas-mobile","pasta":"Gestao de pessoas HCM X/Gestao do Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:11:06.249Z"}
+{"id":"mwhvbzkq-l10o51","acao":"atualizar","repo":"snr-leaf-hcm-folha06-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:26:37.274Z"}
+{"id":"mwhvbzkq-kutym0","acao":"atualizar","repo":"snr-leaf-hcm-qa3-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:26:37.274Z"}
+{"id":"mwhw5ixr-uyny6f","acao":"atualizar","repo":"snr-leaf-hcm-folha06-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:49:35.391Z"}
+{"id":"mwhw5ixr-lx2ozs","acao":"atualizar","repo":"snr-leaf-hcm-qa3-k8s-manifests","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T13:49:35.391Z"}
+{"id":"mwiadr46-eio2f9","acao":"clonar","repo":"snr-gestao-pessoas-integracao","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:27:53.862Z"}
+{"id":"mwiadr46-m7ydlp","acao":"clonar","repo":"snr-gestao-pessoas-delphi","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:27:53.862Z"}
+{"id":"mwiadr46-3otbbd","acao":"clonar","repo":"snr-svcl-fontes","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:27:53.862Z"}
+{"id":"mwiadr46-ittvlr","acao":"clonar","repo":"snr-svcl-lib","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:27:53.862Z"}
+{"id":"mwiafq2l-c4c388","acao":"clonar","repo":"snr-svcl-fontes","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:29:25.821Z"}
+{"id":"mwiafq2l-akibrh","acao":"clonar","repo":"snr-svcl-lib","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:29:25.821Z"}
+{"id":"mwiafq2l-eyboks","acao":"clonar","repo":"snr-gestao-ponto-nova-interface-testes","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:29:25.821Z"}
+{"id":"mwiahbq0-gfhs1a","acao":"clonar","repo":"snr-sprint-metrics","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T20:30:40.536Z"}
+{"id":"mwial60r-epugbp","acao":"clonar","repo":"snr-moods-backend","pasta":"Gestao de pessoas HCM X/Moods Pesquisa e clima","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T20:33:39.771Z"}
+{"id":"mwialjvo-v3rfql","acao":"clonar","repo":"snr-moods-answer-frontend","pasta":"Gestao de pessoas HCM X/Moods Pesquisa e clima","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T20:33:57.733Z"}
+{"id":"mwiam59p-puud8p","acao":"clonar","repo":"snr-moods-data-back","pasta":"Gestao de pessoas HCM X/Moods Pesquisa e clima","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T20:34:25.453Z"}
+{"id":"mwiamv9g-79ae03","acao":"clonar","repo":"snr-moods-management-frontend","pasta":"Gestao de pessoas HCM X/Moods Pesquisa e clima","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T20:34:59.140Z"}
+{"id":"mwiarora-x0vkrz","acao":"atualizar","repo":"snr-leaf-hcm-folha05-k8s-manifests","pasta":"Gestao de pessoas HCM X/Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T20:38:43.990Z"}
+{"id":"mwibhwml-zz9bhd","acao":"clonar","repo":"snr-sara-whatsapp","pasta":"Gestao de pessoas HCM X/Sara no Whats App","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T20:59:07.245Z"}
+{"id":"mwiblwkf-oq9n8r","acao":"clonar","repo":"snr-proxy","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-kcmine","acao":"clonar","repo":"snr-sara-agente-novasoft","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-78ia01","acao":"clonar","repo":"snr-sara-agentes","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-abphx4","acao":"clonar","repo":"snr-sara-agentes-traducao","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-72lvf9","acao":"clonar","repo":"snr-sara-assistant-knowledge-base","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-5ia4pe","acao":"clonar","repo":"snr-sara-tic-backend","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-oerkgl","acao":"clonar","repo":"snr-sara-tic-backstage-backend","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-sl7zw7","acao":"clonar","repo":"snr-sara-tic-backstage-frontend","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-w20hk3","acao":"clonar","repo":"snr-sara-tic-frontend","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwiblwkf-2mv03u","acao":"clonar","repo":"snr-sara-tic-infra","pasta":"Tecnologia X/Sara Agentes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:02:13.791Z"}
+{"id":"mwibqe2h-i6yggt","acao":"clonar","repo":"snr-pesquisa-salarial","pasta":"Gestao de pessoas HCM X/Pesquisa Salarial","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T21:05:43.097Z"}
+{"id":"mwic2j93-7o3u11","acao":"clonar","repo":"snr-sam-administration-cadastros-frontend","pasta":"Tecnologia X/Integracoes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:15:09.687Z"}
+{"id":"mwic2j93-5tme8k","acao":"clonar","repo":"snr-sam-aplicacao-cadastros-frontend","pasta":"Tecnologia X/Integracoes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:15:09.687Z"}
+{"id":"mwic2j93-bsjqfm","acao":"clonar","repo":"snr-sam-portaria-cadastros-frontend","pasta":"Tecnologia X/Integracoes","grupo":"Tecnologia X","solicitadoEm":"2026-11-15T21:15:09.687Z"}
+{"id":"mwic58q3-7q1up1","acao":"clonar","repo":"snr-s-secure-integrador","pasta":"Integrador HCM","grupo":"Integrador HCM","solicitadoEm":"2026-11-15T21:17:16.011Z"}
+{"id":"mwicptkf-u837mg","acao":"clonar","repo":"snr-asas-fontes","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-zmd9xm","acao":"clonar","repo":"snr-asas-gss","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-8segpk","acao":"clonar","repo":"snr-asas-lib","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-90cg7h","acao":"clonar","repo":"snr-atualizador-base-ronda","pasta":"Gestao de pessoas HCM X/Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-wtsckj","acao":"clonar","repo":"snr-cef4xt","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-2dmkwp","acao":"clonar","repo":"snr-external-libs","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-o7evfp","acao":"clonar","repo":"snr-face-dispatch-epi-backend","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-wb5tan","acao":"clonar","repo":"snr-fast-lib","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-pjvvmb","acao":"clonar","repo":"snr-jdbc-monitor-fontes","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-qvupxb","acao":"clonar","repo":"snr-lgpd-api-app-g6","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-2vinqm","acao":"clonar","repo":"snr-lkunits-fontes","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-7dcie1","acao":"clonar","repo":"snr-mnt-gep-bash-util","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-wzv5ht","acao":"clonar","repo":"snr-seniortools-fontes","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwicptkf-ra2i55","acao":"clonar","repo":"snr-xmls-esocial","pasta":"Gestao de pessoas HCM XT/Gestao de pessoas Fontes","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-15T21:33:16.143Z"}
+{"id":"mwikpi1j-kx6u0l","acao":"atualizar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT/Gestao de pessoas Fontes","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T01:16:58.135Z"}
+{"id":"mwil8brz-6thivt","acao":"atualizar","repo":"snr-hcm-management-panel-automation","pasta":"Gestao de pessoas HCM X/Painel de gestao","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T01:31:36.479Z"}
+{"id":"mwil8brz-xi72s9","acao":"atualizar","repo":"snr-leaf-hcm-folha04-k8s-manifests","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T01:31:36.479Z"}
+{"id":"mwil8brz-f76rz9","acao":"atualizar","repo":"snr-leaf-hcm-folha05-k8s-manifests","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T01:31:36.479Z"}
+{"id":"mwilltw3-t7naol","acao":"atualizar","repo":"snr-hcm-management-panel-automation","pasta":"Gestao de pessoas HCM X/Painel de gestao","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T01:42:06.483Z"}
+{"id":"mwilltw3-x8a3ar","acao":"atualizar","repo":"snr-leaf-hcm-folha04-k8s-manifests","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T01:42:06.483Z"}
+{"id":"mwilltw3-0vycxr","acao":"atualizar","repo":"snr-leaf-hcm-folha05-k8s-manifests","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T01:42:06.483Z"}
+{"id":"mwiln5y0-wsmnd0","acao":"atualizar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT/Gestao de pessoas Fontes","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T01:43:08.760Z"}
+{"id":"mwim2ykm-f1qldm","acao":"clonar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T01:55:25.702Z"}
+{"id":"mwimsty3-zl1tf0","acao":"atualizar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T02:15:32.763Z"}
+{"id":"mwimws0m-1v1kah","acao":"atualizar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T02:18:36.886Z"}
+{"id":"mwimzyw7-eat4p1","acao":"atualizar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT/Gestao de pessoas Fontes","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T02:21:05.767Z"}
+{"id":"mwin0mg7-4rngcf","acao":"atualizar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT/Gestao de pessoas Fontes","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T02:21:36.295Z"}
+{"id":"mwjbtnev-si7ftu","acao":"atualizar","repo":"snr-entity-manager","pasta":"Plataforma Senior X","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-4t2ztl","acao":"atualizar","repo":"snr-erpx-bnk-onboarding-backend","pasta":"Plataforma Senior X","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-u0ro8l","acao":"atualizar","repo":"snr-erpx-fnd-financeiro-backend","pasta":"Gestao de pessoas HCM X/Admissao digital","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-ek8ner","acao":"atualizar","repo":"snr-gestao-pessoas-acesso","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-yn8sl3","acao":"atualizar","repo":"snr-gestao-pessoas-aplicativos","pasta":"Gestao de pessoas HCM XT/Ponto","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-zwy4mi","acao":"atualizar","repo":"snr-gestao-pessoas-fontes","pasta":"Gestao de pessoas HCM XT/Gestao de pessoas Fontes","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-lmn7oh","acao":"atualizar","repo":"snr-hcm-ai-assistants","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-1dlaz5","acao":"atualizar","repo":"snr-hcm-clocking-event-foundation-general-backend","pasta":"Gestao de pessoas HCM X/Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-bvdxod","acao":"atualizar","repo":"snr-hcm-clocking-event-time-evaluation-integrator-backend","pasta":"Gestao de pessoas HCM X/Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-i4hoc5","acao":"atualizar","repo":"snr-hcm-contract-employment-contract-backend","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-xx3tcr","acao":"atualizar","repo":"snr-hcm-senior-x","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-gbfqa0","acao":"atualizar","repo":"snr-hcm-ui-testes","pasta":"Gestao de pessoas HCM X/Admissao digital","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-cvpe6o","acao":"atualizar","repo":"snr-hcm-xt","pasta":"Gestao de pessoas HCM XT","grupo":"Gestao de pessoas HCM XT","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-kur4qt","acao":"atualizar","repo":"snr-leaf-hcm-cem-k8s-manifests","pasta":"Gestao de pessoas HCM X/Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-cn2ii7","acao":"atualizar","repo":"snr-leaf-hcm-folha04-k8s-manifests","pasta":"Gestao de pessoas HCM X/Folha X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-imur2a","acao":"atualizar","repo":"snr-leaf-hcm-folha06-k8s-manifests","pasta":"Gestao de pessoas HCM X/Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-p51x11","acao":"atualizar","repo":"snr-leaf-hcm-k8s-manifests","pasta":"Gestao de pessoas HCM X/Painel de gestao","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-9cei0q","acao":"atualizar","repo":"snr-leaf-hcm-qa4-k8s-manifests","pasta":"Gestao de pessoas HCM X/Ponto","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-n9xxie","acao":"atualizar","repo":"snr-leaf-xplatform-k8s-manifests","pasta":"Plataforma Senior X","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-fbhnfr","acao":"atualizar","repo":"snr-platform-data","pasta":"Plataforma Senior X","grupo":"Plataforma Senior X","solicitadoEm":"2026-11-16T13:56:01.351Z"}
+{"id":"mwjbtnev-eeg9rt","acao":"atualizar","repo":"snr-users-frontend","pasta":"Gestao de pessoas HCM X","grupo":"Gestao de pessoas HCM X","solicitadoEm":"2026-11-16T13:56:01.351Z"}

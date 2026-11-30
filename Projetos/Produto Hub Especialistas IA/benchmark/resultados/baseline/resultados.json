@@ -1,0 +1,104 @@
+[
+  {
+    "id": "cod-desempenho-media",
+    "agente": "consulta-codigo",
+    "produto": "Gestao de Desempenho",
+    "http": 200,
+    "segundos": 147,
+    "caseId": "ed6eae8e",
+    "nota": 83,
+    "creditos": 4.7059,
+    "tempoAgente": "146.9s",
+    "contextoPct": "12.5",
+    "promptChars": 7532,
+    "formatoOk": true,
+    "falhas": [
+      "Cita que so o consenso concluido entra"
+    ]
+  },
+  {
+    "id": "cod-integrador-demonstrativo",
+    "agente": "consulta-codigo",
+    "produto": "Integrador HCM / Painel de Gestao",
+    "http": 200,
+    "segundos": 99,
+    "caseId": "ede74219",
+    "nota": 50,
+    "creditos": 3.1356,
+    "tempoAgente": "98.5s",
+    "contextoPct": "20.2",
+    "promptChars": 7563,
+    "formatoOk": true,
+    "falhas": [
+      "Encontra o workflow do fluxo",
+      "Encontra onde a excecao e lancada",
+      "Identifica a dependencia: registro do demonstrativo"
+    ]
+  },
+  {
+    "id": "doc-demonstrativo-requisitos",
+    "agente": "consulta-documentacao",
+    "produto": "Administracao de Pessoal / Painel de Gestao",
+    "http": 200,
+    "segundos": 51,
+    "caseId": "ab151f5a",
+    "nota": 100,
+    "creditos": 0.8237,
+    "tempoAgente": "50.6s",
+    "contextoPct": "7.9",
+    "promptChars": 2705,
+    "formatoOk": true,
+    "falhas": []
+  },
+  {
+    "id": "kcs-demonstrativo-requisitos",
+    "agente": "consulta-kcs",
+    "produto": "Administracao de Pessoal / Painel de Gestao",
+    "http": 200,
+    "segundos": 47,
+    "caseId": "aace2c8a",
+    "nota": 100,
+    "creditos": 0.5347,
+    "tempoAgente": "47.3s",
+    "contextoPct": "6.1",
+    "promptChars": 3128,
+    "formatoOk": true,
+    "falhas": []
+  },
+  {
+    "id": "cxd-desempenho-media",
+    "agente": "codigo-x-documentacao",
+    "produto": "Gestao de Desempenho",
+    "http": 200,
+    "segundos": 119,
+    "caseId": "1e1985d0",
+    "nota": 71,
+    "creditos": 3.434,
+    "tempoAgente": "118.8s",
+    "contextoPct": "16.3",
+    "promptChars": 7871,
+    "formatoOk": true,
+    "falhas": [
+      "Pagina oficial de formas de calculo",
+      "Aponta lacuna: valor convertido exibido em tela / conceito pela media real"
+    ]
+  },
+  {
+    "id": "tarefa-desempenho-homolog",
+    "agente": "criador-tarefas",
+    "produto": "Gestao de Desempenho",
+    "http": 200,
+    "segundos": 57,
+    "caseId": "4a32d68d",
+    "nota": 100,
+    "creditos": 0.2459,
+    "tempoAgente": "28.7s",
+    "contextoPct": "6.1",
+    "promptChars": 13010,
+    "ocrMs": 26389,
+    "scoreTarefa": 93,
+    "statusTarefa": "incompleto",
+    "formatoOk": true,
+    "falhas": []
+  }
+]

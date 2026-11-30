@@ -1,0 +1,133 @@
+/* Home (redesign 10/11/2026): hero compacto + grid de especialistas.
+   Cores e fonte vem dos tokens --senior-* (styles.scss), validos nos 2 temas. */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xmedium);
+  margin: var(--space-xsmall) 0 var(--space-xbig);
+}
+.hero-texto {
+  max-width: 620px;
+}
+.eyebrow {
+  margin: 0 0 var(--space-xsmall);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--senior-primary-text);
+}
+.hero h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--senior-text-primary);
+}
+.hero-desc {
+  margin: var(--space-small) 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--senior-text-secondary);
+}
+
+/* Formas abstratas discretas (linhas e blocos), so decorativas */
+.hero-forma {
+  position: relative;
+  width: 260px;
+  height: 140px;
+  flex-shrink: 0;
+}
+.f {
+  position: absolute;
+  border-radius: var(--radius-xxbig);
+}
+.f1 {
+  left: 0;
+  top: 24px;
+  width: 110px;
+  height: 60px;
+  border: 1.5px solid var(--senior-border-hover);
+}
+/* Bloco com o degrade oficial e o simbolo oficial em branco (filtro de cor, sem redesenho). */
+.marca-tile {
+  position: absolute;
+  left: 70px;
+  top: 10px;
+  width: 120px;
+  height: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: var(--senior-gradient);
+  box-shadow: 0 8px 24px rgba(14, 134, 106, 0.18);
+}
+.marca-tile img {
+  display: block;
+  width: 44px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+.f4 {
+  left: 160px;
+  top: 40px;
+  width: 100px;
+  height: 80px;
+  border: 1.5px solid var(--senior-border-hover);
+  border-right: none;
+  border-bottom: none;
+  border-radius: var(--radius-xxbig) 0 0 0;
+}
+
+.esp-titulo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--senior-text-primary);
+  margin-bottom: var(--space-default);
+}
+
+.estado {
+  padding: var(--space-default) var(--space-xmedium);
+  margin-bottom: var(--space-default);
+  background: var(--senior-surface);
+  border: 1px solid var(--senior-border);
+  border-radius: var(--radius-xxbig);
+  color: var(--senior-text-secondary);
+}
+.estado.erro {
+  color: var(--senior-error);
+  border-left: 3px solid var(--senior-error);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xmedium);
+}
+.grid > li {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .hero-forma {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-default);
+  }
+  .hero {
+    margin-bottom: var(--space-big);
+  }
+  .hero-desc {
+    font-size: 15px;
+  }
+}

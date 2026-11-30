@@ -1,0 +1,10 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Indexacao automatica ativa hoje (possivel, nao bloqueante): o arquivo indexacao-auto-pausada.json nao existe; o mover so avisa e a tela oferece checkbox marcado para pausar antes. Manter marcado ou pausar pelo botao da aba antes de mover.",
+    "Permissao do LocalSystem nao provada (confirmado, limite declarado): a sonda rodou como usuario atual; no primeiro uso, se a sonda falhar (500), aplicar a contingencia B do steering.",
+    "Trava 'movendo' sem efeito pratico (possivel): moverRepos e sincrono; opcional remover.",
+    "Auditoria gravada depois do rename (confirmado, baixo risco): falha entre os dois deixa o move sem registro; eventos.log e catalogo mostram o novo caminho."
+  ],
+  "reviewDoc": "c:/Users/Evan.Marques/Desktop/Workspace/Projetos/Produto Hub Especialistas IA/.agents/tasks/mover-repos/review.md"
+}

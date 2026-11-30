@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71 134" role="img" aria-label="Senior">
+  <!-- Simbolo da Senior: os 2 tracos ORIGINAIS de senior-logo-branco.svg (sem redesenho);
+       so o recorte (viewBox) e a cor oficial primaryColor500 #12A885 mudaram. -->
+  <g fill="#12A885">
+    <path d="M35.35,19.82l-17.37,17.37c-5.57,5.57-5.57,14.6,0,20.17l17.37,17.37c5.47,5.47,5.47,14.34,0,19.82l-26.92-26.92c-11.24-11.24-11.24-29.46,0-40.7L35.35,0c5.47,5.47,5.47,14.34,0,19.82Z"/>
+    <path d="M35.56,113.2l17.37-17.37c5.57-5.57,5.57-14.6,0-20.17l-17.37-17.37c-5.47-5.47-5.47-14.34,0-19.82l26.92,26.92c11.24,11.24,11.24,29.46,0,40.7l-26.92,26.92c-5.47-5.47-5.47-14.34,0-19.82Z"/>
+  </g>
+</svg>

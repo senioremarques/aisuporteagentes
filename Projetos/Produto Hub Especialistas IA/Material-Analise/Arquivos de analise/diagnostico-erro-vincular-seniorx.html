@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diagnóstico: Erro ao Vincular Conta Senior X</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 13.5px;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    /* ── capa ── */
+    .cover {
+      background: linear-gradient(135deg, #0a2342 0%, #1b4f8a 60%, #2e7bcf 100%);
+      color: #fff;
+      padding: 60px 50px 50px;
+      min-height: 220px;
+      page-break-after: always;
+    }
+    .cover .logo-text {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 28px;
+    }
+    .cover h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .cover .subtitle {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-bottom: 32px;
+    }
+    .cover .meta {
+      font-size: 11.5px;
+      opacity: 0.65;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      padding-top: 16px;
+      display: flex;
+      gap: 32px;
+    }
+
+    /* ── conteúdo ── */
+    .page {
+      padding: 42px 50px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0a2342;
+      border-left: 4px solid #2e7bcf;
+      padding-left: 12px;
+      margin: 36px 0 14px;
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1b4f8a;
+      margin: 22px 0 8px;
+    }
+
+    p { margin-bottom: 10px; }
+
+    /* ── caixa de atenção ── */
+    .box {
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+    .box-blue  { background: #e8f1fb; border-left: 4px solid #2e7bcf; }
+    .box-amber { background: #fff8e1; border-left: 4px solid #f59f00; }
+    .box-red   { background: #fdf0f0; border-left: 4px solid #d94040; }
+    .box-green { background: #edfaf1; border-left: 4px solid #2db364; }
+    .box strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+    /* ── tabela de causas ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin: 16px 0 24px;
+    }
+    thead th {
+      background: #0a2342;
+      color: #fff;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) { background: #f4f7fb; }
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #dde4ef;
+      vertical-align: top;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-alta   { background: #fddcdc; color: #b91c1c; }
+    .badge-media  { background: #fef3c7; color: #92400e; }
+    .badge-baixa  { background: #d1fae5; color: #065f46; }
+
+    /* ── linha do tempo ── */
+    .timeline { margin: 18px 0 26px; }
+    .timeline-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .tl-num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #2e7bcf;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tl-body { padding-top: 4px; }
+    .tl-body strong { display: block; font-size: 13px; color: #0a2342; }
+
+    /* ── checklist ── */
+    .checklist { list-style: none; margin: 10px 0 18px; }
+    .checklist li {
+      padding: 7px 0 7px 28px;
+      position: relative;
+      border-bottom: 1px dashed #dde4ef;
+      font-size: 13px;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before {
+      content: "☐";
+      position: absolute; left: 0;
+      color: #2e7bcf; font-size: 15px;
+    }
+
+    /* ── rodapé ── */
+    footer {
+      margin-top: 50px;
+      border-top: 1px solid #dde4ef;
+      padding: 14px 50px;
+      font-size: 11px;
+      color: #888;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body { font-size: 12px; }
+      .cover { page-break-after: always; }
+      h2 { page-break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ────────────── CAPA ────────────── -->
+<div class="cover">
+  <div class="logo-text">Senior Sistemas · HCM Platform</div>
+  <h1>Diagnóstico: Erro ao Vincular<br>Conta Senior X</h1>
+  <div class="subtitle">
+    "Erro ao tentar autenticar no Senior X" — XT Gestão de Pessoas
+  </div>
+  <div class="meta">
+    <span>Módulo: XT Gestão de Pessoas (G5)</span>
+    <span>Data: Junho 2026</span>
+    <span>Tipo: Análise de Causa Raiz</span>
+  </div>
+</div>
+
+<!-- ────────────── CONTEÚDO ────────────── -->
+<div class="page">
+
+  <!-- 1. O que está acontecendo -->
+  <h2>1. O que está acontecendo</h2>
+  <p>
+    Ao tentar clicar em <strong>"Vincular conta Senior X"</strong> dentro do aplicativo
+    <strong>XT Gestão de Pessoas</strong>, o sistema exibe a seguinte mensagem de erro:
+  </p>
+  <div class="box box-red">
+    <strong>Mensagem exibida ao usuário:</strong>
+    "Erro ao tentar autenticar no Senior X. Para mais informações sobre o erro, consulte o log no console!"
+  </div>
+  <p>
+    Esse botão existe para conectar a sessão do G5 (Vetorh) com a conta da plataforma Senior X (nuvem),
+    permitindo que o usuário acesse funcionalidades do painel de gestão diretamente pela tela do XT.
+  </p>
+  <p>
+    A mensagem de erro aparece quando o XT não consegue fazer login na plataforma Senior X
+    usando as credenciais informadas. O problema <strong>não está no G5</strong> em si —
+    o G5 apenas exibe o erro que recebe da plataforma Senior X.
+  </p>
+
+  <div class="box box-amber">
+    <strong>⚠ Observação sobre o erro duplo:</strong>
+    Nos registros do cliente, a mensagem aparece <em>duas vezes</em> na tela.
+    Isso indica que a tentativa de login foi disparada duas vezes pelo sistema —
+    possivelmente por duplo clique no botão ou por um comportamento do componente de tela.
+    O erro em si é o mesmo nos dois casos.
+  </div>
+
+  <!-- 2. Como funciona o processo de vincular -->
+  <h2>2. Como funciona o processo de vincular</h2>
+  <p>
+    Quando o usuário clica em "Vincular conta Senior X", o seguinte acontece por baixo dos panos:
+  </p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-num">1</div>
+      <div class="tl-body">
+        <strong>Usuário informa login e senha da plataforma Senior X</strong>
+        O XT exibe uma janela pedindo o usuário e senha da conta na nuvem.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-num">2</div>
+      <div class="tl-body">
+        <strong>XT envia essas credenciais para a API do Senior X</strong>
+        A URL configurada no sistema (ex.: api.senior.com.br) recebe a requisição de login.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-num">3</div>
+      <div class="tl-body">
+        <strong>Plataforma Senior X valida as credenciais</strong>
+        Verifica se o usuário existe, se a senha está correta e se o tipo de login é permitido.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-num">4</div>
+      <div class="tl-body">
+        <strong>Se tudo OK: vínculo criado e token salvo no G5</strong>
+        O XT passa a usar esse token para acessar recursos do Senior X em nome do usuário.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-num" style="background:#d94040;">✕</div>
+      <div class="tl-body">
+        <strong>Se falhou: mensagem "Erro ao tentar autenticar no Senior X"</strong>
+        A plataforma recusou o login na etapa 3 e o vínculo não foi criado.
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Por que o erro ocorre -->
+  <h2>3. Possíveis causas do erro</h2>
+  <p>
+    Existem cinco situações que fazem a plataforma Senior X recusar o login.
+    Cada uma tem um grau diferente de probabilidade para o cenário relatado:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:5%">#</th>
+        <th style="width:42%">Causa</th>
+        <th style="width:20%">Probabilidade</th>
+        <th>O que acontece</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A</strong></td>
+        <td><strong>Tenant usa SSO/SAML e o usuário não pode logar com senha</strong></td>
+        <td><span class="badge badge-alta">Alta</span></td>
+        <td>A empresa usa login único (SSO). Usuários com esse perfil só conseguem entrar pelo portal SSO, não pela janela de vincular.</td>
+      </tr>
+      <tr>
+        <td><strong>B</strong></td>
+        <td><strong>Usuário não foi sincronizado para o Senior X pelo Integrador HCM</strong></td>
+        <td><span class="badge badge-alta">Alta</span></td>
+        <td>O usuário existe no G5 mas ainda não tem conta criada na plataforma Senior X. A plataforma não o encontra e recusa o login.</td>
+      </tr>
+      <tr>
+        <td><strong>C</strong></td>
+        <td><strong>Senha desatualizada na plataforma Senior X</strong></td>
+        <td><span class="badge badge-media">Média</span></td>
+        <td>O usuário alterou a senha no G5 mas o Integrador HCM ainda não sincronizou a nova senha para a plataforma Senior X. A senha que o usuário digita não bate com a que está gravada na nuvem.</td>
+      </tr>
+      <tr>
+        <td><strong>D</strong></td>
+        <td><strong>Tipo de autenticação incompatível com o tenant</strong></td>
+        <td><span class="badge badge-media">Média</span></td>
+        <td>A conta do usuário na plataforma está configurada com um tipo de autenticação (ex.: G5) que não é mais aceito pelo tenant. Pode ocorrer quando o tenant passou por uma migração de tipo de login.</td>
+      </tr>
+      <tr>
+        <td><strong>E</strong></td>
+        <td><strong>Usuário bloqueado ou obrigado a trocar senha</strong></td>
+        <td><span class="badge badge-baixa">Baixa</span></td>
+        <td>A conta do usuário na plataforma Senior X está bloqueada (por excesso de tentativas erradas) ou marcada como "deve trocar a senha", impedindo novos logins.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. Diferença entre cliente e ambiente de teste -->
+  <h2>4. Por que funciona no ambiente de teste mas não no cliente</h2>
+  <p>
+    O ambiente de teste usa um usuário (<em>"evan.presidente"</em>) que está corretamente
+    sincronizado, com senha atualizada e com tipo de autenticação compatível com o tenant de teste.
+    Já o usuário do cliente (<em>"senior"</em>) provavelmente está em pelo menos uma das situações
+    da tabela acima.
+  </p>
+  <div class="box box-blue">
+    <strong>💡 Ponto importante:</strong>
+    O usuário G5 e o usuário da plataforma Senior X são cadastros independentes.
+    O Integrador HCM é responsável por mantê-los sincronizados.
+    Se o Integrador não rodou, nunca rodou para esse usuário, ou encontrou erro ao sincronizar,
+    o usuário do G5 pode simplesmente não existir na plataforma Senior X.
+  </div>
+
+  <!-- 5. Como investigar e confirmar -->
+  <h2>5. O que verificar para confirmar a causa</h2>
+  <p>
+    Antes de partir para a solução, é importante confirmar qual causa se aplica.
+    Use a lista abaixo como roteiro de investigação:
+  </p>
+
+  <h3>5.1 Verificar se o usuário existe na plataforma Senior X</h3>
+  <ul class="checklist">
+    <li>Acessar o painel administrativo do Senior X (Gestão de Identidades / Usuários)</li>
+    <li>Buscar pelo nome de usuário "senior" no tenant do cliente</li>
+    <li>Se não encontrado: causa <strong>B</strong> — o Integrador HCM não sincronizou o usuário</li>
+    <li>Se encontrado: anotar o "Tipo de Autenticação" exibido (G5, G7, LDAP, SAML)</li>
+  </ul>
+
+  <h3>5.2 Verificar o tipo de autenticação do usuário</h3>
+  <ul class="checklist">
+    <li>Se o tipo for <strong>SAML</strong>: causa <strong>A</strong> — o usuário só pode logar via SSO</li>
+    <li>Se o tipo for <strong>LDAP</strong>: o login via janela "Vincular" pode ter restrições adicionais</li>
+    <li>Se o tipo for <strong>G5</strong> ou <strong>G7</strong>: seguir para o passo 5.3</li>
+  </ul>
+
+  <h3>5.3 Verificar se a senha está sincronizada</h3>
+  <ul class="checklist">
+    <li>Verificar no banco de dados do Senior X se o campo de senha do usuário não está vazio (nulo)</li>
+    <li>Se estiver vazio: causa <strong>B/C</strong> — Integrador criou o usuário mas não sincronizou a senha</li>
+    <li>Verificar a data da última sincronização do Integrador HCM para esse usuário</li>
+    <li>Verificar se o usuário alterou a senha no G5 após a última sincronização</li>
+  </ul>
+
+  <h3>5.4 Verificar bloqueio da conta</h3>
+  <ul class="checklist">
+    <li>No painel do Senior X, verificar se a conta do usuário "senior" está bloqueada</li>
+    <li>Verificar se está marcada como "trocar senha no próximo acesso"</li>
+    <li>Se bloqueada: desbloquear a conta antes de tentar vincular novamente</li>
+  </ul>
+
+  <!-- 6. Soluções por causa -->
+  <h2>6. Como resolver — por causa</h2>
+
+  <h3>Causa A — Usuário SAML (SSO)</h3>
+  <div class="box box-amber">
+    Usuários que usam SSO/SAML não podem vincular via janela de usuário/senha.
+    A solução é configurar o XT para autenticação via IDP (Identity Provider), de forma que
+    o vínculo aconteça automaticamente ao fazer login no sistema. Isso requer ajuste de
+    configuração e pode envolver o time de arquitetura do produto.
+  </div>
+
+  <h3>Causa B — Usuário não sincronizado</h3>
+  <div class="box box-green">
+    Verificar se o <strong>Integrador HCM</strong> está configurado e em execução no ambiente do cliente.
+    Executar uma carga manual do usuário afetado pelo Integrador e aguardar a sincronização.
+    Após isso, tentar vincular novamente.
+  </div>
+
+  <h3>Causa C — Senha desatualizada</h3>
+  <div class="box box-green">
+    Acionar o Integrador HCM para re-sincronizar o usuário "senior" com a senha atual do G5.
+    Alternativamente, redefinir a senha do usuário diretamente no painel do Senior X para que
+    ela corresponda à senha que o usuário vai digitar na janela de vincular.
+  </div>
+
+  <h3>Causa D — Tipo de autenticação incompatível</h3>
+  <div class="box box-amber">
+    Verificar a configuração de tipos de autenticação do tenant no painel do Senior X
+    e confirmar que o tipo do usuário (ex.: G5) está na lista de tipos permitidos.
+    Se o tenant foi migrado e o tipo G5 foi removido, é necessário atualizar o tenant
+    ou migrar o usuário para o tipo correto.
+  </div>
+
+  <h3>Causa E — Conta bloqueada</h3>
+  <div class="box box-green">
+    Desbloquear a conta do usuário no painel de administração do Senior X e remover
+    qualquer obrigatoriedade de troca de senha antes de tentar vincular novamente.
+  </div>
+
+  <!-- 7. Resumo executivo -->
+  <h2>7. Resumo para o time de suporte</h2>
+  <div class="box box-blue">
+    <strong>📋 Resumo rápido:</strong>
+    O erro "Erro ao tentar autenticar no Senior X" ocorre no G5 XT porque a plataforma Senior X
+    (nuvem) recusou o login. As causas mais prováveis para o ambiente do cliente são:
+    (1) o usuário "senior" usa SSO/SAML e não pode fazer login com usuário e senha, ou
+    (2) o usuário não está sincronizado ou está com a senha desatualizada na plataforma.
+    O primeiro passo é verificar se o usuário existe no Senior X e qual é o seu tipo de autenticação.
+  </div>
+
+</div>
+
+<!-- ────────────── RODAPÉ ────────────── -->
+<footer>
+  <span>Senior Sistemas — Plataforma HCM · Análise Interna</span>
+  <span>Confidencial · Junho / 2026</span>
+</footer>
+
+</body>
+</html>

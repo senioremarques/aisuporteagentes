@@ -1,0 +1,29 @@
+﻿[15:32:03] Lendo catalogo: C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositórios\github-repos-cache.json
+[15:32:03] Total de repos no catalogo: 2826
+[15:32:05] Relatorio de classificacao gravado em: C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositórios\scripts\logs\relatorio-20261029-153203.txt
+[15:32:05] Resumo por pasta:
+[15:32:05]     GestÃ£o de pessoas HCM X         205
+[15:32:05]     GestÃ£o de pessoas HCM Folha X   54
+[15:32:05]     GestÃ£o de pessoas HCM XT        15
+[15:32:05]     Integrador HCM                   34
+[15:32:05]     Plataforma Senior X              136
+[15:32:05]     TOTAL NO ESCOPO                  444
+[15:32:05]     FORA DO ESCOPO                   2377
+[15:32:05] === Processando 'GestÃ£o de pessoas HCM XT' (15 repos) ===
+[15:32:05]   CLONANDO: snr-bi-senior-xt
+[15:32:23]   CLONANDO: snr-bi-senior-xt-notas
+[15:32:31]   CLONANDO: snr-g5-soap-client
+[15:32:40]   CLONANDO: snr-hcm-xt
+[15:33:43]   CLONANDO: snr-hcmxt-alert-center-frontend
+[15:33:53]   CLONANDO: snr-hcmxt-bridge-lib
+[15:34:00]   CLONANDO: snr-hcm-xt-notas
+[15:34:23]   CLONANDO: snr-senior-xt-frontend
+[15:34:33]   CLONANDO: snr-senior-xt-iac
+[15:34:40]   CLONANDO: snr-senior-xt-tools
+[15:34:47]   CLONANDO: snr-xt-mcp-platform
+[15:34:57]   CLONANDO: snr-xt-telemetry-client
+[15:35:09]   CLONANDO: snr-xt-telemetry-commons
+[15:35:20]   CLONANDO: snr-xt-telemetry-hub-fallback
+[15:35:28]   CLONANDO: snr-xt-version-portal
+[15:35:36] === FIM === OK=15  ERRO=0  PULADO=0
+[15:35:37] Log completo: C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositórios\scripts\logs\clone-20261029-153203.log

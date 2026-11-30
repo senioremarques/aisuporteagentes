@@ -1,0 +1,35 @@
+<div class="auth-wrap">
+  <div class="auth-card card">
+    <h1>Criar conta</h1>
+    <p class="sub">
+      Faca seu cadastro. O acesso fica <strong>pendente</strong> ate o
+      administrador aprovar.
+    </p>
+
+    <div class="campo">
+      <label class="label-bold">Nome</label>
+      <input type="text" class="txt" [ngModel]="nome()" (ngModelChange)="nome.set($event)" />
+    </div>
+    <div class="campo">
+      <label class="label-bold">Email</label>
+      <input type="email" class="txt" [ngModel]="email()" (ngModelChange)="email.set($event)" />
+    </div>
+    <div class="campo">
+      <label class="label-bold">Senha</label>
+      <input type="password" class="txt" [ngModel]="senha()" (ngModelChange)="senha.set($event)"
+        (keyup.enter)="criar()" />
+      <span class="helper">Minimo de 6 caracteres.</span>
+    </div>
+
+    @if (erro()) { <p class="erro-msg">{{ erro() }}</p> }
+
+    <button class="btn btn-primary full" [disabled]="carregando()" (click)="criar()">
+      {{ carregando() ? 'Enviando...' : 'Cadastrar' }}
+    </button>
+
+    <p class="rodape">
+      Ja tem conta?
+      <a routerLink="/login">Voltar para o login</a>
+    </p>
+  </div>
+</div>

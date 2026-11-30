@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cod-desempenho-media",
+    "agente": "consulta-codigo",
+    "produto": "Gestao de Desempenho",
+    "http": 200,
+    "segundos": 87,
+    "caseId": "bbf93070",
+    "nota": 83,
+    "creditos": 3.6757,
+    "tempoAgente": "82.7s",
+    "contextoPct": "37.0",
+    "promptChars": 10954,
+    "formatoOk": true,
+    "falhas": [
+      "Encontra o service do calculo por foco"
+    ]
+  },
+  {
+    "id": "cxd-desempenho-media",
+    "agente": "codigo-x-documentacao",
+    "produto": "Gestao de Desempenho",
+    "http": 200,
+    "segundos": 80,
+    "caseId": "83d8ef98",
+    "nota": 100,
+    "creditos": 1.4784,
+    "tempoAgente": "77.8s",
+    "contextoPct": "10.4",
+    "promptChars": 12859,
+    "formatoOk": true,
+    "falhas": []
+  }
+]

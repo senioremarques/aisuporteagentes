@@ -1,0 +1,1775 @@
+
+==================================================================
+  Clonador de repositorios GitHub - senior-sistemas
+==================================================================
+Destino : C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Repositorios-GitHub
+Modo    : CLONAR/ATUALIZAR
+Clone   : COMPLETO (com historico)
+
+Repositorios no catalogo : 2826
+Selecionados para baixar : 1757
+Descartados              : 1069
+
+[   1/1757] (  0%) snr-leaf-hcm-qa4-k8s-manifests  (ja existe, pulado)
+[   2/1757] (  0%) snr-hcm-payroll-financial-statement-general-processor-backend  (ja existe, pulado)
+[   3/1757] (  0%) snr-hcm-payroll-employee-general-processor-backend  (ja existe, pulado)
+[   4/1757] (  0%) snr-hcm-esocial-generator-pendency-backend  (ja existe, pulado)
+[   5/1757] (  0%) snr-hcm-clocking-event-time-evaluation-analytics-frontend  (ja existe, pulado)
+[   6/1757] (  0%) snr-hcm-contract-employment-additional-info-processor-backend  (ja existe, pulado)
+[   7/1757] (  0%) snr-hcm-clocking-event-time-evaluation-general-backend  (ja existe, pulado)
+[   8/1757] (  0%) snr-hcm-database-backend  (ja existe, pulado)
+[   9/1757] (  1%) snr-hcm-catalog  (ja existe, pulado)
+[  10/1757] (  1%) snr-hcm-contract-employment-contract-processor-backend  (ja existe, pulado)
+[  11/1757] (  1%) snr-digital-hiring-automation-api  (ja existe, pulado)
+[  12/1757] (  1%) snr-acesso-fontes  (ja existe, pulado)
+[  13/1757] (  1%) snr-flowai-agent-builder-backend  (ja existe, pulado)
+[  14/1757] (  1%) snr-flowai-agent-builder-frontend  (ja existe, pulado)
+[  15/1757] (  1%) snr-hcm-integracao  (ja existe, pulado)
+[  16/1757] (  1%) snr-scale-control  (ja existe, pulado)
+[  17/1757] (  1%) snr-connect-backend  (ja existe, pulado)
+[  18/1757] (  1%) snr-dpsi-control-flex-backend  (ja existe, pulado)
+[  19/1757] (  1%) snr-konviva-notas  (ja existe, pulado)
+[  20/1757] (  1%) snr-hcm-payroll-vacation-general-processor-backend  (ja existe, pulado)
+[  21/1757] (  1%) snr-konviva  (ja existe, pulado)
+[  22/1757] (  1%) snr-multi-surveys-backend  (ja existe, pulado)
+[  23/1757] (  1%) snr-openmetadata-ingestion-pipeline  (ja existe, pulado)
+[  24/1757] (  1%) snr-vacation-management-backend  (ja existe, pulado)
+[  25/1757] (  1%) snr-rcbx-ai-database-backend  (ja existe, pulado)
+[  26/1757] (  1%) snr-rcbx-ai-intelligence-backend  (ja existe, pulado)
+[  27/1757] (  2%) snr-rcbx-ai-foundation-backend  (ja existe, pulado)
+[  28/1757] (  2%) snr-hcm-payroll-calculation-manager-backend  (ja existe, pulado)
+[  29/1757] (  2%) snr-service-model  (ja existe, pulado)
+[  30/1757] (  2%) snr-hcm-clocking-event-time-evaluation-engine-backend  (ja existe, pulado)
+[  31/1757] (  2%) snr-hcm-payroll-wage-type-general-processor-backend  (ja existe, pulado)
+[  32/1757] (  2%) snr-hcm-payroll-vacation-general-backend  (ja existe, pulado)
+[  33/1757] (  2%) snr-hcm-payroll-time-evaluation-processor-backend  (ja existe, pulado)
+[  34/1757] (  2%) snr-hcm-payroll-foundation-general-processor-backend  (ja existe, pulado)
+[  35/1757] (  2%) snr-hcm-payroll-entry-general-processor-backend  (ja existe, pulado)
+[  36/1757] (  2%) snr-hcm-payroll-entry-general-backend  (ja existe, pulado)
+[  37/1757] (  2%) snr-hcm-payroll-entry-consolidator-processor-backend  (ja existe, pulado)
+[  38/1757] (  2%) snr-gestao-pessoas-fontes  (ja existe, pulado)
+[  39/1757] (  2%) snr-hcm-payroll-entry-consolidator-orchestrator-backend  (ja existe, pulado)
+[  40/1757] (  2%) snr-hcm-payroll-employee-general-backend  (ja existe, pulado)
+[  41/1757] (  2%) snr-hcm-payroll-dismissal-general-processor-backend  (ja existe, pulado)
+[  42/1757] (  2%) snr-hcm-payroll-calculation-processor-backend  (ja existe, pulado)
+[  43/1757] (  2%) snr-hcm-payroll-calculation-orchestrator-backend  (ja existe, pulado)
+[  44/1757] (  3%) snr-data-studio-backend  (ja existe, pulado)
+[  45/1757] (  3%) snr-hcm-esocial-generator-processor-backend  (ja existe, pulado)
+[  46/1757] (  3%) snr-hcm-contract-employment-additional-info-backend  (ja existe, pulado)
+[  47/1757] (  3%) snr-rcbx-ai-document-backend  (ja existe, pulado)
+[  48/1757] (  3%) snr-leaf-flow-k8s-manifests  (ja existe, pulado)
+[  49/1757] (  3%) snr-erpx-jornadas-ui-test  (ja existe, pulado)
+[  50/1757] (  3%) snr-business-worker  (ja existe, pulado)
+[  51/1757] (  3%) snr-platform-app-manager  (ja existe, pulado)
+[  52/1757] (  3%) snr-sde-fontes  (ja existe, pulado)
+[  53/1757] (  3%) snr-hcm-clocking-event-time-evaluation-incident-engine-backend  (ja existe, pulado)
+[  54/1757] (  3%) snr-tenant-service  (ja existe, pulado)
+[  55/1757] (  3%) snr-leaf-hcm-k8s-manifests  (ja existe, pulado)
+[  56/1757] (  3%) snr-hcm-esocial-consolidate  (ja existe, pulado)
+[  57/1757] (  3%) snr-vacation-management-frontend  (ja existe, pulado)
+[  58/1757] (  3%) snr-iac-commons-prod  (ja existe, pulado)
+[  59/1757] (  3%) snr-gko-ms-worker  (ja existe, pulado)
+[  60/1757] (  3%) snr-mobilidade-backend  (ja existe, pulado)
+[  61/1757] (  3%) snr-hcm-senior-x  (ja existe, pulado)
+[  62/1757] (  4%) snr-dpsi-opa-policies  (ja existe, pulado)
+[  63/1757] (  4%) snr-candidatesearch-backend  (ja existe, pulado)
+[  64/1757] (  4%) snr-edl  (ja existe, pulado)
+[  65/1757] (  4%) snr-feature-toggle-backend  (ja existe, pulado)
+[  66/1757] (  4%) snr-xplatform-infra-as-code-leaf  (ja existe, pulado)
+[  67/1757] (  4%) snr-hcm-ui-testes  (ja existe, pulado)
+[  68/1757] (  4%) snr-testes-cenario-g7  (ja existe, pulado)
+[  69/1757] (  4%) snr-fast-fontes  (ja existe, pulado)
+[  70/1757] (  4%) snr-hcm-payroll-employee-general-frontend  (ja existe, pulado)
+[  71/1757] (  4%) snr-svcl-fontes  (ja existe, pulado)
+[  72/1757] (  4%) snr-datalake-etl-jobs  (ja existe, pulado)
+[  73/1757] (  4%) snr-sign-backend  (ja existe, pulado)
+[  74/1757] (  4%) snr-remuneracao-backend  (ja existe, pulado)
+[  75/1757] (  4%) snr-hcm-frontend  (ja existe, pulado)
+[  76/1757] (  4%) snr-hcm-clocking-event-time-evaluation-general-frontend  (ja existe, pulado)
+[  77/1757] (  4%) snr-notification-worker  (ja existe, pulado)
+[  78/1757] (  4%) snr-agentx-service  (ja existe, pulado)
+[  79/1757] (  4%) snr-man-pcp-backend  (ja existe, pulado)
+[  80/1757] (  5%) snr-man-eng-backend  (ja existe, pulado)
+[  81/1757] (  5%) snr-onboarding-frontend  (ja existe, pulado)
+[  82/1757] (  5%) snr-seniorx-mcp  (ja existe, pulado)
+[  83/1757] (  5%) snr-tenant-frontend  (ja existe, pulado)
+[  84/1757] (  5%) snr-hcm-analytics  (ja existe, pulado)
+[  85/1757] (  5%) snr-gestao-pessoas-acesso  (ja existe, pulado)
+[  86/1757] (  5%) snr-arq-platform-k8s-manifests  (ja existe, pulado)
+[  87/1757] (  5%) snr-performance-hub-backend  (ja existe, pulado)
+[  88/1757] (  5%) snr-bpm-dpsi-config  (ja existe, pulado)
+[  89/1757] (  5%) snr-senior-xt-frontend  (ja existe, pulado)
+[  90/1757] (  5%) snr-hcm-payroll-financial-statement-general-backend  (ja existe, pulado)
+[  91/1757] (  5%) snr-asset-management-frontend  (ja existe, pulado)
+[  92/1757] (  5%) snr-onboarding-frontend-employee  (ja existe, pulado)
+[  93/1757] (  5%) snr-seniorflow-mobilidade-module  (ja existe, pulado)
+[  94/1757] (  5%) snr-gestao-pessoas-testes  (ja existe, pulado)
+[  95/1757] (  5%) snr-infra-presigned-urls  (ja existe, pulado)
+[  96/1757] (  5%) snr-localization-backend  (ja existe, pulado)
+[  97/1757] (  6%) snr-senior-website  (ja existe, pulado)
+[  98/1757] (  6%) snr-plutao-app-libs  (ja existe, pulado)
+[  99/1757] (  6%) snr-hcm-benefits-frontend  (ja existe, pulado)
+[ 100/1757] (  6%) snr-ponto-mobile-collector  (ja existe, pulado)
+[ 101/1757] (  6%) snr-onboarding-backend  (ja existe, pulado)
+[ 102/1757] (  6%) snr-authentication-backend  (ja existe, pulado)
+[ 103/1757] (  6%) snr-arq-platform-flex-k8s-manifests  (ja existe, pulado)
+[ 104/1757] (  6%) snr-tbs  (ja existe, pulado)
+[ 105/1757] (  6%) snr-s-secure-integrador  (ja existe, pulado)
+[ 106/1757] (  6%) snr-translation-hub  (ja existe, pulado)
+[ 107/1757] (  6%) snr-centering-panel  (ja existe, pulado)
+[ 108/1757] (  6%) snr-hcm-senior-x-notas  (ja existe, pulado)
+[ 109/1757] (  6%) snr-wis-standard  (ja existe, pulado)
+[ 110/1757] (  6%) snr-hcm-clocking-event-time-evaluation-hour-bank-engine-backend  (ja existe, pulado)
+[ 111/1757] (  6%) snr-agentx-plugin-transacao-inteligente  (ja existe, pulado)
+[ 112/1757] (  6%) snr-leaf-sam-sh-k8s-manifests  (ja existe, pulado)
+[ 113/1757] (  6%) snr-leaf-xplatform-k8s-manifests  (ja existe, pulado)
+[ 114/1757] (  6%) snr-iac-commons-hom  (ja existe, pulado)
+[ 115/1757] (  7%) snr-app-employee-notification-backend  (ja existe, pulado)
+[ 116/1757] (  7%) snr-iac-commons-dev  (ja existe, pulado)
+[ 117/1757] (  7%) snr-hcm-payroll-vacation-database-backend  (ja existe, pulado)
+[ 118/1757] (  7%) snr-hcm-clocking-event-time-evaluation-analytics-backend  (ja existe, pulado)
+[ 119/1757] (  7%) snr-hcm-offboarding-processor-backend  (ja existe, pulado)
+[ 120/1757] (  7%) snr-hcm-management-panel-automation  (ja existe, pulado)
+[ 121/1757] (  7%) snr-pontomobile-gestor-frontend  (ja existe, pulado)
+[ 122/1757] (  7%) snr-leaf-hcm-folha06-k8s-manifests  (ja existe, pulado)
+[ 123/1757] (  7%) snr-logs-process-backend  (ja existe, pulado)
+[ 124/1757] (  7%) snr-dpsi-pipeline  (ja existe, pulado)
+[ 125/1757] (  7%) snr-hcm-hierarchy-backend  (ja existe, pulado)
+[ 126/1757] (  7%) snr-hcm-ai-assistants  (ja existe, pulado)
+[ 127/1757] (  7%) snr-integration-backend  (ja existe, pulado)
+[ 128/1757] (  7%) snr-leaf-hcm-folha04-k8s-manifests  (ja existe, pulado)
+[ 129/1757] (  7%) snr-hcm-xt  (ja existe, pulado)
+[ 130/1757] (  7%) snr-scl-cli  (ja existe, pulado)
+[ 131/1757] (  7%) snr-automation-updater-backend  (ja existe, pulado)
+[ 132/1757] (  8%) snr-scala-platform-ng  (ja existe, pulado)
+[ 133/1757] (  8%) snr-hcm-foundation-general-backend  (ja existe, pulado)
+[ 134/1757] (  8%) snr-hcm-esocial-generator-general-frontend  (ja existe, pulado)
+[ 135/1757] (  8%) snr-hcm-foundation-general-frontend  (ja existe, pulado)
+[ 136/1757] (  8%) snr-data-platform-frontend  (ja existe, pulado)
+[ 137/1757] (  8%) snr-gestor-senior-app  (ja existe, pulado)
+[ 138/1757] (  8%) snr-leaf-sam-gr-k8s-manifests  (ja existe, pulado)
+[ 139/1757] (  8%) snr-platform-db-sharding  (ja existe, pulado)
+[ 140/1757] (  8%) snr-hcm-payroll-report-backend  (ja existe, pulado)
+[ 141/1757] (  8%) snr-dependent-backend  (ja existe, pulado)
+[ 142/1757] (  8%) snr-scala-ng  (ja existe, pulado)
+[ 143/1757] (  8%) snr-hcm-esocial-erpx-consolidate-backend  (ja existe, pulado)
+[ 144/1757] (  8%) snr-hcm-clocking-event-time-evaluation-engine-bff-backend  (ja existe, pulado)
+[ 145/1757] (  8%) snr-domain-filter-api  (ja existe, pulado)
+[ 146/1757] (  8%) snr-pontomobile-clocking-event  (ja existe, pulado)
+[ 147/1757] (  8%) snr-app-employee  (ja existe, pulado)
+[ 148/1757] (  8%) snr-dart-mobile-clocking-event  (ja existe, pulado)
+[ 149/1757] (  8%) snr-hcm-clocking-event-time-evaluation-event-engine-backend  (ja existe, pulado)
+[ 150/1757] (  9%) snr-hcm-clocking-event-time-evaluation-process-manager-backend  (ja existe, pulado)
+[ 151/1757] (  9%) snr-angular-components  (ja existe, pulado)
+[ 152/1757] (  9%) snr-hcm-clocking-event-time-evaluation-time-card-general-backend  (ja existe, pulado)
+[ 153/1757] (  9%) snr-s-secure-backend  (ja existe, pulado)
+[ 154/1757] (  9%) snr-hcm-payroll-report-frontend  (ja existe, pulado)
+[ 155/1757] (  9%) snr-bpm-executor-backend  (ja existe, pulado)
+[ 156/1757] (  9%) snr-bpm-orchestrator-backend  (ja existe, pulado)
+[ 157/1757] (  9%) snr-trino-authentication-plugin  (ja existe, pulado)
+[ 158/1757] (  9%) snr-management-panel-bom  (ja existe, pulado)
+[ 159/1757] (  9%) snr-biometric-interfaces-lib  (ja existe, pulado)
+[ 160/1757] (  9%) snr-gestao-ponto-package  (ja existe, pulado)
+[ 161/1757] (  9%) snr-dart-mobile-authentication  (ja existe, pulado)
+[ 162/1757] (  9%) snr-ponto-mobile  (ja existe, pulado)
+[ 163/1757] (  9%) snr-pontomobile-hris-integrator-backend  (ja existe, pulado)
+[ 164/1757] (  9%) snr-pontomobile-frontend  (ja existe, pulado)
+[ 165/1757] (  9%) snr-pontomobile-bff-backend  (ja existe, pulado)
+[ 166/1757] (  9%) snr-mobilidade-client-frontend  (ja existe, pulado)
+[ 167/1757] ( 10%) snr-arp-general-backend  (ja existe, pulado)
+[ 168/1757] ( 10%) snr-arp-export-backend  (ja existe, pulado)
+[ 169/1757] ( 10%) snr-arp-database-backend  (ja existe, pulado)
+[ 170/1757] ( 10%) snr-arp-contract-backend  (ja existe, pulado)
+[ 171/1757] ( 10%) snr-arp-commons  (ja existe, pulado)
+[ 172/1757] ( 10%) snr-arp-clocking-backend  (ja existe, pulado)
+[ 173/1757] ( 10%) snr-hcm-clocking-event-foundation-report  (ja existe, pulado)
+[ 174/1757] ( 10%) snr-hcm-signer  (ja existe, pulado)
+[ 175/1757] ( 10%) snr-hcm-license  (ja existe, pulado)
+[ 176/1757] ( 10%) snr-amanha-sdp-pipeline  (ja existe, pulado)
+[ 177/1757] ( 10%) snr-moods-backend  (ja existe, pulado)
+[ 178/1757] ( 10%) snr-portal-exigencias-legais  (ja existe, pulado)
+[ 179/1757] ( 10%) snr-configuration  (ja existe, pulado)
+[ 180/1757] ( 10%) snr-erpx-jornadas-api-test  (ja existe, pulado)
+[ 181/1757] ( 10%) snr-senior-digital  (ja existe, pulado)
+[ 182/1757] ( 10%) snr-login-worker  (ja existe, pulado)
+[ 183/1757] ( 10%) snr-ai-platform-infrastructure  (ja existe, pulado)
+[ 184/1757] ( 10%) snr-automation-updater-frontend  (ja existe, pulado)
+[ 185/1757] ( 11%) snr-cms-frontend  (ja existe, pulado)
+[ 186/1757] ( 11%) snr-gestao-pessoas-aplicativos  (ja existe, pulado)
+[ 187/1757] ( 11%) snr-hcm-processor  (ja existe, pulado)
+[ 188/1757] ( 11%) snr-iassist-webhook-flex  (ja existe, pulado)
+[ 189/1757] ( 11%) snr-hcm-pipeline  (ja existe, pulado)
+[ 190/1757] ( 11%) snr-hcm-clocking-event-time-evaluation-incident-general-backend  (ja existe, pulado)
+[ 191/1757] ( 11%) snr-management-training-backend  (ja existe, pulado)
+[ 192/1757] ( 11%) snr-vacancymanagement-frontend  (ja existe, pulado)
+[ 193/1757] ( 11%) snr-clocking-calculation-engine  (ja existe, pulado)
+[ 194/1757] ( 11%) snr-gestao-ponto-g6  (ja existe, pulado)
+[ 195/1757] ( 11%) snr-application-management-backend  (ja existe, pulado)
+[ 196/1757] ( 11%) snr-s-secure  (ja existe, pulado)
+[ 197/1757] ( 11%) snr-teiid  (ja existe, pulado)
+[ 198/1757] ( 11%) snr-erpx-seguranca-api-test  (ja existe, pulado)
+[ 199/1757] ( 11%) snr-hcm-esocial-manager-integrator-backend  (ja existe, pulado)
+[ 200/1757] ( 11%) snr-s-secure-commons  (ja existe, pulado)
+[ 201/1757] ( 11%) snr-gce-frontend  (ja existe, pulado)
+[ 202/1757] ( 11%) snr-gatec-simplefarm-notas  (ja existe, pulado)
+[ 203/1757] ( 12%) snr-hcm-backend  (ja existe, pulado)
+[ 204/1757] ( 12%) snr-hcm-contract-employee-history-frontend  (ja existe, pulado)
+[ 205/1757] ( 12%) snr-traduzai  (ja existe, pulado)
+[ 206/1757] ( 12%) snr-tenant-cleanup-backend  (ja existe, pulado)
+[ 207/1757] ( 12%) snr-senior-x-keycloak-idp-mappers  (ja existe, pulado)
+[ 208/1757] ( 12%) snr-leaf-edcx-k8s-manifests  (ja existe, pulado)
+[ 209/1757] ( 12%) snr-hcm-benefits-backend  (ja existe, pulado)
+[ 210/1757] ( 12%) snr-java-senior-identity-client  (ja existe, pulado)
+[ 211/1757] ( 12%) snr-skb  (ja existe, pulado)
+[ 212/1757] ( 12%) snr-data-studio-frontend  (ja existe, pulado)
+[ 213/1757] ( 12%) snr-asas-fontes  (ja existe, pulado)
+[ 214/1757] ( 12%) snr-bpm-modelador-frontend  (ja existe, pulado)
+[ 215/1757] ( 12%) snr-vacancymanagement-backend  (ja existe, pulado)
+[ 216/1757] ( 12%) snr-leaf-sam-tp-k8s-manifests  (ja existe, pulado)
+[ 217/1757] ( 12%) snr-leaf-sam-ca-k8s-manifests  (ja existe, pulado)
+[ 218/1757] ( 12%) snr-dataset-backend  (ja existe, pulado)
+[ 219/1757] ( 12%) snr-python-flex-sdk  (ja existe, pulado)
+[ 220/1757] ( 13%) snr-hcm-clocking-event-calculation-definition  (ja existe, pulado)
+[ 221/1757] ( 13%) snr-hcm-jornadas-api-test  (ja existe, pulado)
+[ 222/1757] ( 13%) snr-hcm-payroll-dismissal-database-backend  (ja existe, pulado)
+[ 223/1757] ( 13%) snr-hcm-payroll-dismissal-general-backend  (ja existe, pulado)
+[ 224/1757] ( 13%) snr-hcm-payroll-cache-data  (ja existe, pulado)
+[ 225/1757] ( 13%) snr-hcm-clocking-event-time-evaluation-database-backend  (ja existe, pulado)
+[ 226/1757] ( 13%) snr-approval-service-k8s  (ja existe, pulado)
+[ 227/1757] ( 13%) snr-xt-mcp-platform  (ja existe, pulado)
+[ 228/1757] ( 13%) snr-novo-portal-documentacao  (ja existe, pulado)
+[ 229/1757] ( 13%) snr-approval-service-backend  (ja existe, pulado)
+[ 230/1757] ( 13%) snr-leaf-hcm-folha05-k8s-manifests  (ja existe, pulado)
+[ 231/1757] ( 13%) snr-logs-process-frontend  (ja existe, pulado)
+[ 232/1757] ( 13%) snr-approval-service-frontend  (ja existe, pulado)
+[ 233/1757] ( 13%) snr-platform-db-sharding-frontend  (ja existe, pulado)
+[ 234/1757] ( 13%) snr-bpm-workflow-frontend  (ja existe, pulado)
+[ 235/1757] ( 13%) snr-kong  (ja existe, pulado)
+[ 236/1757] ( 13%) snr-senior-websites-corporativos  (ja existe, pulado)
+[ 237/1757] ( 13%) snr-leaf-hcm-cem-k8s-manifests  (ja existe, pulado)
+[ 238/1757] ( 14%) snr-airflow-config  (ja existe, pulado)
+[ 239/1757] ( 14%) snr-telemetry-hub-backend  (ja existe, pulado)
+[ 240/1757] ( 14%) snr-atualizador-base-ronda  (ja existe, pulado)
+[ 241/1757] ( 14%) snr-atualizador-base-hcm  (ja existe, pulado)
+[ 242/1757] ( 14%) snr-lkunits-fontes  (ja existe, pulado)
+[ 243/1757] ( 14%) snr-svcl-aplicativos  (ja existe, pulado)
+[ 244/1757] ( 14%) snr-xt-telemetry-commons  (ja existe, pulado)
+[ 245/1757] ( 14%) snr-digital-hiring-bridge-backend  (ja existe, pulado)
+[ 246/1757] ( 14%) snr-arquitetura-docs  (ja existe, pulado)
+[ 247/1757] ( 14%) snr-svcl-lib  (ja existe, pulado)
+[ 248/1757] ( 14%) snr-asas-lib  (ja existe, pulado)
+[ 249/1757] ( 14%) snr-hcm-clocking-event-time-evaluation-report-backend  (ja existe, pulado)
+[ 250/1757] ( 14%) snr-process-pdf-frontend  (ja existe, pulado)
+[ 251/1757] ( 14%) snr-external-libs  (ja existe, pulado)
+[ 252/1757] ( 14%) snr-users-frontend  (ja existe, pulado)
+[ 253/1757] ( 14%) snr-gestao-ponto-frontend  (ja existe, pulado)
+[ 254/1757] ( 14%) snr-senior-identity  (ja existe, pulado)
+[ 255/1757] ( 15%) snr-hcm-esocial-generator-general-backend  (ja existe, pulado)
+[ 256/1757] ( 15%) snr-tenant-cleanup-worker-backend  (ja existe, pulado)
+[ 257/1757] ( 15%) snr-scheduler-service  (ja existe, pulado)
+[ 258/1757] ( 15%) snr-hcm-clocking-event-time-evaluation-integrator-backend  (ja existe, pulado)
+[ 259/1757] ( 15%) snr-data-platform-backend  (ja existe, pulado)
+[ 260/1757] ( 15%) snr-leaf-sam-acesso-k8s-manifests  (ja existe, pulado)
+[ 261/1757] ( 15%) snr-performance-management-backend  (ja existe, pulado)
+[ 262/1757] ( 15%) snr-agentx-plugin-gestao-desempenho  (ja existe, pulado)
+[ 263/1757] ( 15%) snr-man-ig7  (ja existe, pulado)
+[ 264/1757] ( 15%) snr-angular-upgrade-mcp  (ja existe, pulado)
+[ 265/1757] ( 15%) snr-hcm-scripts  (ja existe, pulado)
+[ 266/1757] ( 15%) snr-sara-tic-infra  (ja existe, pulado)
+[ 267/1757] ( 15%) snr-leaf-hcm-qa3-k8s-manifests  (ja existe, pulado)
+[ 268/1757] ( 15%) snr-sara-assistant-knowledge-base  (ja existe, pulado)
+[ 269/1757] ( 15%) snr-sdp-pyice-scaffold-sdp-pipeline  (ja existe, pulado)
+[ 270/1757] ( 15%) snr-python-sdp-scaffold  (ja existe, pulado)
+[ 271/1757] ( 15%) snr-python-dpsi-scaffold  (ja existe, pulado)
+[ 272/1757] ( 15%) snr-fast-lib  (ja existe, pulado)
+[ 273/1757] ( 16%) snr-confere-ai  (ja existe, pulado)
+[ 274/1757] ( 16%) snr-logs-detail-process-backend  (ja existe, pulado)
+[ 275/1757] ( 16%) snr-hcm-payroll-client  (ja existe, pulado)
+[ 276/1757] ( 16%) snr-airflow-corporativo-test  (ja existe, pulado)
+[ 277/1757] ( 16%) snr-flex-ai  (ja existe, pulado)
+[ 278/1757] ( 16%) snr-hcm-payroll-acquisitive-period-update  (ja existe, pulado)
+[ 279/1757] ( 16%) snr-s-secure-aplicacao  (ja existe, pulado)
+[ 280/1757] ( 16%) snr-multi-surveys-frontend  (ja existe, pulado)
+[ 281/1757] ( 16%) snr-career-frontend  (ja existe, pulado)
+[ 282/1757] ( 16%) snr-career-backend  (ja existe, pulado)
+[ 283/1757] ( 16%) snr-segueofluxo  (ja existe, pulado)
+[ 284/1757] ( 16%) snr-authorization-backend  (ja existe, pulado)
+[ 285/1757] ( 16%) snr-goup-notas  (ja existe, pulado)
+[ 286/1757] ( 16%) snr-hcm-legacy-contract-extractor-backend  (ja existe, pulado)
+[ 287/1757] ( 16%) snr-hcm-contract-employment-contract-backend  (ja existe, pulado)
+[ 288/1757] ( 16%) snr-kiro  (ja existe, pulado)
+[ 289/1757] ( 16%) snr-tecnologia  (ja existe, pulado)
+[ 290/1757] ( 17%) snr-hcm-career-dpsi-config  (ja existe, pulado)
+[ 291/1757] ( 17%) snr-hcm-clocking-event-time-evaluation-hour-bank-general-backend  (ja existe, pulado)
+[ 292/1757] ( 17%) snr-hcm-carga-api-test  (ja existe, pulado)
+[ 293/1757] ( 17%) snr-hcm-clocking-event-foundation-processor-backend  (ja existe, pulado)
+[ 294/1757] ( 17%) snr-hcm-clocking-event-foundation-database-backend  (ja existe, pulado)
+[ 295/1757] ( 17%) snr-hcm-contract-database-backend  (ja existe, pulado)
+[ 296/1757] ( 17%) snr-hcm-clocking-event-time-evaluation-event-general-backend  (ja existe, pulado)
+[ 297/1757] ( 17%) snr-hcm-payroll-wage-type-general-backend  (ja existe, pulado)
+[ 298/1757] ( 17%) snr-hcm-clocking-event-foundation-general-backend  (ja existe, pulado)
+[ 299/1757] ( 17%) snr-hcm-payroll-foundation-database-backend  (ja existe, pulado)
+[ 300/1757] ( 17%) snr-hcm-payroll-wage-type-database-backend  (ja existe, pulado)
+[ 301/1757] ( 17%) snr-hcm-payroll-foundation-general-backend  (ja existe, pulado)
+[ 302/1757] ( 17%) snr-hcm-replication-foundation-general  (ja existe, pulado)
+[ 303/1757] ( 17%) snr-personalization-frontend  (ja existe, pulado)
+[ 304/1757] ( 17%) snr-seniorx-platform-roles-iac  (ja existe, pulado)
+[ 305/1757] ( 17%) snr-ronda-senior-xt-notas  (ja existe, pulado)
+[ 306/1757] ( 17%) snr-hcm-payroll-foundation-general-frontend  (ja existe, pulado)
+[ 307/1757] ( 17%) snr-initiatives-portal-k8s  (ja existe, pulado)
+[ 308/1757] ( 18%) snr-mobile-chat-backend  (ja existe, pulado)
+[ 309/1757] ( 18%) snr-initiatives-portal-backend  (ja existe, pulado)
+[ 310/1757] ( 18%) snr-hcm-remuneration-proposal-backend  (ja existe, pulado)
+[ 311/1757] ( 18%) snr-hcm-payroll-integration-frontend  (ja existe, pulado)
+[ 312/1757] ( 18%) snr-events-hub-backend  (ja existe, pulado)
+[ 313/1757] ( 18%) snr-hcm-remuneration-proposal-frontend  (ja existe, pulado)
+[ 314/1757] ( 18%) snr-scale-control-grpc  (ja existe, pulado)
+[ 315/1757] ( 18%) snr-rcbx-ai-starter-lib  (ja existe, pulado)
+[ 316/1757] ( 18%) snr-rcbx-ai-foundation-frontend  (ja existe, pulado)
+[ 317/1757] ( 18%) snr-erpx-tenant-manager  (ja existe, pulado)
+[ 318/1757] ( 18%) snr-rcbx-ai-document-frontend  (ja existe, pulado)
+[ 319/1757] ( 18%) snr-erpx-sre-tenant-terminator-backend  (ja existe, pulado)
+[ 320/1757] ( 18%) snr-authorization-frontend  (ja existe, pulado)
+[ 321/1757] ( 18%) snr-seniorlabs-infra  (ja existe, pulado)
+[ 322/1757] ( 18%) snr-module-opensearch-terraform  (ja existe, pulado)
+[ 323/1757] ( 18%) snr-digital-hiring-mcp-backend  (ja existe, pulado)
+[ 324/1757] ( 18%) snr-entity-filter-lib  (ja existe, pulado)
+[ 325/1757] ( 18%) snr-entity-filter-exclusion-lib  (ja existe, pulado)
+[ 326/1757] ( 19%) snr-dependencies-metadata  (ja existe, pulado)
+[ 327/1757] ( 19%) snr-data-janitor  (ja existe, pulado)
+[ 328/1757] ( 19%) snr-consumidor-abrangencia  (ja existe, pulado)
+[ 329/1757] ( 19%) snr-bifrost  (ja existe, pulado)
+[ 330/1757] ( 19%) snr-biblioteca-transaction-synchronizer  (ja existe, pulado)
+[ 331/1757] ( 19%) snr-archlib  (ja existe, pulado)
+[ 332/1757] ( 19%) snr-archetype-seniorx  (ja existe, pulado)
+[ 333/1757] ( 19%) snr-aws-cost-extractor  (ja existe, pulado)
+[ 334/1757] ( 19%) snr-xt-telemetry-client  (ja existe, pulado)
+[ 335/1757] ( 19%) snr-gkoqa-gfwin  (ja existe, pulado)
+[ 336/1757] ( 19%) snr-leaf-sam-gt-k8s-manifests  (ja existe, pulado)
+[ 337/1757] ( 19%) snr-audit-authorization-frontend  (ja existe, pulado)
+[ 338/1757] ( 19%) snr-cognitive-squad  (ja existe, pulado)
+[ 339/1757] ( 19%) snr-telemetry-hub-frontend  (ja existe, pulado)
+[ 340/1757] ( 19%) snr-bpm-workflow-backend  (ja existe, pulado)
+[ 341/1757] ( 19%) snr-hcm-clocking-event-time-evaluation-shared  (ja existe, pulado)
+[ 342/1757] ( 19%) snr-initiatives-portal-frontend  (ja existe, pulado)
+[ 343/1757] ( 20%) snr-gkoqa-cf  (ja existe, pulado)
+[ 344/1757] ( 20%) snr-gkoqa-plf  (ja existe, pulado)
+[ 345/1757] ( 20%) snr-gkoqa-webfw  (ja existe, pulado)
+[ 346/1757] ( 20%) snr-hcm-foundation-instructions  (ja existe, pulado)
+[ 347/1757] ( 20%) snr-hcm-esocial-generator-database-backend  (ja existe, pulado)
+[ 348/1757] ( 20%) snr-status-nfse  (ja existe, pulado)
+[ 349/1757] ( 20%) snr-plataforma-fretes-dpsi-config  (ja existe, pulado)
+[ 350/1757] ( 20%) snr-konviva-dpsi-config  (ja existe, pulado)
+[ 351/1757] ( 20%) snr-hcm-salary-survey-dpsi-config  (ja existe, pulado)
+[ 352/1757] ( 20%) snr-hcm-remuneracao-dpsi-config  (ja existe, pulado)
+[ 353/1757] ( 20%) snr-hcm-moods-dpsi-config  (ja existe, pulado)
+[ 354/1757] ( 20%) snr-hcm-foundation-dpsi-config  (ja existe, pulado)
+[ 355/1757] ( 20%) snr-hcm-ats-dpsi-config  (ja existe, pulado)
+[ 356/1757] ( 20%) snr-hcm-admissao-digital-dpsi-config  (ja existe, pulado)
+[ 357/1757] ( 20%) snr-grs-dpsi-config  (ja existe, pulado)
+[ 358/1757] ( 20%) snr-gko-dpsi-config  (ja existe, pulado)
+[ 359/1757] ( 20%) snr-gatec-dpsi-config  (ja existe, pulado)
+[ 360/1757] ( 20%) snr-confirma-facil-dpsi-config  (ja existe, pulado)
+[ 361/1757] ( 21%) snr-api-mdm-dpsi-config  (ja existe, pulado)
+[ 362/1757] ( 21%) snr-hcm-tax-conference-processor-backend  (ja existe, pulado)
+[ 363/1757] ( 21%) snr-hcm-payroll-time-evaluation-database-backend  (ja existe, pulado)
+[ 364/1757] ( 21%) snr-hcm-xt-notas  (ja existe, pulado)
+[ 365/1757] ( 21%) snr-licensing-backend  (ja existe, pulado)
+[ 366/1757] ( 21%) snr-hcm-clocking-event-time-evaluation-time-card-engine-backend  (ja existe, pulado)
+[ 367/1757] ( 21%) snr-platform-components  (ja existe, pulado)
+[ 368/1757] ( 21%) snr-management-training-ui-test  (ja existe, pulado)
+[ 369/1757] ( 21%) snr-management-training-processor-backend  (ja existe, pulado)
+[ 370/1757] ( 21%) snr-management-training-integration-backend  (ja existe, pulado)
+[ 371/1757] ( 21%) snr-management-training-frontend  (ja existe, pulado)
+[ 372/1757] ( 21%) snr-management-training-employee-frontend  (ja existe, pulado)
+[ 373/1757] ( 21%) snr-hcm-java-compatibility-bridge-backend  (ja existe, pulado)
+[ 374/1757] ( 21%) snr-digital-hiring-recruiter-backend  (ja existe, pulado)
+[ 375/1757] ( 21%) snr-digital-hiring-processor-backend  (ja existe, pulado)
+[ 376/1757] ( 21%) snr-digital-hiring-ocr-backend  (ja existe, pulado)
+[ 377/1757] ( 21%) snr-digital-hiring-components  (ja existe, pulado)
+[ 378/1757] ( 22%) snr-digital-hiring-candidate-backend  (ja existe, pulado)
+[ 379/1757] ( 22%) snr-hcm-clocking-event-time-evaluation-orchestrator-backend  (ja existe, pulado)
+[ 380/1757] ( 22%) snr-hcm-payroll-time-evaluation-orchestrator-backend  (ja existe, pulado)
+[ 381/1757] ( 22%) snr-hcm-clocking-event-time-evaluation-process-manager-frontend  (ja existe, pulado)
+[ 382/1757] ( 22%) snr-leaf-sam-mnt-k8s-manifests  (ja existe, pulado)
+[ 383/1757] ( 22%) snr-report-database  (ja existe, pulado)
+[ 384/1757] ( 22%) snr-lib  (ja existe, pulado)
+[ 385/1757] ( 22%) snr-tecnologia-notas  (ja existe, pulado)
+[ 386/1757] ( 22%) snr-esocial4integration-backend  (ja existe, pulado)
+[ 387/1757] ( 22%) snr-careers-frontend  (ja existe, pulado)
+[ 388/1757] ( 22%) snr-producer-net-value-backend  (ja existe, pulado)
+[ 389/1757] ( 22%) snr-access-control-backend  (ja existe, pulado)
+[ 390/1757] ( 22%) snr-esocial  (ja existe, pulado)
+[ 391/1757] ( 22%) snr-payroll-admission-frontend  (ja existe, pulado)
+[ 392/1757] ( 22%) snr-process-pdf-backend  (ja existe, pulado)
+[ 393/1757] ( 22%) snr-tenant-cleanup-frontend  (ja existe, pulado)
+[ 394/1757] ( 22%) snr-ronda-senior-xt  (ja existe, pulado)
+[ 395/1757] ( 22%) snr-hcm-payroll-financial-statement-database-backend  (ja existe, pulado)
+[ 396/1757] ( 23%) snr-agentx-plugin-industria-troca-sku  (ja existe, pulado)
+[ 397/1757] ( 23%) snr-gko-plus-ferramenta-suporte  (ja existe, pulado)
+[ 398/1757] ( 23%) snr-ferramenta-suporte-worker  (ja existe, pulado)
+[ 399/1757] ( 23%) snr-iassist  (ja existe, pulado)
+[ 400/1757] ( 23%) snr-iassist-chatbot  (ja existe, pulado)
+[ 401/1757] ( 23%) snr-social-backend  (ja existe, pulado)
+[ 402/1757] ( 23%) snr-hcm-foundation-position-backend  (ja existe, pulado)
+[ 403/1757] ( 23%) snr-hcm-offboarding-legacy-backend  (ja existe, pulado)
+[ 404/1757] ( 23%) snr-hcm-offboarding-signature-backend  (ja existe, pulado)
+[ 405/1757] ( 23%) snr-hcm-offboarding-survey-backend  (ja existe, pulado)
+[ 406/1757] ( 23%) snr-hcm-foundation-work-schedule-backend  (ja existe, pulado)
+[ 407/1757] ( 23%) snr-hcm-contract-report-backend  (ja existe, pulado)
+[ 408/1757] ( 23%) snr-hcm-offboarding-analytics-backend  (ja existe, pulado)
+[ 409/1757] ( 23%) snr-hcm-offboarding-database-backend  (ja existe, pulado)
+[ 410/1757] ( 23%) snr-hcm-offboarding-gateway-backend  (ja existe, pulado)
+[ 411/1757] ( 23%) snr-sara-tic-frontend  (ja existe, pulado)
+[ 412/1757] ( 23%) snr-career-questionnaire-backend  (ja existe, pulado)
+[ 413/1757] ( 24%) snr-man-pcp-frontend  (ja existe, pulado)
+[ 414/1757] ( 24%) snr-hcm-legacy-integration-x-commons  (ja existe, pulado)
+[ 415/1757] ( 24%) snr-hcm-foundation-database-backend  (ja existe, pulado)
+[ 416/1757] ( 24%) snr-hcm-payroll-employee-database-backend  (ja existe, pulado)
+[ 417/1757] ( 24%) snr-senior-ai-resources  (ja existe, pulado)
+[ 418/1757] ( 24%) snr-scheduler-frontend  (ja existe, pulado)
+[ 419/1757] ( 24%) snr-gdc-data-viewer  (ja existe, pulado)
+[ 420/1757] ( 24%) snr-gestao-pessoas-report-backend  (ja existe, pulado)
+[ 421/1757] ( 24%) snr-fiis-frontend  (ja existe, pulado)
+[ 422/1757] ( 24%) snr-hcm-esocial-commons  (ja existe, pulado)
+[ 423/1757] ( 24%) snr-hcm-payroll-dismissal-general-frontend  (ja existe, pulado)
+[ 424/1757] ( 24%) snr-bpm-form-frontend  (ja existe, pulado)
+[ 425/1757] ( 24%) snr-hcm-offboarding-request-frontend  (ja existe, pulado)
+[ 426/1757] ( 24%) snr-fiis-backend  (ja existe, pulado)
+[ 427/1757] ( 24%) snr-plataforma-de-fretes-integrador  (ja existe, pulado)
+[ 428/1757] ( 24%) snr-plataforma-de-fretes-v2  (ja existe, pulado)
+[ 429/1757] ( 24%) snr-report-frontend  (ja existe, pulado)
+[ 430/1757] ( 24%) snr-workflow-request-moderator  (ja existe, pulado)
+[ 431/1757] ( 25%) snr-hcm-payroll-entry-general-frontend  (ja existe, pulado)
+[ 432/1757] ( 25%) snr-localization-frontend  (ja existe, pulado)
+[ 433/1757] ( 25%) snr-analytics-hcm-backend  (ja existe, pulado)
+[ 434/1757] ( 25%) snr-hcm-payroll-calculation-manager-frontend  (ja existe, pulado)
+[ 435/1757] ( 25%) snr-gkoqa-controle  (ja existe, pulado)
+[ 436/1757] ( 25%) snr-hcm-foundation-processor-backend  (ja existe, pulado)
+[ 437/1757] ( 25%) snr-hcm-foundation-shared  (ja existe, pulado)
+[ 438/1757] ( 25%) snr-est-tec  (ja existe, pulado)
+[ 439/1757] ( 25%) snr-payroll-backend  (ja existe, pulado)
+[ 440/1757] ( 25%) snr-banner-manager-gdc  (ja existe, pulado)
+[ 441/1757] ( 25%) snr-sara-tic-backend  (ja existe, pulado)
+[ 442/1757] ( 25%) snr-hcm-payroll-financial-statement-general-frontend  (ja existe, pulado)
+[ 443/1757] ( 25%) snr-bpm-form-backend  (ja existe, pulado)
+[ 444/1757] ( 25%) snr-portal-documentacao  (ja existe, pulado)
+[ 445/1757] ( 25%) snr-hcm-benefits-data-backend  (ja existe, pulado)
+[ 446/1757] ( 25%) snr-sign-pdf-resume  (ja existe, pulado)
+[ 447/1757] ( 25%) snr-util  (ja existe, pulado)
+[ 448/1757] ( 25%) snr-leaf-hcm-qa2-k8s-manifests  (ja existe, pulado)
+[ 449/1757] ( 26%) snr-decision-center-backend  (ja existe, pulado)
+[ 450/1757] ( 26%) snr-tecnologia-senior-x  (ja existe, pulado)
+[ 451/1757] ( 26%) snr-cloud  (ja existe, pulado)
+[ 452/1757] ( 26%) snr-hcm-esocial-manager-general-frontend  (ja existe, pulado)
+[ 453/1757] ( 26%) snr-sign-frontend  (ja existe, pulado)
+[ 454/1757] ( 26%) snr-hcm-replication-payroll-foundation-general  (ja existe, pulado)
+[ 455/1757] ( 26%) snr-consulta-apis  (ja existe, pulado)
+[ 456/1757] ( 26%) snr-ats-integration-backend  (ja existe, pulado)
+[ 457/1757] ( 26%) snr-astro-template-apostilas  (ja existe, pulado)
+[ 458/1757] ( 26%) snr-tax-obligation-shared-backend  (ja existe, pulado)
+[ 459/1757] ( 26%) snr-senior-schematics  (ja existe, pulado)
+[ 460/1757] ( 26%) snr-entry-backend  (ja existe, pulado)
+[ 461/1757] ( 26%) snr-social-frontend-deprecated  (ja existe, pulado)
+[ 462/1757] ( 26%) snr-management-panel-backend  (ja existe, pulado)
+[ 463/1757] ( 26%) snr-hcm-management-panel-employee-journey  (ja existe, pulado)
+[ 464/1757] ( 26%) snr-hcm-ged-processor-backend  (ja existe, pulado)
+[ 465/1757] ( 26%) snr-hcm-ged-database-migrate  (ja existe, pulado)
+[ 466/1757] ( 27%) snr-hcm-ged-backend  (ja existe, pulado)
+[ 467/1757] ( 27%) snr-hcm-employee-journey  (ja existe, pulado)
+[ 468/1757] ( 27%) snr-hcm-employee-journey-docs  (ja existe, pulado)
+[ 469/1757] ( 27%) snr-hcm-employee-contract-evaluation-frontend  (ja existe, pulado)
+[ 470/1757] ( 27%) snr-hcm-employee-contract-evaluation-backend  (ja existe, pulado)
+[ 471/1757] ( 27%) snr-hcm-diversity-frontend  (ja existe, pulado)
+[ 472/1757] ( 27%) snr-hcm-diversity-backend  (ja existe, pulado)
+[ 473/1757] ( 27%) snr-analytics-payroll-backend  (ja existe, pulado)
+[ 474/1757] ( 27%) snr-analytics-frontend  (ja existe, pulado)
+[ 475/1757] ( 27%) snr-analytics-backend  (ja existe, pulado)
+[ 476/1757] ( 27%) snr-hcm-clocking-event-angular-components  (ja existe, pulado)
+[ 477/1757] ( 27%) snr-hom-flow-k8s-manifests  (ja existe, pulado)
+[ 478/1757] ( 27%) snr-hcm-clocking-event-collector-foundation-general-backend  (ja existe, pulado)
+[ 479/1757] ( 27%) snr-terraform-f5xc-hcm-prod  (ja existe, pulado)
+[ 480/1757] ( 27%) snr-hcm-commons  (ja existe, pulado)
+[ 481/1757] ( 27%) snr-senior-x-frontend  (ja existe, pulado)
+[ 482/1757] ( 27%) snr-senior-observability  (ja existe, pulado)
+[ 483/1757] ( 27%) snr-events-hub-frontend  (ja existe, pulado)
+[ 484/1757] ( 28%) snr-audit-frontend  (ja existe, pulado)
+[ 485/1757] ( 28%) snr-remuneracao-frontend  (ja existe, pulado)
+[ 486/1757] ( 28%) snr-hcm-remuneration-analytics-backend  (ja existe, pulado)
+[ 487/1757] ( 28%) snr-hcm-talent-sourcing-backend  (ja existe, pulado)
+[ 488/1757] ( 28%) snr-recaptcha-frontend  (ja existe, pulado)
+[ 489/1757] ( 28%) snr-audit-backend  (ja existe, pulado)
+[ 490/1757] ( 28%) snr-producer-net-value-frontend  (ja existe, pulado)
+[ 491/1757] ( 28%) snr-proxy  (ja existe, pulado)
+[ 492/1757] ( 28%) snr-chatbot  (ja existe, pulado)
+[ 493/1757] ( 28%) snr-websocket  (ja existe, pulado)
+[ 494/1757] ( 28%) snr-hcm-job-scheduler  (ja existe, pulado)
+[ 495/1757] ( 28%) snr-one-management-flow-backend  (ja existe, pulado)
+[ 496/1757] ( 28%) snr-senior-x-menu-components  (ja existe, pulado)
+[ 497/1757] ( 28%) snr-happiness-index-backend  (ja existe, pulado)
+[ 498/1757] ( 28%) snr-careers-candidature-backend  (ja existe, pulado)
+[ 499/1757] ( 28%) snr-cache-lock  (ja existe, pulado)
+[ 500/1757] ( 28%) snr-bpm-workflow-mapper  (ja existe, pulado)
+[ 501/1757] ( 29%) snr-bpm-timeout-backend  (ja existe, pulado)
+[ 502/1757] ( 29%) snr-bpm-process-backend  (ja existe, pulado)
+[ 503/1757] ( 29%) snr-audit-authorization  (ja existe, pulado)
+[ 504/1757] ( 29%) snr-arq-components  (ja existe, pulado)
+[ 505/1757] ( 29%) snr-application-management-frontend  (ja existe, pulado)
+[ 506/1757] ( 29%) snr-acesso-seguranca-apitest-core  (ja existe, pulado)
+[ 507/1757] ( 29%) snr-access-control-lib  (ja existe, pulado)
+[ 508/1757] ( 29%) snr-usuarios-backend  (ja existe, pulado)
+[ 509/1757] ( 29%) snr-user-backend  (ja existe, pulado)
+[ 510/1757] ( 29%) snr-user-account  (ja existe, pulado)
+[ 511/1757] ( 29%) snr-trino-user-management  (ja existe, pulado)
+[ 512/1757] ( 29%) snr-trino-translator  (ja existe, pulado)
+[ 513/1757] ( 29%) snr-trino-pipeline  (ja existe, pulado)
+[ 514/1757] ( 29%) snr-treinamento-dummy-backend  (ja existe, pulado)
+[ 515/1757] ( 29%) snr-translation-hub-frontend  (ja existe, pulado)
+[ 516/1757] ( 29%) snr-translation-hub-api-metrics  (ja existe, pulado)
+[ 517/1757] ( 29%) snr-translation-hub-api  (ja existe, pulado)
+[ 518/1757] ( 29%) snr-trace-backend  (ja existe, pulado)
+[ 519/1757] ( 30%) snr-tour-service  (ja existe, pulado)
+[ 520/1757] ( 30%) snr-thumbnailator  (ja existe, pulado)
+[ 521/1757] ( 30%) snr-teste-front  (ja existe, pulado)
+[ 522/1757] ( 30%) snr-client-area-infra  (ja existe, pulado)
+[ 523/1757] ( 30%) snr-tenant-replication-frontend  (ja existe, pulado)
+[ 524/1757] ( 30%) snr-template-provider-backend  (ja existe, pulado)
+[ 525/1757] ( 30%) snr-teiid-pre-parser  (ja existe, pulado)
+[ 526/1757] ( 30%) snr-tech-touch-frontend  (ja existe, pulado)
+[ 527/1757] ( 30%) snr-tech-touch  (ja existe, pulado)
+[ 528/1757] ( 30%) snr-tax-obligation-shared-frontend  (ja existe, pulado)
+[ 529/1757] ( 30%) snr-task-queue  (ja existe, pulado)
+[ 530/1757] ( 30%) snr-sup-tec  (ja existe, pulado)
+[ 531/1757] ( 30%) snr-sup-tco-backend  (ja existe, pulado)
+[ 532/1757] ( 30%) snr-sup-req-backend  (ja existe, pulado)
+[ 533/1757] ( 30%) snr-sup-pco-backend  (ja existe, pulado)
+[ 534/1757] ( 30%) snr-sup-nco-backend  (ja existe, pulado)
+[ 535/1757] ( 30%) snr-sup-ig5  (ja existe, pulado)
+[ 536/1757] ( 31%) snr-sup-com-backend  (ja existe, pulado)
+[ 537/1757] ( 31%) snr-static-sdp-pipeline  (ja existe, pulado)
+[ 538/1757] ( 31%) snr-sst-commons  (ja existe, pulado)
+[ 539/1757] ( 31%) snr-s-secure-sdk-proxy  (ja existe, pulado)
+[ 540/1757] ( 31%) snr-s-secure-sdk-client  (ja existe, pulado)
+[ 541/1757] ( 31%) snr-s-secure-readers  (ja existe, pulado)
+[ 542/1757] ( 31%) snr-s-secure-api-client  (ja existe, pulado)
+[ 543/1757] ( 31%) snr-speed-demo-frontend  (ja existe, pulado)
+[ 544/1757] ( 31%) snr-speed-demo-backend  (ja existe, pulado)
+[ 545/1757] ( 31%) snr-sonarqube-sdp-pipeline  (ja existe, pulado)
+[ 546/1757] ( 31%) snr-sms-backend  (ja existe, pulado)
+[ 547/1757] ( 31%) snr-simple-process-editor  (ja existe, pulado)
+[ 548/1757] ( 31%) snr-sidecar  (ja existe, pulado)
+[ 549/1757] ( 31%) snr-service-model-test  (ja existe, pulado)
+[ 550/1757] ( 31%) snr-service-model-shared-persist  (ja existe, pulado)
+[ 551/1757] ( 31%) snr-service-model-custom-data  (ja existe, pulado)
+[ 552/1757] ( 31%) snr-service-catalog  (ja existe, pulado)
+[ 553/1757] ( 31%) snr-sequential-process  (ja existe, pulado)
+[ 554/1757] ( 32%) snr-senior-x-keycloak-user-storage  (ja existe, pulado)
+[ 555/1757] ( 32%) snr-senior-x-keycloak-token-passwordless  (ja existe, pulado)
+[ 556/1757] ( 32%) snr-senior-x-keycloak-tenant-alias  (ja existe, pulado)
+[ 557/1757] ( 32%) snr-senior-x-keycloak-recaptcha-login  (ja existe, pulado)
+[ 558/1757] ( 32%) snr-senior-x-keycloak-otp-management  (ja existe, pulado)
+[ 559/1757] ( 32%) snr-senior-x-keycloak-ip-restriction  (ja existe, pulado)
+[ 560/1757] ( 32%) snr-senior-x-keycloak-impersonation  (ja existe, pulado)
+[ 561/1757] ( 32%) snr-senior-x-keycloak-direct-grant-login  (ja existe, pulado)
+[ 562/1757] ( 32%) snr-senior-x-keycloak-clone-session  (ja existe, pulado)
+[ 563/1757] ( 32%) snr-senior-x-keycloak-authenticator-utils  (ja existe, pulado)
+[ 564/1757] ( 32%) snr-seniorx-integration-backend  (ja existe, pulado)
+[ 565/1757] ( 32%) snr-senior-platform-authentication  (ja existe, pulado)
+[ 566/1757] ( 32%) snr-senior-identity-token  (ja existe, pulado)
+[ 567/1757] ( 32%) snr-senior-identity-keycloak-theme  (ja existe, pulado)
+[ 568/1757] ( 32%) snr-senior-identity-keycloak  (ja existe, pulado)
+[ 569/1757] ( 32%) snr-seniorflow-preferences-backend  (ja existe, pulado)
+[ 570/1757] ( 32%) snr-seniorflow-logs-backend  (ja existe, pulado)
+[ 571/1757] ( 32%) snr-seniorflow-integrations-frontend  (ja existe, pulado)
+[ 572/1757] ( 33%) snr-seniorflow-home-frontend  (ja existe, pulado)
+[ 573/1757] ( 33%) snr-seniorflow-decrypt  (ja existe, pulado)
+[ 574/1757] ( 33%) snr-seniorflow-connect-integrator-backend  (ja existe, pulado)
+[ 575/1757] ( 33%) snr-senior-design-system  (ja existe, pulado)
+[ 576/1757] ( 33%) snr-security-authorization  (ja existe, pulado)
+[ 577/1757] ( 33%) snr-sdp-pyice  (ja existe, pulado)
+[ 578/1757] ( 33%) snr-sdp-spark  (ja existe, pulado)
+[ 579/1757] ( 33%) snr-sdp-datalake-integration  (ja existe, pulado)
+[ 580/1757] ( 33%) snr-sdl  (ja existe, pulado)
+[ 581/1757] ( 33%) snr-sdp-aws  (ja existe, pulado)
+[ 582/1757] ( 33%) snr-sconnect-keycloak-admin  (ja existe, pulado)
+[ 583/1757] ( 33%) snr-sconnect-backend-template-store  (ja existe, pulado)
+[ 584/1757] ( 33%) snr-s3-to-gcs-sdp-pipeline  (ja existe, pulado)
+[ 585/1757] ( 33%) snr-repository-specification-for-spring  (ja existe, pulado)
+[ 586/1757] ( 33%) snr-reports-frontend  (ja existe, pulado)
+[ 587/1757] ( 33%) snr-report-executor  (ja existe, pulado)
+[ 588/1757] ( 33%) snr-report-engine  (ja existe, pulado)
+[ 589/1757] ( 34%) snr-report-driver  (ja existe, pulado)
+[ 590/1757] ( 34%) snr-report-datatypes  (ja existe, pulado)
+[ 591/1757] ( 34%) snr-report-datasource  (ja existe, pulado)
+[ 592/1757] ( 34%) snr-report-database-frontend  (ja existe, pulado)
+[ 593/1757] ( 34%) snr-report-backend  (ja existe, pulado)
+[ 594/1757] ( 34%) snr-replication-tax-obligation-shared  (ja existe, pulado)
+[ 595/1757] ( 34%) snr-replication-platform-localization  (ja existe, pulado)
+[ 596/1757] ( 34%) snr-replication-legal-register-shared  (ja existe, pulado)
+[ 597/1757] ( 34%) snr-replication-journey-flexibilization-general  (ja existe, pulado)
+[ 598/1757] ( 34%) snr-remuneration-batch-backend  (ja existe, pulado)
+[ 599/1757] ( 34%) snr-remuneracao-pre-processamento-backend  (ja existe, pulado)
+[ 600/1757] ( 34%) snr-redis-client  (ja existe, pulado)
+[ 601/1757] ( 34%) snr-recruitment-settings-frontend  (ja existe, pulado)
+[ 602/1757] ( 34%) snr-recruitment-process-management  (ja existe, pulado)
+[ 603/1757] ( 34%) snr-recruitment-bff-backend  (ja existe, pulado)
+[ 604/1757] ( 34%) snr-recruitment-backend  (ja existe, pulado)
+[ 605/1757] ( 34%) snr-rating-backend  (ja existe, pulado)
+[ 606/1757] ( 34%) snr-questionnaire-backend  (ja existe, pulado)
+[ 607/1757] ( 35%) snr-profileassessments-processor-backend  (ja existe, pulado)
+[ 608/1757] ( 35%) snr-profileassessments-backend  (ja existe, pulado)
+[ 609/1757] ( 35%) snr-printer-utils  (ja existe, pulado)
+[ 610/1757] ( 35%) snr-poc-appium-webdriver  (ja existe, pulado)
+[ 611/1757] ( 35%) snr-plataforma-acesso-powerbi-senior-mvp  (ja existe, pulado)
+[ 612/1757] ( 35%) snr-hcm-performanceappraisal-collectivegoal-processor-backend  (ja existe, pulado)
+[ 613/1757] ( 35%) snr-hcm-people-analytics-general-backend  (ja existe, pulado)
+[ 614/1757] ( 35%) snr-hcm-people-analytics-frontend  (ja existe, pulado)
+[ 615/1757] ( 35%) snr-hcm-people-analytics-database-backend  (ja existe, pulado)
+[ 616/1757] ( 35%) snr-hcm-payroll-wage-type-general-frontend  (ja existe, pulado)
+[ 617/1757] ( 35%) snr-hcm-payroll-vacation-general-frontend  (ja existe, pulado)
+[ 618/1757] ( 35%) snr-hcm-payroll-time-evaluation-monitor-backend  (ja existe, pulado)
+[ 619/1757] ( 35%) snr-hcm-payroll-tax-cache-data  (ja existe, pulado)
+[ 620/1757] ( 35%) snr-hcm-payroll-shared-backend  (ja existe, pulado)
+[ 621/1757] ( 35%) snr-hcm-payroll-integration-processor-backend  (ja existe, pulado)
+[ 622/1757] ( 35%) snr-sara-tic-backstage-frontend  (ja existe, pulado)
+[ 623/1757] ( 35%) snr-hcm-payroll-entry-database-backend  (ja existe, pulado)
+[ 624/1757] ( 36%) snr-hcm-payroll-calculation-monitor-backend  (ja existe, pulado)
+[ 625/1757] ( 36%) snr-hcm-payroll-calculation-database-backend  (ja existe, pulado)
+[ 626/1757] ( 36%) snr-hcm-payroll-bank-integration-commons  (ja existe, pulado)
+[ 627/1757] ( 36%) snr-hcm-offboarding-signature-frontend  (ja existe, pulado)
+[ 628/1757] ( 36%) snr-hcm-offboarding-replication-lib  (ja existe, pulado)
+[ 629/1757] ( 36%) snr-hcm-offboarding-replication-backend  (ja existe, pulado)
+[ 630/1757] ( 36%) snr-hcm-offboarding-policy-frontend  (ja existe, pulado)
+[ 631/1757] ( 36%) snr-hcm-offboarding-configuration-frontend  (ja existe, pulado)
+[ 632/1757] ( 36%) snr-hcm-offboarding-commons  (ja existe, pulado)
+[ 633/1757] ( 36%) snr-hcm-moods-sender-backend  (ja existe, pulado)
+[ 634/1757] ( 36%) snr-hcm-moods-action-plan-frontend  (ja existe, pulado)
+[ 635/1757] ( 36%) snr-hcm-moods-action-plan-backend  (ja existe, pulado)
+[ 636/1757] ( 36%) snr-hcm-moods-batch-backend  (ja existe, pulado)
+[ 637/1757] ( 36%) snr-hcm-iassist-filters-backend  (ja existe, pulado)
+[ 638/1757] ( 36%) snr-hcm-hierarchy-frontend  (ja existe, pulado)
+[ 639/1757] ( 36%) snr-hcm-foundation-person-api-test  (ja existe, pulado)
+[ 640/1757] ( 36%) snr-data-filter-backend  (ja existe, pulado)
+[ 641/1757] ( 36%) snr-hcm-flexibilization-engine  (ja existe, pulado)
+[ 642/1757] ( 37%) snr-hcm-filter  (ja existe, pulado)
+[ 643/1757] ( 37%) snr-hcm-esocial-migrator-converter  (ja existe, pulado)
+[ 644/1757] ( 37%) snr-hcm-esocial-manager-notificator-backend  (ja existe, pulado)
+[ 645/1757] ( 37%) snr-hcm-esocial-manager-general-backend  (ja existe, pulado)
+[ 646/1757] ( 37%) snr-hcm-esocial-manager-database-backend  (ja existe, pulado)
+[ 647/1757] ( 37%) snr-hcm-commons-frontend  (ja existe, pulado)
+[ 648/1757] ( 37%) snr-hcm-clocking-event-time-evaluation-incident-general-frontend  (ja existe, pulado)
+[ 649/1757] ( 37%) snr-hcm-clocking-event-processor-database-migration  (ja existe, pulado)
+[ 650/1757] ( 37%) snr-hcm-clocking-event-brazilian-legal-time  (ja existe, pulado)
+[ 651/1757] ( 37%) snr-hcm-apitest-core  (ja existe, pulado)
+[ 652/1757] ( 37%) snr-happiness-index-analytics-frontend  (ja existe, pulado)
+[ 653/1757] ( 37%) snr-go-sidecar-client  (ja existe, pulado)
+[ 654/1757] ( 37%) snr-go-senior-x-client  (ja existe, pulado)
+[ 655/1757] ( 37%) snr-go-security-authorization-core  (ja existe, pulado)
+[ 656/1757] ( 37%) snr-go-security-authorization-client  (ja existe, pulado)
+[ 657/1757] ( 37%) snr-go-platform-websocket-client  (ja existe, pulado)
+[ 658/1757] ( 37%) snr-go-platform-tenant-client  (ja existe, pulado)
+[ 659/1757] ( 38%) snr-go-platform-filter-service-client  (ja existe, pulado)
+[ 660/1757] ( 38%) snr-go-platform-service-catalog-client  (ja existe, pulado)
+[ 661/1757] ( 38%) snr-go-platform-report-database-client  (ja existe, pulado)
+[ 662/1757] ( 38%) snr-go-platform-configuration-client  (ja existe, pulado)
+[ 663/1757] ( 38%) snr-go-infra-apigw-manager-client  (ja existe, pulado)
+[ 664/1757] ( 38%) snr-go-hello-world  (ja existe, pulado)
+[ 665/1757] ( 38%) snr-go-http  (ja existe, pulado)
+[ 666/1757] ( 38%) snr-go-app-manager-client  (ja existe, pulado)
+[ 667/1757] ( 38%) snr-gestao-ponto-g7  (ja existe, pulado)
+[ 668/1757] ( 38%) snr-gcp-int-order-frontend  (ja existe, pulado)
+[ 669/1757] ( 38%) snr-gcp-int-order-backend  (ja existe, pulado)
+[ 670/1757] ( 38%) snr-gcp-int-database-backend  (ja existe, pulado)
+[ 671/1757] ( 38%) snr-g5-soap-client  (ja existe, pulado)
+[ 672/1757] ( 38%) snr-functions-frontend  (ja existe, pulado)
+[ 673/1757] ( 38%) snr-functions-backend  (ja existe, pulado)
+[ 674/1757] ( 38%) snr-form-customization-backend  (ja existe, pulado)
+[ 675/1757] ( 38%) snr-flowai-monitoring-dashboard  (ja existe, pulado)
+[ 676/1757] ( 38%) snr-fin-tec  (ja existe, pulado)
+[ 677/1757] ( 39%) snr-fin-rco-frontend  (ja existe, pulado)
+[ 678/1757] ( 39%) snr-fin-fcx-migration  (ja existe, pulado)
+[ 679/1757] ( 39%) snr-fin-fcx-frontend  (ja existe, pulado)
+[ 680/1757] ( 39%) snr-fin-dda-frontend  (ja existe, pulado)
+[ 681/1757] ( 39%) snr-fin-calculos  (ja existe, pulado)
+[ 682/1757] ( 39%) snr-filter-service  (ja existe, pulado)
+[ 683/1757] ( 39%) snr-fin-blob-service  (ja existe, pulado)
+[ 684/1757] ( 39%) snr-field-customization-backend  (ja existe, pulado)
+[ 685/1757] ( 39%) snr-facial-backend  (ja existe, pulado)
+[ 686/1757] ( 39%) snr-face-dispatch-epi-backend  (ja existe, pulado)
+[ 687/1757] ( 39%) snr-external-user-validator  (ja existe, pulado)
+[ 688/1757] ( 39%) snr-external-users  (ja existe, pulado)
+[ 689/1757] ( 39%) snr-etl-fontes2  (ja existe, pulado)
+[ 690/1757] ( 39%) snr-senior-product-trial-backend  (ja existe, pulado)
+[ 691/1757] ( 39%) snr-gko-plus-frontend  (ja existe, pulado)
+[ 692/1757] ( 39%) snr-entity-manager  (ja existe, pulado)
+[ 693/1757] ( 39%) snr-e-deploy  (ja existe, pulado)
+[ 694/1757] ( 39%) snr-ecossistema-api-hub  (ja existe, pulado)
+[ 695/1757] ( 40%) snr-dpsi-tenant-controller  (ja existe, pulado)
+[ 696/1757] ( 40%) snr-diversity-inclusion-frontend  (ja existe, pulado)
+[ 697/1757] ( 40%) snr-diversity-inclusion-backend  (ja existe, pulado)
+[ 698/1757] ( 40%) snr-digital-frontend  (ja existe, pulado)
+[ 699/1757] ( 40%) snr-dataoffice-costs-pipeline  (ja existe, pulado)
+[ 700/1757] ( 40%) snr-datalake-report  (ja existe, pulado)
+[ 701/1757] ( 40%) snr-data-core-backend  (ja existe, pulado)
+[ 702/1757] ( 40%) snr-data-analytics-generator  (ja existe, pulado)
+[ 703/1757] ( 40%) snr-custom-rule-frontend  (ja existe, pulado)
+[ 704/1757] ( 40%) snr-crmx-platform-scheduler-lib  (ja existe, pulado)
+[ 705/1757] ( 40%) snr-crmx-platform-data-lib  (ja existe, pulado)
+[ 706/1757] ( 40%) snr-crmx-platform-blob-service-lib  (ja existe, pulado)
+[ 707/1757] ( 40%) snr-crm-tenant-frontend  (ja existe, pulado)
+[ 708/1757] ( 40%) snr-crm-tenant  (ja existe, pulado)
+[ 709/1757] ( 40%) snr-credentials  (ja existe, pulado)
+[ 710/1757] ( 40%) snr-contact-frontend  (ja existe, pulado)
+[ 711/1757] ( 40%) snr-contact-backend  (ja existe, pulado)
+[ 712/1757] ( 41%) snr-connect-supervisory-readonly-backend  (ja existe, pulado)
+[ 713/1757] ( 41%) snr-connect-supervisory-backend  (ja existe, pulado)
+[ 714/1757] ( 41%) snr-connect-quartz-job-backend  (ja existe, pulado)
+[ 715/1757] ( 41%) snr-connect-quartz-backend  (ja existe, pulado)
+[ 716/1757] ( 41%) snr-connect-keycloak-admin-backend  (ja existe, pulado)
+[ 717/1757] ( 41%) snr-connect-dashboard-backend  (ja existe, pulado)
+[ 718/1757] ( 41%) snr-conector-frontend  (ja existe, pulado)
+[ 719/1757] ( 41%) snr-conector-backend  (ja existe, pulado)
+[ 720/1757] ( 41%) snr-components-ai  (ja existe, pulado)
+[ 721/1757] ( 41%) snr-competency-management-frontend  (ja existe, pulado)
+[ 722/1757] ( 41%) snr-competency-management-backend  (ja existe, pulado)
+[ 723/1757] ( 41%) snr-cockpit-frontend  (ja existe, pulado)
+[ 724/1757] ( 41%) snr-career-questionnaire-frontend  (ja existe, pulado)
+[ 725/1757] ( 41%) snr-cache-manager  (ja existe, pulado)
+[ 726/1757] ( 41%) snr-bpm-notification-backend  (ja existe, pulado)
+[ 727/1757] ( 41%) snr-bpm-integration-backend  (ja existe, pulado)
+[ 728/1757] ( 41%) snr-bpm-form-bot-executor  (ja existe, pulado)
+[ 729/1757] ( 41%) snr-botfactory-frontend  (ja existe, pulado)
+[ 730/1757] ( 42%) snr-blob-service  (ja existe, pulado)
+[ 731/1757] ( 42%) snr-authentication-frontend  (ja existe, pulado)
+[ 732/1757] ( 42%) snr-audit-library  (ja existe, pulado)
+[ 733/1757] ( 42%) snr-audit-clocking-event-backend  (ja existe, pulado)
+[ 734/1757] ( 42%) snr-agentx  (ja existe, pulado)
+[ 735/1757] ( 42%) snr-apim-sdk  (ja existe, pulado)
+[ 736/1757] ( 42%) snr-api-collector  (ja existe, pulado)
+[ 737/1757] ( 42%) snr-angular-lib-starter  (ja existe, pulado)
+[ 738/1757] ( 42%) snr-account-frontend  (ja existe, pulado)
+[ 739/1757] ( 42%) snr-account-backend  (ja existe, pulado)
+[ 740/1757] ( 42%) snr-client-area-backend  (ja existe, pulado)
+[ 741/1757] ( 42%) snr-sara-tic-backstage-backend  (ja existe, pulado)
+[ 742/1757] ( 42%) snr-client-area-frontend  (ja existe, pulado)
+[ 743/1757] ( 42%) snr-xplatform-owner-management-frontend  (ja existe, pulado)
+[ 744/1757] ( 42%) snr-xplatform-owner-management-backend  (ja existe, pulado)
+[ 745/1757] ( 42%) snr-xmls-esocial  (ja existe, pulado)
+[ 746/1757] ( 42%) snr-wso2-rest-client  (ja existe, pulado)
+[ 747/1757] ( 43%) snr-wso2-1-dropin  (ja existe, pulado)
+[ 748/1757] ( 43%) snr-workflow-request-moderator-frontend  (ja existe, pulado)
+[ 749/1757] ( 43%) snr-workflow-frontend  (ja existe, pulado)
+[ 750/1757] ( 43%) snr-workflow-backend  (ja existe, pulado)
+[ 751/1757] ( 43%) snr-work-area  (ja existe, pulado)
+[ 752/1757] ( 43%) snr-wms-int-lms  (ja existe, pulado)
+[ 753/1757] ( 43%) snr-whatsapp-authentication-frontend  (ja existe, pulado)
+[ 754/1757] ( 43%) snr-platform-utils  (ja existe, pulado)
+[ 755/1757] ( 43%) snr-platform-usages-sdp-pipeline  (ja existe, pulado)
+[ 756/1757] ( 43%) snr-platform-graph-webhook  (ja existe, pulado)
+[ 757/1757] ( 43%) snr-platform-frontend  (ja existe, pulado)
+[ 758/1757] ( 43%) snr-platform-backend  (ja existe, pulado)
+[ 759/1757] ( 43%) snr-platform-billings-sdp-pipeline  (ja existe, pulado)
+[ 760/1757] ( 43%) snr-platform-app-manager-frontend  (ja existe, pulado)
+[ 761/1757] ( 43%) snr-personalization-mobile-backend  (ja existe, pulado)
+[ 762/1757] ( 43%) snr-personalization-mobile-frontend  (ja existe, pulado)
+[ 763/1757] ( 43%) snr-personalization-backend  (ja existe, pulado)
+[ 764/1757] ( 43%) snr-performance-management-frontend  (ja existe, pulado)
+[ 765/1757] ( 44%) snr-performance-hub-frontend  (ja existe, pulado)
+[ 766/1757] ( 44%) snr-performance-frontend  (ja existe, pulado)
+[ 767/1757] ( 44%) snr-pendency-legacy-backend  (ja existe, pulado)
+[ 768/1757] ( 44%) snr-pdl  (ja existe, pulado)
+[ 769/1757] ( 44%) snr-payroll-movimentation-frontend  (ja existe, pulado)
+[ 770/1757] ( 44%) snr-payroll-core-frontend  (ja existe, pulado)
+[ 771/1757] ( 44%) snr-password-validator  (ja existe, pulado)
+[ 772/1757] ( 44%) snr-organization-register-frontend  (ja existe, pulado)
+[ 773/1757] ( 44%) snr-organization-register-backend  (ja existe, pulado)
+[ 774/1757] ( 44%) snr-orchestration-tenant-frontend  (ja existe, pulado)
+[ 775/1757] ( 44%) snr-one-management-flow-frontend  (ja existe, pulado)
+[ 776/1757] ( 44%) snr-notifications-hub-frontend  (ja existe, pulado)
+[ 777/1757] ( 44%) snr-notifications-backend  (ja existe, pulado)
+[ 778/1757] ( 44%) snr-multi-surveys-hcm-sync-backend  (ja existe, pulado)
+[ 779/1757] ( 44%) snr-multi-surveys-hcm-employee-backend  (ja existe, pulado)
+[ 780/1757] ( 44%) snr-moods-management-frontend  (ja existe, pulado)
+[ 781/1757] ( 44%) snr-moods-answer-frontend  (ja existe, pulado)
+[ 782/1757] ( 45%) snr-monitoring-api  (ja existe, pulado)
+[ 783/1757] ( 45%) snr-mon-monitoramento  (ja existe, pulado)
+[ 784/1757] ( 45%) snr-modelador-frontend  (ja existe, pulado)
+[ 785/1757] ( 45%) snr-ml-datalake-service  (ja existe, pulado)
+[ 786/1757] ( 45%) snr-mktint-tenant-frontend  (ja existe, pulado)
+[ 787/1757] ( 45%) snr-mktint-tenant-backend  (ja existe, pulado)
+[ 788/1757] ( 45%) snr-mktint-tenant-authorization-backend  (ja existe, pulado)
+[ 789/1757] ( 45%) snr-mktint-tenant-analytics-backend  (ja existe, pulado)
+[ 790/1757] ( 45%) snr-metrics-backend  (ja existe, pulado)
+[ 791/1757] ( 45%) snr-messaging-tools  (ja existe, pulado)
+[ 792/1757] ( 45%) snr-messaging-bridge  (ja existe, pulado)
+[ 793/1757] ( 45%) snr-messaging  (ja existe, pulado)
+[ 794/1757] ( 45%) snr-message-crypto-api  (ja existe, pulado)
+[ 795/1757] ( 45%) snr-message-collector  (ja existe, pulado)
+[ 796/1757] ( 45%) snr-menu-backend  (ja existe, pulado)
+[ 797/1757] ( 45%) snr-mcp-observability-server  (ja existe, pulado)
+[ 798/1757] ( 45%) snr-maven-dependency-hell  (ja existe, pulado)
+[ 799/1757] ( 45%) snr-matomo-analytics-client  (ja existe, pulado)
+[ 800/1757] ( 46%) snr-man-eng-frontend3  (ja existe, pulado)
+[ 801/1757] ( 46%) snr-man-ig52  (ja existe, pulado)
+[ 802/1757] ( 46%) snr-management-matrix-processor-backend  (ja existe, pulado)
+[ 803/1757] ( 46%) snr-management-matrix-backend  (ja existe, pulado)
+[ 804/1757] ( 46%) snr-management-matrix-frontend  (ja existe, pulado)
+[ 805/1757] ( 46%) snr-logs-detail-process-frontend  (ja existe, pulado)
+[ 806/1757] ( 46%) snr-login-frontend  (ja existe, pulado)
+[ 807/1757] ( 46%) snr-login-control  (ja existe, pulado)
+[ 808/1757] ( 46%) snr-login-backend  (ja existe, pulado)
+[ 809/1757] ( 46%) snr-lms-separacao  (ja existe, pulado)
+[ 810/1757] ( 46%) snr-lms-labor  (ja existe, pulado)
+[ 811/1757] ( 46%) snr-lms-data  (ja existe, pulado)
+[ 812/1757] ( 46%) snr-licensing-frontend  (ja existe, pulado)
+[ 813/1757] ( 46%) snr-lgpd-frontend  (ja existe, pulado)
+[ 814/1757] ( 46%) snr-lgpd-backend  (ja existe, pulado)
+[ 815/1757] ( 46%) snr-legal-register-shared-frontend  (ja existe, pulado)
+[ 816/1757] ( 46%) snr-legal-register-shared-backend  (ja existe, pulado)
+[ 817/1757] ( 46%) snr-legacy-gateway  (ja existe, pulado)
+[ 818/1757] ( 47%) snr-ldap-manager  (ja existe, pulado)
+[ 819/1757] ( 47%) snr-ldap-backend  (ja existe, pulado)
+[ 820/1757] ( 47%) snr-kong-rest-client  (ja existe, pulado)
+[ 821/1757] ( 47%) snr-jpa-entitycloner  (ja existe, pulado)
+[ 822/1757] ( 47%) snr-journey-flexibilization-general-backend  (ja existe, pulado)
+[ 823/1757] ( 47%) snr-journey-flexibilization-general-frontend  (ja existe, pulado)
+[ 824/1757] ( 47%) snr-jobboard-integration  (ja existe, pulado)
+[ 825/1757] ( 47%) snr-java-sidecar-client  (ja existe, pulado)
+[ 826/1757] ( 47%) snr-java-security-authorization-client  (ja existe, pulado)
+[ 827/1757] ( 47%) snr-java-platform-db-sharding-client  (ja existe, pulado)
+[ 828/1757] ( 47%) snr-java-legacy-gateway-client  (ja existe, pulado)
+[ 829/1757] ( 47%) snr-java-infra-presigned-urls-client  (ja existe, pulado)
+[ 830/1757] ( 47%) snr-java-iassist-client  (ja existe, pulado)
+[ 831/1757] ( 47%) snr-java-http  (ja existe, pulado)
+[ 832/1757] ( 47%) snr-jasperreports-functions  (ja existe, pulado)
+[ 833/1757] ( 47%) snr-jasper-report-engine  (ja existe, pulado)
+[ 834/1757] ( 47%) snr-isl-int  (ja existe, pulado)
+[ 835/1757] ( 48%) snr-int-mnl-frontend  (ja existe, pulado)
+[ 836/1757] ( 48%) snr-int-mnl-backend  (ja existe, pulado)
+[ 837/1757] ( 48%) snr-int-mnb-frontend  (ja existe, pulado)
+[ 838/1757] ( 48%) snr-integrations-service-frontend  (ja existe, pulado)
+[ 839/1757] ( 48%) snr-integrations-frontend  (ja existe, pulado)
+[ 840/1757] ( 48%) snr-integration-mapper  (ja existe, pulado)
+[ 841/1757] ( 48%) snr-integration-frontend  (ja existe, pulado)
+[ 842/1757] ( 48%) snr-instant-messaging-frontend  (ja existe, pulado)
+[ 843/1757] ( 48%) snr-instant-messaging-backend  (ja existe, pulado)
+[ 844/1757] ( 48%) snr-im-sdk  (ja existe, pulado)
+[ 845/1757] ( 48%) snr-iassist-frontend  (ja existe, pulado)
+[ 846/1757] ( 48%) snr-hierarchy-manager  (ja existe, pulado)
+[ 847/1757] ( 48%) snr-headcount-backend  (ja existe, pulado)
+[ 848/1757] ( 48%) snr-hcmxt-bridge-lib  (ja existe, pulado)
+[ 849/1757] ( 48%) snr-hcm-test-commons  (ja existe, pulado)
+[ 850/1757] ( 48%) snr-hcm-tax-conference-general-frontend  (ja existe, pulado)
+[ 851/1757] ( 48%) snr-hcm-tax-conference-general-backend  (ja existe, pulado)
+[ 852/1757] ( 48%) snr-hcm-tax-conference-database-backend  (ja existe, pulado)
+[ 853/1757] ( 49%) snr-hcm-talent-sourcing-frontend  (ja existe, pulado)
+[ 854/1757] ( 49%) snr-hcm-tax-calculate  (ja existe, pulado)
+[ 855/1757] ( 49%) snr-hcm-talent-sourcing-datalake  (ja existe, pulado)
+[ 856/1757] ( 49%) snr-hcm-shared-reports-lib  (ja existe, pulado)
+[ 857/1757] ( 49%) snr-hcm-scope-backend  (ja existe, pulado)
+[ 858/1757] ( 49%) snr-hcm-salary-survey-frontend  (ja existe, pulado)
+[ 859/1757] ( 49%) snr-hcm-salary-survey-analysis-backend  (ja existe, pulado)
+[ 860/1757] ( 49%) snr-hcm-salary-survey-backend  (ja existe, pulado)
+[ 861/1757] ( 49%) snr-hcm-replication-payroll-wage-type-general  (ja existe, pulado)
+[ 862/1757] ( 49%) snr-hcm-replication-work-schedule  (ja existe, pulado)
+[ 863/1757] ( 49%) snr-hcm-replication-payroll-shared  (ja existe, pulado)
+[ 864/1757] ( 49%) snr-hcm-replication-payroll-financial-statement-general  (ja existe, pulado)
+[ 865/1757] ( 49%) snr-hcm-replication-payroll-employee-general  (ja existe, pulado)
+[ 866/1757] ( 49%) snr-hcm-replication-foundation-position  (ja existe, pulado)
+[ 867/1757] ( 49%) snr-hcm-replication-esocial-manager-general  (ja existe, pulado)
+[ 868/1757] ( 49%) snr-hcm-replication-contract-employment-additional-info  (ja existe, pulado)
+[ 869/1757] ( 49%) snr-hcm-replication-contract-employment-contract  (ja existe, pulado)
+[ 870/1757] ( 50%) snr-hcm-replication-clocking-event-time-evaluation-general  (ja existe, pulado)
+[ 871/1757] ( 50%) snr-hcm-replication-clocking-event-foundation-general  (ja existe, pulado)
+[ 872/1757] ( 50%) snr-hcm-replication-clocking-event-collector-foundation-general  (ja existe, pulado)
+[ 873/1757] ( 50%) snr-hcm-remuneration-commons  (ja existe, pulado)
+[ 874/1757] ( 50%) snr-hcm-remuneration-bonus-backend  (ja existe, pulado)
+[ 875/1757] ( 50%) snr-hcm-polling-backend  (ja existe, pulado)
+[ 876/1757] ( 50%) snr-hcm-parallel-commons  (ja existe, pulado)
+[ 877/1757] ( 50%) snr-hcm-monthly-metrics-manager  (ja existe, pulado)
+[ 878/1757] ( 50%) snr-hcm-legacy-tax-obligation-extractor-backend  (ja existe, pulado)
+[ 879/1757] ( 50%) snr-hcm-legacy-payroll-foundation-extractor-backend  (ja existe, pulado)
+[ 880/1757] ( 50%) snr-hcm-legacy-payroll-wage-type-extractor-backend  (ja existe, pulado)
+[ 881/1757] ( 50%) snr-hcm-legacy-localization-extractor-backend  (ja existe, pulado)
+[ 882/1757] ( 50%) snr-hcm-legacy-legal-register-extractor-backend  (ja existe, pulado)
+[ 883/1757] ( 50%) snr-hcm-legacy-integration-orchestrator-backend  (ja existe, pulado)
+[ 884/1757] ( 50%) snr-hcm-legacy-integration-sink-backend  (ja existe, pulado)
+[ 885/1757] ( 50%) snr-hcm-legacy-integration-manager-frontend  (ja existe, pulado)
+[ 886/1757] ( 50%) snr-hcm-legacy-integration-manager-backend  (ja existe, pulado)
+[ 887/1757] ( 50%) snr-hcm-legacy-integration-hcmdb-commons  (ja existe, pulado)
+[ 888/1757] ( 51%) snr-hcm-legacy-integration-database-backend  (ja existe, pulado)
+[ 889/1757] ( 51%) snr-hcm-legacy-integration-commons  (ja existe, pulado)
+[ 890/1757] ( 51%) snr-hcm-legacy-foundation-extractor-backend  (ja existe, pulado)
+[ 891/1757] ( 51%) snr-hcm-legacy-erpx-fin-rat-extractor-backend  (ja existe, pulado)
+[ 892/1757] ( 51%) snr-hcm-legacy-erpx-fnd-extractor-backend  (ja existe, pulado)
+[ 893/1757] ( 51%) snr-hcm-legacy-association-extractor-backend  (ja existe, pulado)
+[ 894/1757] ( 51%) snr-hcm-foundation-work-schedule-frontend  (ja existe, pulado)
+[ 895/1757] ( 51%) snr-hcm-foundation-position-snapshot  (ja existe, pulado)
+[ 896/1757] ( 51%) snr-hcm-foundation-position-frontend  (ja existe, pulado)
+[ 897/1757] ( 51%) snr-hcm-foundation-person-frontend  (ja existe, pulado)
+[ 898/1757] ( 51%) snr-hcm-entity-lookups  (ja existe, pulado)
+[ 899/1757] ( 51%) snr-hcm-contract-report-frontend  (ja existe, pulado)
+[ 900/1757] ( 51%) snr-hcm-contract-employment-contract-frontend  (ja existe, pulado)
+[ 901/1757] ( 51%) snr-hcm-contract-employment-contract-admission-frontend  (ja existe, pulado)
+[ 902/1757] ( 51%) snr-hcm-contract-employment-additional-info-frontend  (ja existe, pulado)
+[ 903/1757] ( 51%) snr-hcm-clocking-event-time-evaluation-time-card-general-frontend  (ja existe, pulado)
+[ 904/1757] ( 51%) snr-hcm-clocking-event-time-evaluation-report-frontend  (ja existe, pulado)
+[ 905/1757] ( 52%) snr-hcm-clocking-event-time-evaluation-integrator-frontend  (ja existe, pulado)
+[ 906/1757] ( 52%) snr-hcm-clocking-event-time-evaluation-event-general-frontend  (ja existe, pulado)
+[ 907/1757] ( 52%) snr-hcm-clocking-event-time-evaluation-data-persist  (ja existe, pulado)
+[ 908/1757] ( 52%) snr-hcm-clocking-event-rule-data  (ja existe, pulado)
+[ 909/1757] ( 52%) snr-hcm-clocking-event-processor-test-scenario  (ja existe, pulado)
+[ 910/1757] ( 52%) snr-hcm-clocking-event-foundation-schedules-histories-frontend  (ja existe, pulado)
+[ 911/1757] ( 52%) snr-hcm-clocking-event-foundation-general-frontend  (ja existe, pulado)
+[ 912/1757] ( 52%) snr-hcm-clocking-event-file-collector  (ja existe, pulado)
+[ 913/1757] ( 52%) snr-hcm-clocking-event-events-data-cache  (ja existe, pulado)
+[ 914/1757] ( 52%) snr-hcm-clocking-event-data-cache  (ja existe, pulado)
+[ 915/1757] ( 52%) snr-hcm-clocking-event-collector-foundation-general-frontend  (ja existe, pulado)
+[ 916/1757] ( 52%) snr-hcm-clocking-event-collector-foundation-database-backend  (ja existe, pulado)
+[ 917/1757] ( 52%) snr-hcm-batch-engine  (ja existe, pulado)
+[ 918/1757] ( 52%) snr-hcm-advanced-filter-general-frontend  (ja existe, pulado)
+[ 919/1757] ( 52%) snr-hcm-advanced-filter-general-backend  (ja existe, pulado)
+[ 920/1757] ( 52%) snr-hcm-advanced-filter-engine  (ja existe, pulado)
+[ 921/1757] ( 52%) snr-gestao-recrutamento-frontend  (ja existe, pulado)
+[ 922/1757] ( 52%) snr-gestao-pessoas-angular-components  (ja existe, pulado)
+[ 923/1757] ( 53%) snr-general-register-frontend  (ja existe, pulado)
+[ 924/1757] ( 53%) snr-frontend-updater-frontend  (ja existe, pulado)
+[ 925/1757] ( 53%) snr-general-register-backend  (ja existe, pulado)
+[ 926/1757] ( 53%) snr-frontend-updater-backend  (ja existe, pulado)
+[ 927/1757] ( 53%) snr-fis-backend  (ja existe, pulado)
+[ 928/1757] ( 53%) snr-est-doc-backend  (ja existe, pulado)
+[ 929/1757] ( 53%) snr-est-ig5  (ja existe, pulado)
+[ 930/1757] ( 53%) snr-esocial-frontend-components  (ja existe, pulado)
+[ 931/1757] ( 53%) snr-esocial-frontend  (ja existe, pulado)
+[ 932/1757] ( 53%) snr-esocial4integration-frontend  (ja existe, pulado)
+[ 933/1757] ( 53%) snr-esocial-backend  (ja existe, pulado)
+[ 934/1757] ( 53%) snr-erpx-bnk-pag-register-payroll-backend  (ja existe, pulado)
+[ 935/1757] ( 53%) snr-erpx-bnk-onboarding-frontend  (ja existe, pulado)
+[ 936/1757] ( 53%) snr-erpx-bnk-onboarding-backend  (ja existe, pulado)
+[ 937/1757] ( 53%) snr-entry-frontend  (ja existe, pulado)
+[ 938/1757] ( 53%) snr-entity-data  (ja existe, pulado)
+[ 939/1757] ( 53%) snr-email-backend  (ja existe, pulado)
+[ 940/1757] ( 54%) snr-domain-filter-frontend  (ja existe, pulado)
+[ 941/1757] ( 54%) snr-domain-filter-backend  (ja existe, pulado)
+[ 942/1757] ( 54%) snr-dependent-frontend  (ja existe, pulado)
+[ 943/1757] ( 54%) snr-dataset-frontend  (ja existe, pulado)
+[ 944/1757] ( 54%) snr-datalake-xsd-source-generator  (ja existe, pulado)
+[ 945/1757] ( 54%) snr-data-filter-frontend  (ja existe, pulado)
+[ 946/1757] ( 54%) snr-data-core-frontend  (ja existe, pulado)
+[ 947/1757] ( 54%) snr-curriculo-web-frontend  (ja existe, pulado)
+[ 948/1757] ( 54%) snr-contest-management-backend  (ja existe, pulado)
+[ 949/1757] ( 54%) snr-common-backend  (ja existe, pulado)
+[ 950/1757] ( 54%) snr-colombia-zip-code-sdp-pipeline  (ja existe, pulado)
+[ 951/1757] ( 54%) snr-cms-backend  (ja existe, pulado)
+[ 952/1757] ( 54%) snr-clocking-event-backend  (ja existe, pulado)
+[ 953/1757] ( 54%) snr-careers-settings-backend  (ja existe, pulado)
+[ 954/1757] ( 54%) snr-careers-search-backend  (ja existe, pulado)
+[ 955/1757] ( 54%) snr-careers-resume-backend  (ja existe, pulado)
+[ 956/1757] ( 54%) snr-careers-report-processor  (ja existe, pulado)
+[ 957/1757] ( 54%) snr-careers-privacy-backend  (ja existe, pulado)
+[ 958/1757] ( 55%) snr-careers-preferences-backend  (ja existe, pulado)
+[ 959/1757] ( 55%) snr-careers-notification-processor-backend  (ja existe, pulado)
+[ 960/1757] ( 55%) snr-careers-notification-backend  (ja existe, pulado)
+[ 961/1757] ( 55%) snr-careers-manager-recruiter  (ja existe, pulado)
+[ 962/1757] ( 55%) snr-careers-manager-candidate  (ja existe, pulado)
+[ 963/1757] ( 55%) snr-careers-hub-processor  (ja existe, pulado)
+[ 964/1757] ( 55%) snr-careers-files-backend  (ja existe, pulado)
+[ 965/1757] ( 55%) snr-careers-event-bridge  (ja existe, pulado)
+[ 966/1757] ( 55%) snr-careers-domain-backend  (ja existe, pulado)
+[ 967/1757] ( 55%) snr-careers-corporate-frontend  (ja existe, pulado)
+[ 968/1757] ( 55%) snr-careers-corporate-backend  (ja existe, pulado)
+[ 969/1757] ( 55%) snr-cache-config  (ja existe, pulado)
+[ 970/1757] ( 55%) snr-cache-api  (ja existe, pulado)
+[ 971/1757] ( 55%) snr-authorization-legacy  (ja existe, pulado)
+[ 972/1757] ( 55%) snr-auditing-log-backend  (ja existe, pulado)
+[ 973/1757] ( 55%) snr-ats-notifications  (ja existe, pulado)
+[ 974/1757] ( 55%) snr-association-user-backend  (ja existe, pulado)
+[ 975/1757] ( 55%) snr-asset-management-backend  (ja existe, pulado)
+[ 976/1757] ( 56%) snr-asset-database-backend  (ja existe, pulado)
+[ 977/1757] ( 56%) snr-analytics-sst-frontend  (ja existe, pulado)
+[ 978/1757] ( 56%) snr-analytics-sst-components-frontend  (ja existe, pulado)
+[ 979/1757] ( 56%) snr-analytics-sst-backend  (ja existe, pulado)
+[ 980/1757] ( 56%) snr-analytics-payroll-frontend  (ja existe, pulado)
+[ 981/1757] ( 56%) snr-tic-ui-automation  (ja existe, pulado)
+[ 982/1757] ( 56%) snr-bridge  (ja existe, pulado)
+[ 983/1757] ( 56%) snr-gatec-simplefarm  (ja existe, pulado)
+[ 984/1757] ( 56%) snr-iac-platform-arquitetura  (ja existe, pulado)
+[ 985/1757] ( 56%) snr-configuration-frontend  (ja existe, pulado)
+[ 986/1757] ( 56%) snr-seniortools-lib  (ja existe, pulado)
+[ 987/1757] ( 56%) snr-framework-comuns-fontes  (ja existe, pulado)
+[ 988/1757] ( 56%) snr-seniortools-fontes  (ja existe, pulado)
+[ 989/1757] ( 56%) snr-idp-client  (ja existe, pulado)
+[ 990/1757] ( 56%) snr-mcp-senior-tasks-toolkit  (ja existe, pulado)
+[ 991/1757] ( 56%) snr-mcp-logs  (ja existe, pulado)
+[ 992/1757] ( 56%) snr-teiid-translator  (ja existe, pulado)
+[ 993/1757] ( 57%) snr-seniorflow-encrypt  (ja existe, pulado)
+[ 994/1757] ( 57%) snr-hcm-performanceappraisal-performanceappraisal-processor-backend  (ja existe, pulado)
+[ 995/1757] ( 57%) snr-hcm-offboarding-analytics-frontend  (ja existe, pulado)
+[ 996/1757] ( 57%) snr-go-legacy-gateway-client  (ja existe, pulado)
+[ 997/1757] ( 57%) snr-datalake-service  (ja existe, pulado)
+[ 998/1757] ( 57%) snr-custom-rule-service  (ja existe, pulado)
+[ 999/1757] ( 57%) snr-customization-management-frontend  (ja existe, pulado)
+[1000/1757] ( 57%) snr-credentials-client-java  (ja existe, pulado)
+[1001/1757] ( 57%) snr-connect-events-product-backend  (ja existe, pulado)
+[1002/1757] ( 57%) snr-connect-events-client-backend  (ja existe, pulado)
+[1003/1757] ( 57%) snr-gestao-locais-controlados-backend  (ja existe, pulado)
+[1004/1757] ( 57%) snr-gestao-locais-controlados-frontend  (ja existe, pulado)
+[1005/1757] ( 57%) snr-usage-limiter  (ja existe, pulado)
+[1006/1757] ( 57%) snr-trace-frontend  (ja existe, pulado)
+[1007/1757] ( 57%) snr-teste-devops-sdp-pipeline  (ja existe, pulado)
+[1008/1757] ( 57%) snr-sign-studio  (ja existe, pulado)
+[1009/1757] ( 57%) snr-teiid-old  (ja existe, pulado)
+[1010/1757] ( 57%) snr-gestao-pessoas-delphi  (ja existe, pulado)
+[1011/1757] ( 58%) snr-sre-health-checker  (ja existe, pulado)
+[1012/1757] ( 58%) snr-iac-prod-sam  (ja existe, pulado)
+[1013/1757] ( 58%) snr-filter-worker  (ja existe, pulado)
+[1014/1757] ( 58%) snr-data-platform-instructions  (ja existe, pulado)
+[1015/1757] ( 58%) snr-ats-document-process-backend  (ja existe, pulado)
+[1016/1757] ( 58%) snr-hcm-payroll-ai-assistant  (ja existe, pulado)
+[1017/1757] ( 58%) snr-senior-landingpage  (ja existe, pulado)
+[1018/1757] ( 58%) snr-xt-version-portal  (ja existe, pulado)
+[1019/1757] ( 58%) snr-simulador-rondax  (ja existe, pulado)
+[1020/1757] ( 58%) snr-terraform-provider-seniorx-platform  (ja existe, pulado)
+[1021/1757] ( 58%) snr-mobilidade-client  (ja existe, pulado)
+[1022/1757] ( 58%) snr-blob-service-terraform  (ja existe, pulado)
+[1023/1757] ( 58%) snr-sre-ai-resources  (ja existe, pulado)
+[1024/1757] ( 58%) snr-automacao-core-playwright  (ja existe, pulado)
+[1025/1757] ( 58%) snr-scf  (ja existe, pulado)
+[1026/1757] ( 58%) snr-portal-clientes-homepay  (ja existe, pulado)
+[1027/1757] ( 58%) snr-st-portal-qualidade  (ja existe, pulado)
+[1028/1757] ( 59%) snr-terraform-module-keycloak  (ja existe, pulado)
+[1029/1757] ( 59%) snr-tecnologia-aplicativos-lib  (ja existe, pulado)
+[1030/1757] ( 59%) snr-gkoqa-gfapi  (ja existe, pulado)
+[1031/1757] ( 59%) snr-leaf-sam-gp-k8s-manifests  (ja existe, pulado)
+[1032/1757] ( 59%) snr-generic-utils  (ja existe, pulado)
+[1033/1757] ( 59%) snr-digital-hiring-internal-toolkit  (ja existe, pulado)
+[1034/1757] ( 59%) snr-agentx-plugin-industria-cotacoes  (ja existe, pulado)
+[1035/1757] ( 59%) snr-projeto-base-playwright  (ja existe, pulado)
+[1036/1757] ( 59%) snr-hcm-senior-x-traducao  (ja existe, pulado)
+[1037/1757] ( 59%) snr-agentx-mcp-ocr  (ja existe, pulado)
+[1038/1757] ( 59%) snr-sara-agentes  (ja existe, pulado)
+[1039/1757] ( 59%) snr-gerar-providencia  (ja existe, pulado)
+[1040/1757] ( 59%) snr-iac-dev-rondax  (ja existe, pulado)
+[1041/1757] ( 59%) snr-mnt-gep-bash-util  (ja existe, pulado)
+[1042/1757] ( 59%) snr-confere-ai-infra  (ja existe, pulado)
+[1043/1757] ( 59%) snr-email-worker  (ja existe, pulado)
+[1044/1757] ( 59%) snr-agentx-plugin-colaborador  (ja existe, pulado)
+[1045/1757] ( 59%) snr-vimob  (ja existe, pulado)
+[1046/1757] ( 60%) snr-automacao-testes  (ja existe, pulado)
+[1047/1757] ( 60%) snr-gkoqa-mcp-toolkit  (ja existe, pulado)
+[1048/1757] ( 60%) snr-senior-line-counter  (ja existe, pulado)
+[1049/1757] ( 60%) snr-senior-product-trial-k8s  (ja existe, pulado)
+[1050/1757] ( 60%) snr-management-panel-ai-assistant  (ja existe, pulado)
+[1051/1757] ( 60%) snr-hcm-clocking-event-time-evaluation-hour-bank-general-frontend  (ja existe, pulado)
+[1052/1757] ( 60%) snr-astro-docs  (ja existe, pulado)
+[1053/1757] ( 60%) snr-asas-svcl-recursos-teste  (ja existe, pulado)
+[1054/1757] ( 60%) snr-pesquisa-salarial  (ja existe, pulado)
+[1055/1757] ( 60%) snr-integration-etl  (ja existe, pulado)
+[1056/1757] ( 60%) snr-datalake-telemetry  (ja existe, pulado)
+[1057/1757] ( 60%) snr-infra-corporativo  (ja existe, pulado)
+[1058/1757] ( 60%) snr-url-shortener  (ja existe, pulado)
+[1059/1757] ( 60%) snr-integration-worker  (ja existe, pulado)
+[1060/1757] ( 60%) snr-dashboard-worker  (ja existe, pulado)
+[1061/1757] ( 60%) snr-idp-cloud-authentication  (ja existe, pulado)
+[1062/1757] ( 60%) snr-auto-tenant  (ja existe, pulado)
+[1063/1757] ( 61%) snr-xt-telemetry-hub-fallback  (ja existe, pulado)
+[1064/1757] ( 61%) snr-sxi-api  (ja existe, pulado)
+[1065/1757] ( 61%) snr-automation-backend-poc-pipeline  (ja existe, pulado)
+[1066/1757] ( 61%) snr-kcs-generator  (ja existe, pulado)
+[1067/1757] ( 61%) snr-svcl-sftp-wrapper  (ja existe, pulado)
+[1068/1757] ( 61%) snr-svcl-webservice-factory  (ja existe, pulado)
+[1069/1757] ( 61%) snr-ssl-prop-service-frontend  (ja existe, pulado)
+[1070/1757] ( 61%) snr-ssl-prop-service-backend  (ja existe, pulado)
+[1071/1757] ( 61%) snr-service-communication  (ja existe, pulado)
+[1072/1757] ( 61%) snr-senior-redirect-video-poc  (ja existe, pulado)
+[1073/1757] ( 61%) snr-senior-redirect-printer-poc  (ja existe, pulado)
+[1074/1757] ( 61%) snr-scripts-liberacao-seniortools  (ja existe, pulado)
+[1075/1757] ( 61%) snr-scripts-liberacao-asas  (ja existe, pulado)
+[1076/1757] ( 61%) snr-messaging-asas  (ja existe, pulado)
+[1077/1757] ( 61%) snr-jdbc-monitor-fontes  (ja existe, pulado)
+[1078/1757] ( 61%) snr-halt  (ja existe, pulado)
+[1079/1757] ( 61%) snr-farol  (ja existe, pulado)
+[1080/1757] ( 61%) snr-download-manager  (ja existe, pulado)
+[1081/1757] ( 62%) snr-docker-workflow-g6  (ja existe, pulado)
+[1082/1757] ( 62%) snr-dashs-tecnologia  (ja existe, pulado)
+[1083/1757] ( 62%) snr-configuration-account-aws-automation-updater  (ja existe, pulado)
+[1084/1757] ( 62%) snr-api-site-customizar  (ja existe, pulado)
+[1085/1757] ( 62%) snr-datalake-dimensions  (ja existe, pulado)
+[1086/1757] ( 62%) snr-senior-developer  (ja existe, pulado)
+[1087/1757] ( 62%) snr-oauth-gmail-g6  (ja existe, pulado)
+[1088/1757] ( 62%) snr-gerador-midias-seniortools  (ja existe, pulado)
+[1089/1757] ( 62%) snr-lgpd-api-app-g6  (ja existe, pulado)
+[1090/1757] ( 62%) snr-oauth-email-g6-app  (ja existe, pulado)
+[1091/1757] ( 62%) snr-senior-eclipse-prefs  (ja existe, pulado)
+[1092/1757] ( 62%) snr-senior-sql-transpiler  (ja existe, pulado)
+[1093/1757] ( 62%) snr-collation-rule-based-comparator  (ja existe, pulado)
+[1094/1757] ( 62%) snr-d2j  CLONADO
+[1095/1757] ( 62%) snr-d5compiler-maven-plugin  CLONADO
+[1096/1757] ( 62%) snr-digital-signature  CLONADO
+[1097/1757] ( 62%) snr-g6-idp-client-commons  CLONADO
+[1098/1757] ( 62%) snr-analytics-g5  CLONADO
+[1099/1757] ( 63%) snr-asas-cds  CLONADO
+[1100/1757] ( 63%) snr-asas-editor-fontes  CLONADO
+[1101/1757] ( 63%) snr-asas-gss  CLONADO
+[1102/1757] ( 63%) snr-asas-svcl-performance-tests  CLONADO
+[1103/1757] ( 63%) snr-asas-svcl-visual-teste  CLONADO
+[1104/1757] ( 63%) snr-automation-update-config-server-cloud-aws  CLONADO
+[1105/1757] ( 63%) snr-automation-updater-aws  CLONADO
+[1106/1757] ( 63%) snr-agentx-plugin-erp-recebimento-inteligente  CLONADO
+[1107/1757] ( 63%) snr-datalake-corporativo-metrics-file-processor  CLONADO
+[1108/1757] ( 63%) snr-datalake-corporativo-metrics-payload-processor  CLONADO
+[1109/1757] ( 63%) snr-datalake-corporativo-metrics-analytics  CLONADO
+[1110/1757] ( 63%) snr-datalake-corporativo-metrics-pipeline  CLONADO
+[1111/1757] ( 63%) snr-crp-scheduler  CLONADO
+[1112/1757] ( 63%) snr-sde-tecnologia  CLONADO
+[1113/1757] ( 63%) snr-app-gestor-senior  CLONADO
+[1114/1757] ( 63%) snr-contador-linhas  CLONADO
+[1115/1757] ( 63%) snr-platform-crac  CLONADO
+[1116/1757] ( 64%) snr-bpm-form-web-mobile-frontend  CLONADO
+[1117/1757] ( 64%) snr-angular-components-mcp  CLONADO
+[1118/1757] ( 64%) snr-am-nfe  CLONADO
+[1119/1757] ( 64%) snr-objetos-oracle  CLONADO
+[1120/1757] ( 64%) snr-hcmxt-alert-center-frontend  CLONADO
+[1121/1757] ( 64%) snr-plataforma-de-fretes-management  CLONADO
+[1122/1757] ( 64%) snr-glossarios-traducao  CLONADO
+[1123/1757] ( 64%) snr-plataforma-de-fretes-email  CLONADO
+[1124/1757] ( 64%) snr-hcm-monitor  CLONADO
+[1125/1757] ( 64%) snr-astro-senior-template  CLONADO
+[1126/1757] ( 64%) snr-astro-senior-base  CLONADO
+[1127/1757] ( 64%) snr-mcp-maven  CLONADO
+[1128/1757] ( 64%) snr-senior-platform-authentication-ui  CLONADO
+[1129/1757] ( 64%) snr-email-frontend  CLONADO
+[1130/1757] ( 64%) snr-notifications-management-frontend  CLONADO
+[1131/1757] ( 64%) snr-wiipo  CLONADO
+[1132/1757] ( 64%) snr-csv-worker  CLONADO
+[1133/1757] ( 64%) snr-terraform-api-collector  CLONADO
+[1134/1757] ( 65%) snr-iac-manutencao  CLONADO
+[1135/1757] ( 65%) snr-superapp-jornadas-mobile  CLONADO
+[1136/1757] ( 65%) snr-terraform-kong-platform-arquitetura  CLONADO
+[1137/1757] ( 65%) snr-kubernetes-corporativo  CLONADO
+[1138/1757] ( 65%) snr-config-platform-k8s-authentication  CLONADO
+[1139/1757] ( 65%) snr-terraform-module-kong  CLONADO
+[1140/1757] ( 65%) snr-angularjs-components  CLONADO
+[1141/1757] ( 65%) snr-tenant-control  CLONADO
+[1142/1757] ( 65%) snr-xplatform-infra-terraform  CLONADO
+[1143/1757] ( 65%) snr-conector-utils  CLONADO
+[1144/1757] ( 65%) snr-platform-test-orchestrator  CLONADO
+[1145/1757] ( 65%) snr-licensing-api-test  CLONADO
+[1146/1757] ( 65%) snr-datalake-commons-sp  CLONADO
+[1147/1757] ( 65%) snr-agreement-term  CLONADO
+[1148/1757] ( 65%) snr-acceptance-term-frontend  CLONADO
+[1149/1757] ( 65%) snr-datalake-data-remover  CLONADO
+[1150/1757] ( 65%) snr-datalake-client-control  CLONADO
+[1151/1757] ( 66%) snr-transient-commons  CLONADO
+[1152/1757] ( 66%) snr-cron-scripts  CLONADO
+[1153/1757] ( 66%) snr-flex-skb  CLONADO
+[1154/1757] ( 66%) snr-wis-agents-ai  CLONADO
+[1155/1757] ( 66%) snr-erpx-sre-tenant-terminator-frontend  CLONADO
+[1156/1757] ( 66%) snr-grafana-terraform  CLONADO
+[1157/1757] ( 66%) snr-ronda-jornadas-api-test  CLONADO
+[1158/1757] ( 66%) snr-platform-data  CLONADO
+[1159/1757] ( 66%) snr-datalake-commons  CLONADO
+[1160/1757] ( 66%) snr-datalake-network  CLONADO
+[1161/1757] ( 66%) snr-redshift-cluster  CLONADO
+[1162/1757] ( 66%) snr-redshift-endpoints  CLONADO
+[1163/1757] ( 66%) snr-digital-user-invitation  CLONADO
+[1164/1757] ( 66%) snr-setup-db-redshift-migrate  CLONADO
+[1165/1757] ( 66%) snr-localization-shared-frontend  CLONADO
+[1166/1757] ( 66%) snr-tailwind-config  CLONADO
+[1167/1757] ( 66%) snr-hcm-payroll-jenkins-test-correlator  CLONADO
+[1168/1757] ( 66%) snr-senior-scaffolds  CLONADO
+[1169/1757] ( 67%) snr-sdk-certificate-generator  CLONADO
+[1170/1757] ( 67%) snr-talent-acquisition-automated-workflows  CLONADO
+[1171/1757] ( 67%) snr-agentx-mcp-pontox-gestor  CLONADO
+[1172/1757] ( 67%) snr-pdq-integration  CLONADO
+[1173/1757] ( 67%) snr-image-updater  CLONADO
+[1174/1757] ( 67%) snr-feature-toggle-frontend  CLONADO
+[1175/1757] ( 67%) snr-sign-certificate-desktop  CLONADO
+[1176/1757] ( 67%) snr-botfactory-backend  CLONADO
+[1177/1757] ( 67%) snr-wiipo-notas  CLONADO
+[1178/1757] ( 67%) snr-fabrica-ao-vivo  CLONADO
+[1179/1757] ( 67%) snr-venda-mais  CLONADO
+[1180/1757] ( 67%) snr-astro-teste  CLONADO
+[1181/1757] ( 67%) snr-receba-mais  CLONADO
+[1182/1757] ( 67%) snr-creative-ai  CLONADO
+[1183/1757] ( 67%) snr-astro-development  CLONADO
+[1184/1757] ( 67%) snr-gestao-patio-agendamento-notas  CLONADO
+[1185/1757] ( 67%) snr-confirma-facil  CLONADO
+[1186/1757] ( 68%) snr-portal-busca  CLONADO
+[1187/1757] ( 68%) snr-konviva-es-teste  CLONADO
+[1188/1757] ( 68%) snr-astro-ci  CLONADO
+[1189/1757] ( 68%) snr-tecnologia-mega  CLONADO
+[1190/1757] ( 68%) snr-emr-container-image  CLONADO
+[1191/1757] ( 68%) snr-poc-snowflake  CLONADO
+[1192/1757] ( 68%) snr-fabrica-ao-vivo-x  CLONADO
+[1193/1757] ( 68%) snr-sara-agentes-traducao  CLONADO
+[1194/1757] ( 68%) snr-astro-updates  CLONADO
+[1195/1757] ( 68%) snr-fabrica-ao-vivo-notas  CLONADO
+[1196/1757] ( 68%) snr-manual-konviva-teste  CLONADO
+[1197/1757] ( 68%) snr-confirma-facil-notas  CLONADO
+[1198/1757] ( 68%) snr-astro-senior-template-notas  CLONADO
+[1199/1757] ( 68%) snr-onboarding-template  CLONADO
+[1200/1757] ( 68%) snr-requisita  CLONADO
+[1201/1757] ( 68%) snr-astro-senior-template-intl  CLONADO
+[1202/1757] ( 68%) snr-cartilha-desenvolvimento-ia  CLONADO
+[1203/1757] ( 68%) snr-sara-agente-novasoft  CLONADO
+[1204/1757] ( 69%) snr-senior-digital-frontend  CLONADO
+[1205/1757] ( 69%) snr-astro-senior-components-intl  CLONADO
+[1206/1757] ( 69%) snr-astro-senior-variaveis  CLONADO
+[1207/1757] ( 69%) snr-gestao-patio-agendamento  CLONADO
+[1208/1757] ( 69%) snr-astro-senior-components  CLONADO
+[1209/1757] ( 69%) snr-erpxt-tenant-manager-backend  CLONADO
+[1210/1757] ( 69%) snr-platform  CLONADO
+[1211/1757] ( 69%) snr-gko-plus-cf-audit  CLONADO
+[1212/1757] ( 69%) snr-edocsx-mcp-toolkit  CLONADO
+[1213/1757] ( 69%) snr-sconnect-manifests  CLONADO
+[1214/1757] ( 69%) snr-module-aws-session-manager  CLONADO
+[1215/1757] ( 69%) snr-bomos  CLONADO
+[1216/1757] ( 69%) snr-revai  CLONADO
+[1217/1757] ( 69%) snr-instant-messaging-webhooks  CLONADO
+[1218/1757] ( 69%) snr-digital-hiring-automation-ui  CLONADO
+[1219/1757] ( 69%) snr-careers-automacao-test-ui  CLONADO
+[1220/1757] ( 69%) snr-release-intelligence-hub  CLONADO
+[1221/1757] ( 69%) snr-angular-18-ai-scaffold  CLONADO
+[1222/1757] ( 70%) snr-ponto-jornadas-mobile  CLONADO
+[1223/1757] ( 70%) snr-projeto-base-webdriver-mobile  CLONADO
+[1224/1757] ( 70%) snr-curso-playwright-teste-vitor  CLONADO
+[1225/1757] ( 70%) snr-astro-senior-launcher-vscode  CLONADO
+[1226/1757] ( 70%) snr-traduzai-client  CLONADO
+[1227/1757] ( 70%) snr-sprint-metrics  CLONADO
+[1228/1757] ( 70%) snr-ssp-material  CLONADO
+[1229/1757] ( 70%) snr-angular-app-starter  CLONADO
+[1230/1757] ( 70%) snr-virtual-credential-app  CLONADO
+[1231/1757] ( 70%) snr-appointment-frontend  CLONADO
+[1232/1757] ( 70%) snr-ngx-internet-connectivity  CLONADO
+[1233/1757] ( 70%) snr-formio-text-mask-fork  CLONADO
+[1234/1757] ( 70%) snr-fis-frontend  CLONADO
+[1235/1757] ( 70%) snr-ngx-sam-hopscotch  CLONADO
+[1236/1757] ( 70%) snr-est-doc-frontend  CLONADO
+[1237/1757] ( 70%) snr-s-secure-incident  CLONADO
+[1238/1757] ( 70%) snr-ng2-currency-mask  CLONADO
+[1239/1757] ( 71%) snr-xplatform-ui-testes  CLONADO
+[1240/1757] ( 71%) snr-data-ui-testes  CLONADO
+[1241/1757] ( 71%) snr-playwright-testes  CLONADO
+[1242/1757] ( 71%) snr-deadlock-killer  CLONADO
+[1243/1757] ( 71%) snr-pocs-senior-flow  CLONADO
+[1244/1757] ( 71%) snr-waapi-jornadas  CLONADO
+[1245/1757] ( 71%) snr-erpx-carga-treinamento  CLONADO
+[1246/1757] ( 71%) snr-playwright-bpo  CLONADO
+[1247/1757] ( 71%) snr-curso-playwright-teste  CLONADO
+[1248/1757] ( 71%) snr-hcm-gestaoponto-producao  CLONADO
+[1249/1757] ( 71%) snr-hcm-gdc-test  CLONADO
+[1250/1757] ( 71%) snr-gestao-ponto-nova-interface-testes  CLONADO
+[1251/1757] ( 71%) snr-automacao-gpolite  CLONADO
+[1252/1757] ( 71%) snr-fiisjson-frontend  CLONADO
+[1253/1757] ( 71%) snr-fii-frontend  CLONADO
+[1254/1757] ( 71%) snr-mobilidade  CLONADO
+[1255/1757] ( 71%) snr-ecossistema-swagger-ui  CLONADO
+[1256/1757] ( 71%) snr-trn-cloud-frontend  CLONADO
+[1257/1757] ( 72%) snr-fork-backstage  CLONADO
+[1258/1757] ( 72%) snr-bot-seniorx-notification  CLONADO
+[1259/1757] ( 72%) snr-sup-com-frontend2  CLONADO
+[1260/1757] ( 72%) snr-gko-plus-af-frontend  CLONADO
+[1261/1757] ( 72%) snr-formio-angular-fork  CLONADO
+[1262/1757] ( 72%) snr-scl-web-catalog-frontend  CLONADO
+[1263/1757] ( 72%) snr-botfactory-conversation  CLONADO
+[1264/1757] ( 72%) snr-arquitetura-exemplo-frontend  CLONADO
+[1265/1757] ( 72%) snr-bpm-form-external-frontend  CLONADO
+[1266/1757] ( 72%) snr-treinamento-dummy-frontend  CLONADO
+[1267/1757] ( 72%) snr-localization-components  CLONADO
+[1268/1757] ( 72%) snr-frontend-generator  CLONADO
+[1269/1757] ( 72%) snr-ocr-digital-api  CLONADO
+[1270/1757] ( 72%) snr-datalake-lakeformation-integration  CLONADO
+[1271/1757] ( 72%) snr-vec-search-poc  CLONADO
+[1272/1757] ( 72%) snr-textify  CLONADO
+[1273/1757] ( 72%) snr-centering-panel-frontend  CLONADO
+[1274/1757] ( 73%) snr-e-signature  CLONADO
+[1275/1757] ( 73%) snr-lms-separacao-frontend  CLONADO
+[1276/1757] ( 73%) snr-lms-data-frontend  CLONADO
+[1277/1757] ( 73%) snr-lms-metricas-frontend  CLONADO
+[1278/1757] ( 73%) snr-example-one-frontend  CLONADO
+[1279/1757] ( 73%) snr-hcm-clocking-event-rule-nodejs  CLONADO
+[1280/1757] ( 73%) snr-hcm-signer-frontend  CLONADO
+[1281/1757] ( 73%) snr-app-gestao-incidente  CLONADO
+[1282/1757] ( 73%) snr-account-creation-digital  CLONADO
+[1283/1757] ( 73%) snr-gerador-proposta-backend  CLONADO
+[1284/1757] ( 73%) snr-gerador-propostas-frontend  CLONADO
+[1285/1757] ( 73%) snr-plataforma-de-frete  CLONADO
+[1286/1757] ( 73%) snr-flow-jira  CLONADO
+[1287/1757] ( 73%) snr-primeng-theme  CLONADO
+[1288/1757] ( 73%) snr-senior-context-explorer-frontend  CLONADO
+[1289/1757] ( 73%) snr-ssp-frontend  CLONADO
+[1290/1757] ( 73%) snr-bug-triage  CLONADO
+[1291/1757] ( 73%) snr-pbi-reports-dse  CLONADO
+[1292/1757] ( 74%) snr-st-analise-ia-issues  CLONADO
+[1293/1757] ( 74%) snr-wis-test-automation  CLONADO
+[1294/1757] ( 74%) snr-connect-tenant-migrator  CLONADO
+[1295/1757] ( 74%) snr-senior-context-synchronizer  CLONADO
+[1296/1757] ( 74%) snr-agro-mcp-toolkit  CLONADO
+[1297/1757] ( 74%) snr-infra-apigw-manager  CLONADO
+[1298/1757] ( 74%) snr-tic-devarq-ci  CLONADO
+[1299/1757] ( 74%) snr-remuneration-e2e-test  CLONADO
+[1300/1757] ( 74%) snr-formio-js-fork  CLONADO
+[1301/1757] ( 74%) snr-hcm-foundation-dump  CLONADO
+[1302/1757] ( 74%) snr-security-frontend  CLONADO
+[1303/1757] ( 74%) snr-botfactory-websocket-server  CLONADO
+[1304/1757] ( 74%) snr-senior-context-explorer  CLONADO
+[1305/1757] ( 74%) snr-senior-context-explorer-docs  CLONADO
+[1306/1757] ( 74%) snr-tdd-python-playground  CLONADO
+[1307/1757] ( 74%) snr-module-grafana-services-alerts  CLONADO
+[1308/1757] ( 74%) snr-rest-generator-annotations  CLONADO
+[1309/1757] ( 75%) snr-rest-generator  CLONADO
+[1310/1757] ( 75%) snr-saml-login-worker  CLONADO
+[1311/1757] ( 75%) snr-formio-core-fork  CLONADO
+[1312/1757] ( 75%) snr-formio-bootstrap-fork  CLONADO
+[1313/1757] ( 75%) snr-matcher-candidato-api  CLONADO
+[1314/1757] ( 75%) snr-matcher  CLONADO
+[1315/1757] ( 75%) snr-senior-connect  CLONADO
+[1316/1757] ( 75%) snr-platform-usage-study  CLONADO
+[1317/1757] ( 75%) snr-terraform-s3-upload-scanner  CLONADO
+[1318/1757] ( 75%) snr-bpm-utils  CLONADO
+[1319/1757] ( 75%) snr-go-hello-world-module  CLONADO
+[1320/1757] ( 75%) snr-go-senior-x-tokens  CLONADO
+[1321/1757] ( 75%) snr-sre-scripts  CLONADO
+[1322/1757] ( 75%) snr-iac-homologx-rondax  CLONADO
+[1323/1757] ( 75%) snr-senior-flow  CLONADO
+[1324/1757] ( 75%) snr-seguranca-da-informacao  CLONADO
+[1325/1757] ( 75%) snr-go-service  CLONADO
+[1326/1757] ( 75%) snr-go-health  CLONADO
+[1327/1757] ( 76%) snr-go-config  CLONADO
+[1328/1757] ( 76%) snr-sara-hcm  CLONADO
+[1329/1757] ( 76%) snr-go-logger  CLONADO
+[1330/1757] ( 76%) snr-go-context  CLONADO
+[1331/1757] ( 76%) snr-go-error  CLONADO
+[1332/1757] ( 76%) snr-module-terraform-iam-user  CLONADO
+[1333/1757] ( 76%) snr-bom-dia  CLONADO
+[1334/1757] ( 76%) snr-connect-infra-as-code-homolog  CLONADO
+[1335/1757] ( 76%) snr-java-twenty-one-migration-backend  CLONADO
+[1336/1757] ( 76%) snr-fiisjson-backend  CLONADO
+[1337/1757] ( 76%) snr-module-email-validator  CLONADO
+[1338/1757] ( 76%) snr-trivy-config  CLONADO
+[1339/1757] ( 76%) snr-java-sdl-scaffold  CLONADO
+[1340/1757] ( 76%) snr-dotnet-flex-scaffold  CLONADO
+[1341/1757] ( 76%) snr-defectdojo-ldap  CLONADO
+[1342/1757] ( 76%) snr-module-iam-ses-user  CLONADO
+[1343/1757] ( 76%) snr-module-rabbitmq-definitions-backup  CLONADO
+[1344/1757] ( 76%) snr-terraform-platform-metrics  CLONADO
+[1345/1757] ( 77%) snr-terraform-message-collector  CLONADO
+[1346/1757] ( 77%) snr-lambdas-tic  CLONADO
+[1347/1757] ( 77%) snr-linkeparser-java  CLONADO
+[1348/1757] ( 77%) snr-wso2-rest-configurator  CLONADO
+[1349/1757] ( 77%) snr-cachet  CLONADO
+[1350/1757] ( 77%) snr-whattype-api  CLONADO
+[1351/1757] ( 77%) snr-sql-executor-backend  CLONADO
+[1352/1757] ( 77%) snr-tenant-cleanup  CLONADO
+[1353/1757] ( 77%) snr-compactador  CLONADO
+[1354/1757] ( 77%) snr-nexus-backup  CLONADO
+[1355/1757] ( 77%) snr-dummy-final-backend  CLONADO
+[1356/1757] ( 77%) snr-blob-service-replication  CLONADO
+[1357/1757] ( 77%) snr-descompactador  CLONADO
+[1358/1757] ( 77%) snr-wso2-2-dropin  CLONADO
+[1359/1757] ( 77%) snr-schedule-command-db  CLONADO
+[1360/1757] ( 77%) snr-tenant-replication-backend  CLONADO
+[1361/1757] ( 77%) snr-customization-engine  CLONADO
+[1362/1757] ( 78%) snr-report-database-updater  CLONADO
+[1363/1757] ( 78%) snr-sre-platform-metrics  CLONADO
+[1364/1757] ( 78%) snr-documentai  CLONADO
+[1365/1757] ( 78%) snr-redis-key-cleaner  CLONADO
+[1366/1757] ( 78%) snr-credentials-migrator  CLONADO
+[1367/1757] ( 78%) snr-kong-wso2-facade  CLONADO
+[1368/1757] ( 78%) snr-bpm-workflow  CLONADO
+[1369/1757] ( 78%) snr-layout-tic-backend  CLONADO
+[1370/1757] ( 78%) snr-smart-parsing  CLONADO
+[1371/1757] ( 78%) snr-web-components  CLONADO
+[1372/1757] ( 78%) snr-iis-proxy  CLONADO
+[1373/1757] ( 78%) snr-sdl-api  CLONADO
+[1374/1757] ( 78%) snr-external-users-frontend  CLONADO
+[1375/1757] ( 78%) snr-wso2  CLONADO
+[1376/1757] ( 78%) snr-ai-portal  CLONADO
+[1377/1757] ( 78%) snr-techbudget  CLONADO
+[1378/1757] ( 78%) snr-ado-utils  CLONADO
+[1379/1757] ( 78%) snr-pwbi-monitoramento  CLONADO
+[1380/1757] ( 79%) snr-lefthook-template-tic  CLONADO
+[1381/1757] ( 79%) snr-infra-senior-sites  CLONADO
+[1382/1757] ( 79%) snr-ado-scripts  CLONADO
+[1383/1757] ( 79%) snr-konviva-website  CLONADO
+[1384/1757] ( 79%) snr-senior-capital-website  CLONADO
+[1385/1757] ( 79%) snr-infra-sconnect-corp  CLONADO
+[1386/1757] ( 79%) snr-sconnect-flow-integration  CLONADO
+[1387/1757] ( 79%) snr-s3-sync  CLONADO
+[1388/1757] ( 79%) snr-datalake-emr-cleanup  CLONADO
+[1389/1757] ( 79%) snr-devarq-tf-modules  CLONADO
+[1390/1757] ( 79%) snr-sconnect-tic-base-conhecimento  CLONADO
+[1391/1757] ( 79%) snr-infra-datalake  CLONADO
+[1392/1757] ( 79%) snr-iac-dcsenior  CLONADO
+[1393/1757] ( 79%) snr-ssp-app  CLONADO
+[1394/1757] ( 79%) snr-ssp-backend  CLONADO
+[1395/1757] ( 79%) snr-module-rds-backup-governance  CLONADO
+[1396/1757] ( 79%) snr-module-dati-read-only-role  CLONADO
+[1397/1757] ( 80%) snr-module-aws-elasticache-redis  CLONADO
+[1398/1757] ( 80%) snr-module-aws-lb-controller-iam  CLONADO
+[1399/1757] ( 80%) snr-module-grafana-uptime-by-module  CLONADO
+[1400/1757] ( 80%) snr-module-oidc-iam-role  CLONADO
+[1401/1757] ( 80%) snr-module-keda-sqs  CLONADO
+[1402/1757] ( 80%) snr-module-iassist  CLONADO
+[1403/1757] ( 80%) snr-module-aws-wafv2  CLONADO
+[1404/1757] ( 80%) snr-module-platform-flex  CLONADO
+[1405/1757] ( 80%) snr-module-shovel-certificate-generator  CLONADO
+[1406/1757] ( 80%) snr-module-aws-target-group  CLONADO
+[1407/1757] ( 80%) snr-module-gitlab-pipeline  CLONADO
+[1408/1757] ( 80%) snr-module-grafana-rds-alerts  CLONADO
+[1409/1757] ( 80%) snr-module-grafana-ec2-alerts  CLONADO
+[1410/1757] ( 80%) snr-module-aws-ses-tracking  CLONADO
+[1411/1757] ( 80%) snr-module-export-rds-to-s3  CLONADO
+[1412/1757] ( 80%) snr-module-seniorx-lb-target-groups  CLONADO
+[1413/1757] ( 80%) snr-module-seniorx-load-balancer  CLONADO
+[1414/1757] ( 80%) snr-module-aws-ami-generator  CLONADO
+[1415/1757] ( 81%) snr-module-aws-snapshot-ebs-lambda  CLONADO
+[1416/1757] ( 81%) snr-s3-bucket  CLONADO
+[1417/1757] ( 81%) snr-module-aws-lambda-inline  CLONADO
+[1418/1757] ( 81%) snr-module-eks  CLONADO
+[1419/1757] ( 81%) snr-module-aws-cdn-headers-lambda  CLONADO
+[1420/1757] ( 81%) snr-module-aws-batch  CLONADO
+[1421/1757] ( 81%) snr-module-switch-elb-target-groups  CLONADO
+[1422/1757] ( 81%) snr-module-seniorx-platform-services  CLONADO
+[1423/1757] ( 81%) snr-module-rabbitmq-healthcheck  CLONADO
+[1424/1757] ( 81%) snr-module-lambda-kong-wso2-facade  CLONADO
+[1425/1757] ( 81%) snr-skill-git  CLONADO
+[1426/1757] ( 81%) snr-pontual  CLONADO
+[1427/1757] ( 81%) snr-bomos-base-projeto-backend  CLONADO
+[1428/1757] ( 81%) snr-bomos-projeto-base-backend  CLONADO
+[1429/1757] ( 81%) snr-bomos-base-projeto-java  CLONADO
+[1430/1757] ( 81%) snr-agentx-mcp-ponto-colaborador  CLONADO
+[1431/1757] ( 81%) snr-jusreply  CLONADO
+[1432/1757] ( 82%) snr-matcher-service  CLONADO
+[1433/1757] ( 82%) snr-agentx-mcp-email  CLONADO
+[1434/1757] ( 82%) snr-aceleracao-gpu-ponto  CLONADO
+[1435/1757] ( 82%) snr-braco-robotico  CLONADO
+[1436/1757] ( 82%) snr-seniorknowledgebase  CLONADO
+[1437/1757] ( 82%) snr-antifraude-recarga  CLONADO
+[1438/1757] ( 82%) snr-analisador-contrato-local  CLONADO
+[1439/1757] ( 82%) snr-matcher-candidato  CLONADO
+[1440/1757] ( 82%) snr-dummy3-backend  CLONADO
+[1441/1757] ( 82%) snr-dummy2-backend  CLONADO
+[1442/1757] ( 82%) snr-dummy-backend  CLONADO
+[1443/1757] ( 82%) snr-stub-svc-backend  CLONADO
+[1444/1757] ( 82%) snr-testes-scl  CLONADO
+[1445/1757] ( 82%) snr-f5xc-ce-aws-tf-module  CLONADO
+[1446/1757] ( 82%) snr-influxdb-metrics-exporter  CLONADO
+[1447/1757] ( 82%) snr-argo-rollouts-templates  CLONADO
+[1448/1757] ( 82%) snr-auto-postgresql  CLONADO
+[1449/1757] ( 82%) snr-iac-flex  CLONADO
+[1450/1757] ( 83%) snr-otel-java-extension-messaging  CLONADO
+[1451/1757] ( 83%) snr-module-kube-dump  CLONADO
+[1452/1757] ( 83%) snr-iac-integration-platform  CLONADO
+[1453/1757] ( 83%) snr-iac-prod-rondax  CLONADO
+[1454/1757] ( 83%) snr-db-maintenance  CLONADO
+[1455/1757] ( 83%) snr-artifacts  CLONADO
+[1456/1757] ( 83%) snr-senior-central  CLONADO
+[1457/1757] ( 83%) snr-domain-change  CLONADO
+[1458/1757] ( 83%) snr-migrador-jira-arq  CLONADO
+[1459/1757] ( 83%) snr-guia-implantacao-seniorx  CLONADO
+[1460/1757] ( 83%) snr-digital-scripts  CLONADO
+[1461/1757] ( 83%) snr-terraform-custom-rule  CLONADO
+[1462/1757] ( 83%) snr-senior-x-keycloak-spi-start  CLONADO
+[1463/1757] ( 83%) snr-terraform-events-hub  CLONADO
+[1464/1757] ( 83%) snr-senior-core  CLONADO
+[1465/1757] ( 83%) snr-functions-vscode-extension  CLONADO
+[1466/1757] ( 83%) snr-terraform-sms-backend  CLONADO
+[1467/1757] ( 83%) snr-shovel  CLONADO
+[1468/1757] ( 84%) snr-rabbitmq  CLONADO
+[1469/1757] ( 84%) snr-terraform-keycloak-platform-arquitetura  CLONADO
+[1470/1757] ( 84%) snr-senior-matomo-analytics  CLONADO
+[1471/1757] ( 84%) snr-module-credentials-role  CLONADO
+[1472/1757] ( 84%) snr-terraform-module-kong-keycloak  CLONADO
+[1473/1757] ( 84%) snr-terraform-module-infra-presigned-urls  CLONADO
+[1474/1757] ( 84%) snr-email-blocklist  CLONADO
+[1475/1757] ( 84%) snr-file-minifier  CLONADO
+[1476/1757] ( 84%) snr-kong-configurator  CLONADO
+[1477/1757] ( 84%) snr-hotkeys-bind  CLONADO
+[1478/1757] ( 84%) snr-kubernetes  CLONADO
+[1479/1757] ( 84%) snr-connect-keyclock-backend  CLONADO
+[1480/1757] ( 84%) snr-seniorflow-copilot-reference  CLONADO
+[1481/1757] ( 84%) snr-connect-infra-as-code-prod  CLONADO
+[1482/1757] ( 84%) snr-workflow-cockpit-angular  CLONADO
+[1483/1757] ( 84%) snr-workflow-cockpit  CLONADO
+[1484/1757] ( 84%) snr-mcp-skills-database  CLONADO
+[1485/1757] ( 85%) snr-mcp-database-connect  CLONADO
+[1486/1757] ( 85%) snr-mcp-grafana  CLONADO
+[1487/1757] ( 85%) snr-mcp-script-runner  CLONADO
+[1488/1757] ( 85%) snr-gitlab-copilot-reviewer  CLONADO
+[1489/1757] ( 85%) snr-getting-started  CLONADO
+[1490/1757] ( 85%) snr-dpsi-local-pipeline  CLONADO
+[1491/1757] ( 85%) snr-senior-context-library  CLONADO
+[1492/1757] ( 85%) snr-ecossistema-api-updater  CLONADO
+[1493/1757] ( 85%) snr-awsglue-endpoint-deleter  CLONADO
+[1494/1757] ( 85%) snr-scl-web-catalog-backend  CLONADO
+[1495/1757] ( 85%) snr-botfactory-customization  CLONADO
+[1496/1757] ( 85%) snr-local-trino-stack  CLONADO
+[1497/1757] ( 85%) snr-documentation  CLONADO
+[1498/1757] ( 85%) snr-senior-xt-iac  CLONADO
+[1499/1757] ( 85%) snr-scl-similarity-backend  CLONADO
+[1500/1757] ( 85%) snr-mcp-proxy  CLONADO
+[1501/1757] ( 85%) snr-jira-ai-task-monitor  CLONADO
+[1502/1757] ( 85%) snr-obsidian-vaults  CLONADO
+[1503/1757] ( 86%) snr-mcp-scripts  CLONADO
+[1504/1757] ( 86%) snr-ai-code-review-monitor  CLONADO
+[1505/1757] ( 86%) snr-mcp-toolkit  CLONADO
+[1506/1757] ( 86%) snr-ai-metrics-review  CLONADO
+[1507/1757] ( 86%) snr-ecossistema-intellij  CLONADO
+[1508/1757] ( 86%) snr-ecossistema-reference-app  CLONADO
+[1509/1757] ( 86%) snr-servico-processos-externos-gs  CLONADO
+[1510/1757] ( 86%) snr-objetos-oracle-nfe  CLONADO
+[1511/1757] ( 86%) snr-sis-conf  CLONADO
+[1512/1757] ( 86%) snr-am-monitor  CLONADO
+[1513/1757] ( 86%) snr-senior-design-tokens  CLONADO
+[1514/1757] ( 86%) snr-seniorflow-billing-data-sync  CLONADO
+[1515/1757] ( 86%) snr-connect-dev-router  CLONADO
+[1516/1757] ( 86%) snr-forms-seniorflow  CLONADO
+[1517/1757] ( 86%) snr-connect-playwright-tests  CLONADO
+[1518/1757] ( 86%) snr-connect-infra-as-code  CLONADO
+[1519/1757] ( 86%) snr-bpm-proxy  CLONADO
+[1520/1757] ( 87%) snr-senior-platform-observability  CLONADO
+[1521/1757] ( 87%) snr-python-pyiceberg-poc  CLONADO
+[1522/1757] ( 87%) snr-ami-builder  CLONADO
+[1523/1757] ( 87%) snr-local-data-stack  CLONADO
+[1524/1757] ( 87%) snr-sample-analytics  CLONADO
+[1525/1757] ( 87%) snr-sample-pipeline  CLONADO
+[1526/1757] ( 87%) snr-sample-processor  CLONADO
+[1527/1757] ( 87%) snr-iac-commons-services-controller  CLONADO
+[1528/1757] ( 87%) snr-airflow-services-controller  CLONADO
+[1529/1757] ( 87%) snr-ibge-pipeline  CLONADO
+[1530/1757] ( 87%) snr-ibge-analytics  CLONADO
+[1531/1757] ( 87%) snr-ibge-processor  CLONADO
+[1532/1757] ( 87%) snr-airbyte-services-controller  CLONADO
+[1533/1757] ( 87%) snr-datalake-automl-tool  CLONADO
+[1534/1757] ( 87%) snr-data-ci  CLONADO
+[1535/1757] ( 87%) snr-template-base_name-git_group-analytics  CLONADO
+[1536/1757] ( 87%) snr-ml-datalake-endpoints  CLONADO
+[1537/1757] ( 87%) snr-ml-services-controller  CLONADO
+[1538/1757] ( 88%) snr-datalake-python-dependencies  CLONADO
+[1539/1757] ( 88%) snr-softranweb-backend  CLONADO
+[1540/1757] ( 88%) snr-softranweb-frontend  CLONADO
+[1541/1757] ( 88%) snr-gerenciamento-eletronico-documentos  CLONADO
+[1542/1757] ( 88%) snr-rpa-monitoramento-antares-exportdados  CLONADO
+[1543/1757] ( 88%) snr-rpa-monitoramento-konviva-exportdados  CLONADO
+[1544/1757] ( 88%) snr-rpa-monitoramento-aludrabelatrix-exportdados  CLONADO
+[1545/1757] ( 88%) snr-rpa-monitoramento-exportdados  CLONADO
+[1546/1757] ( 88%) snr-talent-acquisition-jira-toolkit  CLONADO
+[1547/1757] ( 88%) snr-modulo-manuais  CLONADO
+[1548/1757] ( 88%) snr-lgpd  CLONADO
+[1549/1757] ( 88%) snr-gkoqa-balanced-test-distributor  CLONADO
+[1550/1757] ( 88%) snr-gkoqa-balanced-test-runner  CLONADO
+[1551/1757] ( 88%) snr-rpa-monitoramento  CLONADO
+[1552/1757] ( 88%) snr-migracao-git-scripts  CLONADO
+[1553/1757] ( 88%) snr-ferramentas-auxiliares  CLONADO
+[1554/1757] ( 88%) snr-integracao-erp-hcm  CLONADO
+[1555/1757] ( 89%) snr-astro-documentador  CLONADO
+[1556/1757] ( 89%) snr-gkoqa-sast-tests-gko  CLONADO
+[1557/1757] ( 89%) snr-gestao-ponto-calendar  CLONADO
+[1558/1757] ( 89%) snr-sara-whatsapp  CLONADO
+[1559/1757] ( 89%) snr-sign-studio-traducao  CLONADO
+[1560/1757] ( 89%) snr-seguranca-da-informacao-traducao  CLONADO
+[1561/1757] ( 89%) snr-interface-traducao  CLONADO
+[1562/1757] ( 89%) snr-workflow-notas  CLONADO
+[1563/1757] ( 89%) snr-workflow  CLONADO
+[1564/1757] ( 89%) snr-vimob-notas  CLONADO
+[1565/1757] ( 89%) snr-venda-mais-notas  CLONADO
+[1566/1757] ( 89%) snr-vale-linter  CLONADO
+[1567/1757] ( 89%) snr-traduzai-interface  CLONADO
+[1568/1757] ( 89%) snr-traduzai-devkit  CLONADO
+[1569/1757] ( 89%) snr-template-notas  CLONADO
+[1570/1757] ( 89%) snr-template-materia  CLONADO
+[1571/1757] ( 89%) snr-template-manuais  CLONADO
+[1572/1757] ( 89%) snr-tecnologia-senior-x-notas  CLONADO
+[1573/1757] ( 90%) snr-servidor-expedicao  CLONADO
+[1574/1757] ( 90%) snr-senior-flow-notas  CLONADO
+[1575/1757] ( 90%) snr-senior-ai-logistics-notas  CLONADO
+[1576/1757] ( 90%) snr-senior-ai-logistics  CLONADO
+[1577/1757] ( 90%) snr-requisita-notas  CLONADO
+[1578/1757] ( 90%) snr-portal-corporativo-notas  CLONADO
+[1579/1757] ( 90%) snr-portal-corporativo  CLONADO
+[1580/1757] ( 90%) snr-portal-clientes-homepay-notas  CLONADO
+[1581/1757] ( 90%) snr-plataforma-fretes-notas  CLONADO
+[1582/1757] ( 90%) snr-plataforma-fretes  CLONADO
+[1583/1757] ( 90%) snr-pesquisa-experiencia-do-usuario  CLONADO
+[1584/1757] ( 90%) snr-onboarding  CLONADO
+[1585/1757] ( 90%) snr-novo-comum  CLONADO
+[1586/1757] ( 90%) snr-modulo-expedidor  CLONADO
+[1587/1757] ( 90%) snr-mapper  CLONADO
+[1588/1757] ( 90%) snr-git-tutorial  CLONADO
+[1589/1757] ( 90%) snr-gestao-supermercados-notas  CLONADO
+[1590/1757] ( 90%) snr-gestao-supermercados  CLONADO
+[1591/1757] ( 91%) snr-gestao-lojas-notas  CLONADO
+[1592/1757] ( 91%) snr-gestao-lojas  CLONADO
+[1593/1757] ( 91%) snr-gestao-frota-fms  CLONADO
+[1594/1757] ( 91%) snr-gdc-migracao-scripts  CLONADO
+[1595/1757] ( 91%) snr-fluxo-integracoes-hcm-x  CLONADO
+[1596/1757] ( 91%) snr-doc-guidelines  CLONADO
+[1597/1757] ( 91%) snr-decision-center-notas  CLONADO
+[1598/1757] ( 91%) snr-decision-center  CLONADO
+[1599/1757] ( 91%) snr-da-065  CLONADO
+[1600/1757] ( 91%) snr-code-ai-files  CLONADO
+[1601/1757] ( 91%) snr-bpo  CLONADO
+[1602/1757] ( 91%) snr-bpm-notas  CLONADO
+[1603/1757] ( 91%) snr-bpm  CLONADO
+[1604/1757] ( 91%) snr-botfactory  CLONADO
+[1605/1757] ( 91%) snr-bi-senior-xt-notas  CLONADO
+[1606/1757] ( 91%) snr-bi-senior-xt  CLONADO
+[1607/1757] ( 91%) snr-bi-senior-x  CLONADO
+[1608/1757] ( 92%) snr-astro-senior-snippets-vscode  CLONADO
+[1609/1757] ( 92%) snr-astro-senior-publisher  CLONADO
+[1610/1757] ( 92%) snr-astro-senior-migracao  CLONADO
+[1611/1757] ( 92%) snr-astro-senior-mdx-vscode  CLONADO
+[1612/1757] ( 92%) snr-astro-senior-base-intl  CLONADO
+[1613/1757] ( 92%) snr-astro-demo  CLONADO
+[1614/1757] ( 92%) snr-astro-componentes  CLONADO
+[1615/1757] ( 92%) snr-astro  CLONADO
+[1616/1757] ( 92%) snr-rubk-orcamento  CLONADO
+[1617/1757] ( 92%) snr-curso-playwright-test-marci  CLONADO
+[1618/1757] ( 92%) snr-gkoqa-api-deploy  CLONADO
+[1619/1757] ( 92%) snr-gdp-automation-api  CLONADO
+[1620/1757] ( 92%) snr-recruitment-api-test  CLONADO
+[1621/1757] ( 92%) snr-plataforma-api-test  CLONADO
+[1622/1757] ( 92%) snr-sincronizador-s3-jenkins  CLONADO
+[1623/1757] ( 92%) snr-management-training-api-test  CLONADO
+[1624/1757] ( 92%) snr-user-api-test  CLONADO
+[1625/1757] ( 92%) snr-gkoqa-bkp  CLONADO
+[1626/1757] ( 93%) snr-gkoqa-resultado  CLONADO
+[1627/1757] ( 93%) snr-curso-playwright-test-gabriel  CLONADO
+[1628/1757] ( 93%) snr-playwright-test  CLONADO
+[1629/1757] ( 93%) snr-automacao-core-mobile  CLONADO
+[1630/1757] ( 93%) snr-api-privada-seguranca-test  CLONADO
+[1631/1757] ( 93%) snr-api-publica-seguranca-test  CLONADO
+[1632/1757] ( 93%) snr-agro-jornadas-api-test  CLONADO
+[1633/1757] ( 93%) snr-agro-seguranca-api-test  CLONADO
+[1634/1757] ( 93%) snr-careers-api-test  CLONADO
+[1635/1757] ( 93%) snr-gkoqa-fx  CLONADO
+[1636/1757] ( 93%) snr-agro-app-jornadas-test  CLONADO
+[1637/1757] ( 93%) snr-hcm-api-publica-test  CLONADO
+[1638/1757] ( 93%) snr-hcm-apitest-commons  CLONADO
+[1639/1757] ( 93%) snr-cf-loader-batch-proceda  CLONADO
+[1640/1757] ( 93%) snr-cf-loader-batch-canceled  CLONADO
+[1641/1757] ( 93%) snr-fis-tracking  CLONADO
+[1642/1757] ( 93%) snr-sconnect-docflow-ai  CLONADO
+[1643/1757] ( 94%) snr-wis-auxiliar  CLONADO
+[1644/1757] ( 94%) snr-sde-ferramentas  CLONADO
+[1645/1757] ( 94%) snr-gwt-framework  CLONADO
+[1646/1757] ( 94%) snr-fis-edi  CLONADO
+[1647/1757] ( 94%) snr-cf-tracking-webview  CLONADO
+[1648/1757] ( 94%) snr-cf-lambda-python  CLONADO
+[1649/1757] ( 94%) snr-cf-lambda-node  CLONADO
+[1650/1757] ( 94%) snr-notification-overdue-invoices  CLONADO
+[1651/1757] ( 94%) snr-reenvio-api-electrolux  CLONADO
+[1652/1757] ( 94%) snr-utilities-ms  CLONADO
+[1653/1757] ( 94%) snr-rastreamento-worker  CLONADO
+[1654/1757] ( 94%) snr-cf-loader-batch-email-canceled  CLONADO
+[1655/1757] ( 94%) snr-cf-loader-batch-email-csv-stretch  CLONADO
+[1656/1757] ( 94%) snr-cf-loader-batch-xml-nfes  CLONADO
+[1657/1757] ( 94%) snr-cf-loader-batch-email-proceda  CLONADO
+[1658/1757] ( 94%) snr-utilitario-qa-backup  CLONADO
+[1659/1757] ( 94%) snr-cf-loader-email-nfes-xml  CLONADO
+[1660/1757] ( 94%) snr-cf-loader-batch-email-events  CLONADO
+[1661/1757] ( 95%) snr-cf-loader-batch-email-invoice  CLONADO
+[1662/1757] ( 95%) snr-cf-loader-batch-events  CLONADO
+[1663/1757] ( 95%) snr-cf-loader-batch-invoice  CLONADO
+[1664/1757] ( 95%) snr-cf-loader-batch-order  CLONADO
+[1665/1757] ( 95%) snr-cf-loader-batch-stretch  CLONADO
+[1666/1757] ( 95%) snr-cf-loader-batch-events-order  CLONADO
+[1667/1757] ( 95%) snr-cf-batch-orchestrator  CLONADO
+[1668/1757] ( 95%) snr-releases-and-scripts  CLONADO
+[1669/1757] ( 95%) snr-ci-cd  CLONADO
+[1670/1757] ( 95%) snr-planilhadeclientes  CLONADO
+[1671/1757] ( 95%) snr-gf-xt-fe  CLONADO
+[1672/1757] ( 95%) snr-mcp-vibe-code  CLONADO
+[1673/1757] ( 95%) snr-crm-whatsapp-chrome-extension-frontend  CLONADO
+[1674/1757] ( 95%) snr-qaespecify  CLONADO
+[1675/1757] ( 95%) snr-core-accessor-service  CLONADO
+[1676/1757] ( 95%) snr-gwt-main-frontend  CLONADO
+[1677/1757] ( 95%) snr-lms-integrator  CLONADO
+[1678/1757] ( 96%) snr-mvgb-integracoes-sconnect-silt  CLONADO
+[1679/1757] ( 96%) snr-wis-docker  CLONADO
+[1680/1757] ( 96%) snr-automacao-testes-playwright  CLONADO
+[1681/1757] ( 96%) snr-armazemgrafico  CLONADO
+[1682/1757] ( 96%) snr-lms-labor-frontend  CLONADO
+[1683/1757] ( 96%) snr-ds-backend  CLONADO
+[1684/1757] ( 96%) snr-fis-database  CLONADO
+[1685/1757] ( 96%) snr-foundation-backend  CLONADO
+[1686/1757] ( 96%) snr-sde-nuget  CLONADO
+[1687/1757] ( 96%) snr-sde-testes-QA  CLONADO
+[1688/1757] ( 96%) snr-acesso-modelagem  CLONADO
+[1689/1757] ( 96%) snr-ia-observabilidade  ERRO clone
+[1690/1757] ( 96%) snr-migrador-jira-ado  ERRO clone
+[1691/1757] ( 96%) snr-senior-api-scanner  ERRO clone
+[1692/1757] ( 96%) snr-leaf-scale-k8s-manifests  ERRO clone
+[1693/1757] ( 96%) snr-instruct-lab  ERRO clone
+[1694/1757] ( 96%) snr-ai-review-metrics  ERRO clone
+[1695/1757] ( 96%) snr-senior-client-pom-updater  ERRO clone
+[1696/1757] ( 97%) snr-iac-prod-banking  ERRO clone
+[1697/1757] ( 97%) snr-senior-feedback  CLONADO
+[1698/1757] ( 97%) snr-automatismo-jira  CLONADO
+[1699/1757] ( 97%) snr-sup-tco-frontend  CLONADO
+[1700/1757] ( 97%) snr-sup-pco-frontend  CLONADO
+[1701/1757] ( 97%) snr-biblioteca-saga  CLONADO
+[1702/1757] ( 97%) snr-sup-req-frontend2  CLONADO
+[1703/1757] ( 97%) snr-sup-nco-frontend  ERRO clone
+[1704/1757] ( 97%) snr-sup-com-frontend  CLONADO
+[1705/1757] ( 97%) snr-leaf-sam-third-k8s-manifests  CLONADO
+[1706/1757] ( 97%) snr-servico-ocr-backend  CLONADO
+[1707/1757] ( 97%) snr-maven-utils  CLONADO
+[1708/1757] ( 97%) snr-s-secure-apollo  CLONADO
+[1709/1757] ( 97%) snr-gdp-copilot-instructions  CLONADO
+[1710/1757] ( 97%) snr-module-lambda-arp-healthcheck  CLONADO
+[1711/1757] ( 97%) snr-mobilidade-updater  CLONADO
+[1712/1757] ( 97%) snr-gestao-ponto-documentacao  CLONADO
+[1713/1757] ( 97%) snr-automacao-ponto-g7  CLONADO
+[1714/1757] ( 98%) snr-arp-hash  CLONADO
+[1715/1757] ( 98%) snr-angularjs-visible  CLONADO
+[1716/1757] ( 98%) snr-angularjs-img-http-src  CLONADO
+[1717/1757] ( 98%) snr-unificacao-tenants  CLONADO
+[1718/1757] ( 98%) snr-script-n8n-installer  CLONADO
+[1719/1757] ( 98%) snr-lambda-compartilhar-vaga-slash  CLONADO
+[1720/1757] ( 98%) snr-lambda-compartilhar-vaga  CLONADO
+[1721/1757] ( 98%) snr-n8n-gestao-desempenho  CLONADO
+[1722/1757] ( 98%) snr-module-lambda-careers-share-vacancy  CLONADO
+[1723/1757] ( 98%) snr-mcp-payroll-tasks-toolkit  CLONADO
+[1724/1757] ( 98%) snr-hcm-replication-clocking-event-time-evaluation  CLONADO
+[1725/1757] ( 98%) snr-hcm-prompts  CLONADO
+[1726/1757] ( 98%) snr-hcm-g7  CLONADO
+[1727/1757] ( 98%) snr-hcm-clocking-event-time-evaluation-clocking-file-generator  CLONADO
+[1728/1757] ( 98%) snr-hcm-clocking-event-instructions  CLONADO
+[1729/1757] ( 98%) snr-gestao-pessoas-integracao  CLONADO
+[1730/1757] ( 98%) snr-careers-internal-toolkit  CLONADO
+[1731/1757] ( 99%) snr-ai-agile-assistant  CLONADO
+[1732/1757] ( 99%) snr-bot-rondax  CLONADO
+[1733/1757] ( 99%) snr-terminal-autoatendimento  CLONADO
+[1734/1757] ( 99%) snr-ctr-database-sample  CLONADO
+[1735/1757] ( 99%) snr-vacancy-share-backend  CLONADO
+[1736/1757] ( 99%) snr-senior-xt-tools  CLONADO
+[1737/1757] ( 99%) snr-speed-demo-squad  CLONADO
+[1738/1757] ( 99%) snr-hcm-issue-analysis  CLONADO
+[1739/1757] ( 99%) snr-communications-management-frontend  CLONADO
+[1740/1757] ( 99%) snr-poc-sra-vet-bac  CLONADO
+[1741/1757] ( 99%) snr-bpm-workflows  CLONADO
+[1742/1757] ( 99%) snr-grs-curso-playwright-testes  CLONADO
+[1743/1757] ( 99%) snr-gatling-guide  CLONADO
+[1744/1757] ( 99%) snr-hcm-email-scheduler  CLONADO
+[1745/1757] ( 99%) snr-hcm-test-domain-test-service-backend  CLONADO
+[1746/1757] ( 99%) snr-hcm-clocking-event-foundation  CLONADO
+[1747/1757] ( 99%) snr-hcm-contract-validation  CLONADO
+[1748/1757] ( 99%) snr-replication-localization-shared  CLONADO
+[1749/1757] (100%) snr-poc-fnd-pessoa  CLONADO
+[1750/1757] (100%) snr-replication-fnd-person-sample  CLONADO
+[1751/1757] (100%) snr-ctr-contract-sample  CLONADO
+[1752/1757] (100%) snr-fnd-person-sample  CLONADO
+[1753/1757] (100%) snr-fnd-database-sample  CLONADO
+[1754/1757] (100%) snr-poc-replication-fnd-pessoa  ERRO clone
+[1755/1757] (100%) snr-poc-ctr-database  ERRO clone
+[1756/1757] (100%) snr-poc-fnd-database  CLONADO
+[1757/1757] (100%) snr-gpo-curso-playwrigth-testes  CLONADO
+
+==================================================================
+  Concluido
+  Sucesso: 1746  (novos clones + 0 atualizados)
+  Erros  : 11 (ver C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\scripts\clone-log-20261027-093016.txt)
+  Espaco usado em disco:

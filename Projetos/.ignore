@@ -1,0 +1,53 @@
+# Arquivo lido automaticamente pelo ripgrep (e pelo grep_search do kiro-cli) em
+# qualquer busca a partir desta pasta. Exclui o que NAO e codigo-fonte util, para
+# a busca nao varrer gigabytes de dependencias/artefatos e estourar o timeout.
+#
+# Motivo: o investigador de logs rodava grep sobre toda a pasta Repositorios
+# (centenas de repos com node_modules/.git/target/dist), o ripgrep estourava o
+# timeout interno de 30s, caia no fallback lento e a analise batia no teto de tempo.
+# Com estas exclusoes, a mesma busca termina em segundos.
+
+# Dependencias e artefatos de build
+node_modules/
+dist/
+build/
+out/
+target/
+bin/
+obj/
+coverage/
+.angular/
+.gradle/
+.m2/
+.nx/
+.cache/
+__pycache__/
+.venv/
+venv/
+
+# Metadados de VCS e IDE
+.git/
+.idea/
+.vscode/
+.vs/
+
+# Binarios e pacotes (nao sao codigo pesquisavel)
+*.jar
+*.war
+*.class
+*.min.js
+*.map
+*.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.zip
+*.gz
+*.tgz
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.exe
+*.dll

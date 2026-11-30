@@ -1,0 +1,75 @@
+<header class="app-header">
+  <div class="header-inner">
+    <a routerLink="/" class="brand" (click)="menuAberto.set(false)">
+      <!-- Simbolo oficial da Senior (public/marca, ver README). Decorativo: o texto ao lado nomeia o link. -->
+      <img class="brand-simbolo" src="marca/senior-simbolo.svg" alt="" width="20" height="38" />
+      <span class="brand-text">Hub de Especialistas IA</span>
+    </a>
+
+    <!-- Celular: abre/fecha a navegacao (todas as opcoes continuam disponiveis). -->
+    <button class="menu-toggle" type="button"
+            (click)="menuAberto.set(!menuAberto())"
+            [attr.aria-expanded]="menuAberto()"
+            aria-controls="menu-principal"
+            [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'">
+      <app-icone [nome]="menuAberto() ? 'fechar' : 'menu'" />
+    </button>
+
+    <nav id="menu-principal" class="app-nav" [class.aberto]="menuAberto()" aria-label="Navegação principal">
+      <!-- Painel = tela dos agentes (antes apontava para /admin, que repetia o console). -->
+      <a routerLink="/" class="nav-link" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }"
+         ariaCurrentWhenActive="page" (click)="menuAberto.set(false)">Painel</a>
+      @if (auth.ehAdmin()) {
+        <a routerLink="/admin-usuarios" class="nav-link" routerLinkActive="ativo" ariaCurrentWhenActive="page"
+           (click)="menuAberto.set(false)">
+          Console admin
+          @if (alertaRepos()) {
+            <span class="nav-alerta" [title]="alertaRepos() + ' pendência(s): repositórios com código novo no GitHub ainda não baixado para a VM e/ou lacunas de código (agente não achou a regra). Veja em Console admin > Índice de código.'"
+                  [attr.aria-label]="alertaRepos() + ' pendências: repositórios com atualização no GitHub e lacunas de código'">{{ alertaRepos() }}</span>
+          }
+        </a>
+      }
+
+      <span class="nav-sep" aria-hidden="true"></span>
+
+      <button class="tema-switch" type="button" role="switch"
+              [attr.aria-checked]="tema.tema() === 'dark'"
+              aria-label="Tema escuro"
+              [title]="tema.tema() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'"
+              (click)="tema.alternar()">
+        <app-icone nome="sol" [tamanho]="16" />
+        <span class="trilho"><span class="bolinha"></span></span>
+        <app-icone nome="lua" [tamanho]="16" />
+      </button>
+
+      @if (auth.usuario(); as u) {
+        <span class="nav-user">
+          <span class="avatar" aria-hidden="true">{{ iniciais(u.nome) }}</span>
+          <span class="nome">{{ u.nome }}</span>
+        </span>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button class="nav-link nav-sair" type="button" (click)="sair()">Sair</button>
+      }
+    </nav>
+  </div>
+</header>
+
+<!-- Marca d'agua: simbolo oficial, bem suave, atras do conteudo (so decorativo). -->
+<img class="marca-dagua" src="marca/senior-simbolo.svg" alt="" aria-hidden="true" />
+
+<main class="app-main">
+  <router-outlet />
+</main>
+
+<!-- Rodape da Senior: verdes oficiais (800/600) + faixa com o degrade oficial + logo branco oficial. -->
+<footer class="app-rodape">
+  <div class="rodape-inner">
+    <img class="rodape-logo" src="marca/senior-logo-branco.svg" alt="Senior" width="112" height="37" />
+    <p class="rodape-slogan">
+      <span class="chev" aria-hidden="true">‹</span>
+      É <strong>mais</strong> que tecnologia. <strong>É Senior.</strong>
+      <span class="chev" aria-hidden="true">›</span>
+    </p>
+    <p class="rodape-hub">Hub de Especialistas IA · Suporte Senior</p>
+  </div>
+</footer>

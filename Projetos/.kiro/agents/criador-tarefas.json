@@ -1,0 +1,57 @@
+{
+  "name": "criador-tarefas",
+  "description": "Monta o rascunho da tarefa do Azure a partir do ticket do Zendesk (template do time). Somente leitura; nao publica nada.",
+  "prompt": "file://../../Produto Hub Especialistas IA/Agentes/Criador Tarefas/criador-tarefas.md",
+  "tools": [
+    "read"
+  ],
+  "allowedTools": [
+    "fs_read"
+  ],
+  "toolsSettings": {
+    "read": {
+      "deniedPaths": [
+        ".env",
+        "**/.env",
+        "**/secrets/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.angular/**",
+        "**/target/**",
+        "**/coverage/**"
+      ]
+    }
+  },
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          ".env",
+          "**/.env",
+          "**/.env/**",
+          "**/secrets/**",
+          "**/node_modules/**",
+          "**/.git/**",
+          "**/dist/**",
+          "**/build/**",
+          "**/.angular/**",
+          "**/target/**",
+          "**/coverage/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:9e4162b6e4b23c9083fa1ee42e42aa4bfcbc3feb02f97eb2605aa93e7fe15921",
+    "source": "sha256:791687fd56cc2c4adbc1c79315beed546299b5f6922291e14835babaef2827bf"
+  }
+}

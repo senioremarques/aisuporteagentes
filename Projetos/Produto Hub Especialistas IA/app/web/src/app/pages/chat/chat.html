@@ -1,0 +1,221 @@
+<a routerLink="/" class="voltar">← Voltar ao Hub</a>
+
+<div class="titulo">
+  <h1>{{ agente()?.nome || 'Especialista' }}</h1>
+  <p class="sub">
+    Converse com o especialista. Explique o caso, anexe arquivos e aprofunde a resposta
+    sem recomeçar — a conversa mantém o contexto.
+  </p>
+</div>
+
+<!-- Barra de contexto: fontes (so no card de consulta) + modelo + nova conversa -->
+<div class="barra">
+  @if (mostraFontes()) {
+    <div class="fontes">
+      <span class="rotulo">{{ ehLogs() ? 'CRUZAR O LOG COM' : 'FONTES DESTA ANÁLISE' }}</span>
+      @for (f of todasFontes; track f) {
+        <label class="chk" [class.travado]="iniciada()">
+          <input type="checkbox" [checked]="fontes()[f]" [disabled]="iniciada() || (ehConsultaProduto() && f === 'codigo')"
+                 (change)="alternarFonte(f, $any($event.target).checked)" />
+          {{ rotuloFonte[f] }}
+          @if (ehConsultaProduto() && f === 'codigo') {
+            <span class="req" title="Obrigatório">* obrigatório</span>
+          }
+        </label>
+      }
+      @if (!ehLogs() && fontes().codigo && fontes().documentacao) {
+        <span class="depara-tag">✓ validação cruzada código × documentação</span>
+      }
+    </div>
+  }
+  <div class="barra-dir">
+    <span class="badge-modelo">modelo: {{ modeloBadge() }}</span>
+    @if (iniciada()) {
+      <button class="btn-nova" (click)="novaConversa()">Nova conversa</button>
+    }
+  </div>
+</div>
+
+<!-- Conversa -->
+<div class="conversa">
+  @if (!iniciada()) {
+    <div class="dica">
+      @if (ehConsultaProduto()) {
+        <p><strong>Para começar</strong>, descreva a rotina, tela ou regra que quer entender (obrigatório).</p>
+        <p class="op">Opcional: produto/módulo, anexar ticket (PDF) ou prints pelo clipe. Código-fonte é obrigatório e já vem marcado; marque também Documentação/KCS se quiser.</p>
+      } @else {
+        <p><strong>Para começar</strong>, preencha o que já souber — como no Kibana. Quanto mais campos, mais rápida e barata a busca.</p>
+        <!-- Ordem pedida pelo Evan (11/11): Kibana, Tenant, Periodo, Primitiva, Mensagem; ID por ultimo. -->
+        <p class="op"><strong>Obrigatórios: Kibana, Período e Primitiva</strong> (marcados com <span class="req">*</span>). Mensagem do log e Usuário são opcionais, mas recomendados.</p>
+        @if (alertaObrigatorios(); as alerta) {
+          <div id="alerta-obrig" class="alerta-obrig" role="alert">{{ alerta }}</div>
+        }
+        <div class="campos-log">
+          <div class="cl">
+            <label for="cl-kib">Kibana <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <select id="cl-kib" [class.invalido]="invalido('kibana')" [attr.aria-invalid]="invalido('kibana')" required
+                    [ngModel]="logKibana()" (ngModelChange)="logKibana.set($event)">
+              <option value="" disabled>Selecione o Kibana</option>
+              <option value="opensearch">Plataforma Senior X (OpenSearch · campo log)</option>
+              <option value="elastic">Legado HCM (Elastic · campo message)</option>
+            </select>
+            @if (invalido('kibana')) { <small class="msg-campo">Campo obrigatório.</small> }
+          </div>
+          <div class="cl">
+            <label for="cl-ten">Tenant</label>
+            <input id="cl-ten" [ngModel]="logTenant()" (ngModelChange)="logTenant.set($event)" maxlength="120"
+                   placeholder="ex.: suportehcmcombr" />
+          </div>
+          <div class="cl">
+            <label for="cl-per">Período <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <select id="cl-per" [class.invalido]="invalido('periodo')" [attr.aria-invalid]="invalido('periodo')" required
+                    [ngModel]="logPeriodo()" (ngModelChange)="logPeriodo.set($event)">
+              <option value="" disabled>Selecione o período</option>
+              <option value="now-15m">Últimos 15 minutos</option>
+              <option value="now-1h">Última 1 hora</option>
+              <option value="now-24h">Últimas 24 horas</option>
+              <option value="now-7d">Últimos 7 dias</option>
+              <option value="intervalo">Data e hora (início e fim)</option>
+            </select>
+            @if (invalido('periodo')) { <small class="msg-campo">Campo obrigatório.</small> }
+          </div>
+          @if (logPeriodo() === 'intervalo') {
+            <div class="cl largo linha-intervalo">
+              <div class="cl">
+                <label for="cl-ini">Início (horário de Brasília) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+                <input id="cl-ini" type="datetime-local" [class.invalido]="invalido('inicio')" [attr.aria-invalid]="invalido('inicio')" required
+                       [ngModel]="logInicio()" (ngModelChange)="logInicio.set($event)" />
+                @if (invalido('inicio')) { <small class="msg-campo">Campo obrigatório.</small> }
+              </div>
+              <div class="cl">
+                <label for="cl-fim">Fim (horário de Brasília) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+                <input id="cl-fim" type="datetime-local" [class.invalido]="invalido('fim')" [attr.aria-invalid]="invalido('fim')" required
+                       [ngModel]="logFim()" (ngModelChange)="logFim.set($event)" />
+                @if (invalido('fim')) { <small class="msg-campo">{{ logFim() ? 'O fim deve ser depois do início.' : 'Campo obrigatório.' }}</small> }
+              </div>
+            </div>
+          }
+          <div class="cl">
+            <label for="cl-pri">Primitiva <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <input id="cl-pri" [class.invalido]="invalido('primitiva')" [attr.aria-invalid]="invalido('primitiva')" required
+                   [ngModel]="logPrimitiva()" (ngModelChange)="logPrimitiva.set($event)" maxlength="120"
+                   placeholder="ex.: evaluateEmployeeChangePendencies" />
+            @if (invalido('primitiva')) { <small class="msg-campo">Campo obrigatório.</small> }
+          </div>
+          <div class="cl">
+            <label for="cl-usr">Usuário (recomendado)</label>
+            <small class="legenda">Recomendado (opcional): o usuário ajuda a isolar os logs do caso. Só vale para a Plataforma.</small>
+            <input id="cl-usr" [ngModel]="logUsuario()" (ngModelChange)="logUsuario.set($event)" maxlength="200"
+                   placeholder="ex.: nome.sobrenome@empresa.com.br" />
+          </div>
+          <div class="cl largo">
+            <label for="cl-msg">Mensagem de erro (trecho) (recomendado)</label>
+            <small class="legenda">Recomendado (opcional): informar o trecho da mensagem de erro melhora muito a precisão da busca. Procura na coluna "log" (Plataforma) ou "message" (Legado).</small>
+            <input id="cl-msg" [ngModel]="logMensagem()" (ngModelChange)="logMensagem.set($event)" maxlength="500"
+                   placeholder='ex.: Value JOBCONVO is invalid. Possible values: APP' />
+          </div>
+          <div class="cl largo">
+            <label for="cl-id">ID de correlação (se tiver)</label>
+            <input id="cl-id" [ngModel]="logId()" (ngModelChange)="logId.set($event)" maxlength="200"
+                   placeholder="contextId (Plataforma) ou requestId (Legado)" />
+          </div>
+        </div>
+        <p class="op">Pode também descrever o caso no campo abaixo e anexar prints pelo clipe.</p>
+        <p class="op">Primeiro eu busco e extraio os logs (rápido). Ao final, pergunto se você quer que eu analise o código-fonte com esses dados — aí você responde "sim".</p>
+      }
+    </div>
+  }
+
+  @for (m of mensagens(); track $index) {
+    @if (m.autor === 'voce') {
+      <div class="linha dir">
+        <div class="bolha voce">
+          <div class="texto">{{ m.texto }}</div>
+          @if (m.anexos && m.anexos.length) {
+            <div class="anexos-tag">📎 {{ m.anexos.join(', ') }}</div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="linha esq">
+        <div class="bolha agente" [class.falha]="m.falha">
+          <div class="cab">
+            <span class="ia">IA</span>
+            <span class="nome">{{ agente()?.nome }}</span>
+            <button class="copiar" (click)="copiar($index)">{{ copiado() === $index ? 'Copiado!' : 'Copiar' }}</button>
+          </div>
+          <div class="md" [innerHTML]="m.html"></div>
+          @if (m.ofereceEtapa2) {
+            <div class="etapa2">
+              <button class="btn-etapa2" [disabled]="processando()" (click)="confirmarEtapa2()">
+                Sim, analisar o código-fonte
+              </button>
+              <span class="etapa2-op">ou escreva uma resposta abaixo (ex.: "não, obrigado" / outra pergunta)</span>
+            </div>
+          }
+          @if (m.caseId) {
+            <div class="caso-tag" title="Código da requisição — informe este código ao suporte em caso de erro ou dúvida">
+              Código da requisição:
+              <code (click)="copiarCaso(m.caseId!)">{{ m.caseId }}</code>
+              <span class="caso-copiar" (click)="copiarCaso(m.caseId!)">{{ casoCopiado() === m.caseId ? '✓ copiado' : 'copiar' }}</span>
+              @if (m.explicativa) {
+                <span title="Seu perfil recebe a explicação sem trechos de código">· Resposta explicativa (sem código)</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  @if (processando()) {
+    <div class="linha esq">
+      <div class="bolha agente digitando">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        @if (fila()?.situacao === 'fila') {
+          <span class="txt" role="status">
+            ⏳ Na fila: posição {{ fila()!.posicao }} ({{ fila()!.rodando }} de {{ fila()!.vagas }} vagas em uso).
+            Sua análise começa sozinha quando abrir uma vaga — não precisa reenviar.
+          </span>
+        } @else {
+          <span class="txt">o especialista está analisando, mantendo o contexto da conversa...</span>
+        }
+      </div>
+    </div>
+  }
+
+  @if (erro()) {
+    <div class="erro-box">
+      <span>{{ erro() }}</span>
+      @if (podeRetentar()) {
+        <button type="button" class="btn-retentar" [disabled]="processando()" (click)="tentarDeNovo()">
+          ↻ Tentar de novo
+        </button>
+      }
+    </div>
+  }
+</div>
+
+<!-- Input -->
+<div class="input-barra">
+  <label class="clipe" title="Anexar PDF ou imagens">
+    📎
+    <input type="file" multiple accept=".txt,.md,.pdf,.png,.jpg,.jpeg" (change)="onAnexo($event)" hidden />
+  </label>
+  <div class="campo-wrap">
+    @if (anexos().length) {
+      <div class="anexos-prev">
+        @for (a of anexos(); track $index) {
+          <span class="anx">{{ a.name }} <button (click)="removerAnexo($index)">×</button></span>
+        }
+      </div>
+    }
+    <textarea
+      [ngModel]="entrada()" (ngModelChange)="entrada.set($event)"
+      (keydown)="onEnterKey($event)"
+      (input)="autoResize($event)"
+      rows="2"
+      [placeholder]="placeholderInput()"></textarea>
+  </div>
+  <button class="btn-enviar" [disabled]="!podeEnviar()" (click)="enviar()">Enviar</button>
+</div>

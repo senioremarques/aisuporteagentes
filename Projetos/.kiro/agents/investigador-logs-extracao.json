@@ -1,0 +1,84 @@
+{
+  "name": "investigador-logs-extracao",
+  "description": "Etapa 1 do Investigador de Logs: busca e extrai SOMENTE os logs (sem codigo). So os MCPs de logs, para subir rapido e nunca travar.",
+  "prompt": "file://../../Produto Hub Especialistas IA/Agentes/Investigador Logs/investigador-logs.md",
+  "mcpServers": {
+    "logs-platform": {
+      "command": "C:\\Program Files\\Python314\\python.exe",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_platform",
+        "--tool-prefix",
+        "platform_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "logs-legacy": {
+      "command": "C:\\Program Files\\Python314\\python.exe",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_legacy",
+        "--tool-prefix",
+        "legacy_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  },
+  "tools": [
+    "@logs-legacy",
+    "@logs-platform",
+    "fs_list",
+    "read_file",
+    "list_directory",
+    "web",
+    "web_fetch",
+    "web_search"
+  ],
+  "allowedTools": [
+    "@logs-platform",
+    "@logs-legacy",
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "logs-legacy/*",
+          "logs-platform/*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:8ccdba7657d982e099e9dfb7319cbf4a6842c9b52577efa00c3f093b7cf078b0",
+    "source": "sha256:792b6527aa12d0784b1d9d63520e40fbaf6db7a8886c5bec51838911fa947430"
+  }
+}

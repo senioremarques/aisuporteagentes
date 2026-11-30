@@ -1,0 +1,8 @@
+﻿2026-11-05 15:42:10 [INFO] Inicio. Entradas=1 DryRun=False Reindexar=False Modo=fast
+2026-11-05 15:42:10 [INFO] Clonando git@github.com:senior-sistemas/snr-recruitment-backend.git ...
+2026-11-05 15:43:07 [INFO] snr-recruitment-backend -> clonado.
+2026-11-05 15:43:08 [INFO] Indexando snr-recruitment-backend ...
+2026-11-05 15:43:08 [ERRO]   FALHA:  
+2026-11-05 15:43:15 [INFO] Mapa servico->repo regenerado (Agentes\mapa-servicos.md).
+2026-11-05 15:43:15 [INFO] Vindos dos logs do Hub: snr-recruitment-backend
+2026-11-05 15:43:15 [INFO] Fim. Clonados=1 Indexados=0 FalhasIndexacao=1 Resolvidos=1

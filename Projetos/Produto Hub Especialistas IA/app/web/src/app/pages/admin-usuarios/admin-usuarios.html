@@ -1,0 +1,296 @@
+<section class="titulo">
+  <h1>Console de Administração</h1>
+  <p class="sub">Área restrita ao administrador.</p>
+</section>
+
+@if (!logado()) {
+  <div class="card login-admin">
+    <label class="label-bold">Segredo de administrador</label>
+    <div class="linha">
+      <input type="password" class="txt" placeholder="Digite o ADMIN_SECRET"
+        [ngModel]="segredoAdmin()" (ngModelChange)="segredoAdmin.set($event)"
+        (keyup.enter)="entrar()" />
+      <button class="btn btn-primary" (click)="entrar()">Entrar</button>
+    </div>
+    @if (erro()) { <p class="erro-msg">{{ erro() }}</p> }
+    <p class="helper">Este segredo esta em <code>app/api/.env</code> (variavel ADMIN_SECRET).</p>
+  </div>
+} @else if (visao(); as v) {
+  <!-- Barra de abas -->
+  <div class="abas">
+    <button class="aba" [class.ativa]="aba() === 'resumo'" (click)="aba.set('resumo')">Resumo</button>
+    <button class="aba" [class.ativa]="aba() === 'usuarios'" (click)="aba.set('usuarios')">
+      Usuários @if (v.usuarios.pendentes) { <span class="badge">{{ v.usuarios.pendentes }}</span> }
+    </button>
+    <button class="aba" [class.ativa]="aba() === 'uso'" (click)="aba.set('uso')">Uso e consumo</button>
+    <button class="aba" [class.ativa]="aba() === 'monitor'" (click)="aba.set('monitor')">Monitor de execuções</button>
+    <button class="aba" [class.ativa]="aba() === 'indice'" (click)="aba.set('indice')">Índice de código</button>
+    <!-- "Ir para o Hub" e "Sair" removidos: o cabecalho ja tem Painel e Sair. -->
+    <span class="abas-acoes">
+      @if (aba() !== 'monitor' && aba() !== 'indice') {
+        <button class="btn btn-tertiary" (click)="recarregar()">Atualizar</button>
+      }
+    </span>
+  </div>
+
+  @if (msg()) { <p class="ok-msg">{{ msg() }}</p> }
+  @if (erro()) { <p class="erro-msg">{{ erro() }}</p> }
+
+  <!-- ================= ABA RESUMO ================= -->
+  @if (aba() === 'resumo') {
+    <div class="cards">
+      <div class="metric-card">
+        <span class="metric-num">{{ v.usuarios.pendentes }}</span>
+        <span class="metric-label">Pendentes de aprovação</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">{{ v.usuarios.aprovados }}</span>
+        <span class="metric-label">Usuários aprovados</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">{{ v.uso.usuariosAtivos }}</span>
+        <span class="metric-label">Usuários ativos (já usaram)</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">{{ v.uso.totalAnalises }}</span>
+        <span class="metric-label">Análises realizadas</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">{{ v.uso.creditosTotais }}</span>
+        <span class="metric-label">Créditos Kiro consumidos (total)</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">{{ fmtTempo(v.uso.tempoMedioSegundos) }}</span>
+        <span class="metric-label">Tempo médio por análise</span>
+      </div>
+    </div>
+
+    <div class="nota-consumo">
+      <strong>Sobre o consumo:</strong> o número é a unidade oficial de billing do
+      Kiro (créditos), reportada pelo próprio agente a cada análise — não é
+      contagem de tokens. Uma análise otimizada custa em torno de
+      <strong>0,07 a 0,30 crédito</strong>. É este valor que impacta a fatura da
+      licença Kiro. (O "token" que aparece no chat da IDE é outra métrica de
+      exibição e não é a mesma coisa que a cobrança.)
+    </div>
+    <p class="helper gerado">Atualizado em {{ v.gerado }}</p>
+  }
+
+  <!-- ================= ABA USUÁRIOS ================= -->
+  @if (aba() === 'usuarios') {
+    @if (senhaTemporaria(); as t) {
+      <div class="card senha-temp" role="alert">
+        <strong>Senha temporária de {{ t.nome }} ({{ t.email }})</strong>
+        <p><code class="senha-valor">{{ t.senha }}</code></p>
+        <p class="helper">
+          Esta senha é exibida somente agora e não poderá ser consultada depois. Repasse ao usuário por um
+          canal seguro; ele será obrigado a definir uma nova senha no primeiro login.
+        </p>
+        <button class="btn btn-primary mini" (click)="copiarSenhaTemporaria()">Copiar</button>
+        <button class="btn btn-tertiary mini" (click)="fecharSenhaTemporaria()">Fechar</button>
+      </div>
+    }
+    @if (redefinindo(); as r) {
+      <div class="card senha-temp">
+        <strong>Redefinir senha de {{ r.nome }} ({{ r.email }})</strong>
+        <label class="label-bold" for="nova-senha-admin">Nova senha (opcional)</label>
+        <input id="nova-senha-admin" type="text" class="txt" autocomplete="off"
+          placeholder="Deixe vazio para gerar uma senha temporária"
+          [ngModel]="novaSenhaAdmin()" (ngModelChange)="novaSenhaAdmin.set($event)"
+          (keyup.enter)="confirmarRedefinir()" />
+        <p class="helper">Mínimo de 6 caracteres. O usuário será obrigado a trocar a senha no próximo login e as sessões atuais serão encerradas.</p>
+        <button class="btn btn-primary mini" (click)="confirmarRedefinir()">Confirmar</button>
+        <button class="btn btn-tertiary mini" (click)="cancelarRedefinir()">Cancelar</button>
+      </div>
+    }
+    @if (excluindo(); as x) {
+      <div class="card senha-temp" role="alertdialog" aria-labelledby="titulo-excluir">
+        <strong id="titulo-excluir">Excluir {{ x.nome }} ({{ x.email }})</strong>
+        <p class="helper">
+          Esta ação remove o acesso do usuário e encerra as sessões dele. O histórico de análises e de consumo é mantido.
+          Digite o nome <b>{{ x.nome }}</b> para confirmar.
+        </p>
+        <label class="label-bold" for="confirma-excluir">Nome do usuário</label>
+        <input id="confirma-excluir" type="text" class="txt" autocomplete="off" autofocus
+          [ngModel]="nomeConfirmacao()" (ngModelChange)="nomeConfirmacao.set($event)"
+          (keyup.enter)="confirmarExcluir()" />
+        <button class="btn btn-primary mini" [disabled]="!nomeConfere()" (click)="confirmarExcluir()">Excluir definitivamente</button>
+        <button class="btn btn-tertiary mini" (click)="cancelarExcluir()">Cancelar</button>
+      </div>
+    }
+    <div class="card">
+      <span class="helper">
+        {{ v.usuarios.pendentes }} pendente(s) · {{ v.usuarios.aprovados }} aprovado(s) ·
+        {{ v.usuarios.bloqueados }} bloqueado(s) · {{ v.usuarios.total }} no total
+      </span>
+      @if (v.usuarios.lista.length) {
+        <table class="tabela">
+          <thead><tr><th>Nome</th><th>Email</th><th>Status</th><th>Resposta</th><th>Ações</th></tr></thead>
+          <tbody>
+            @for (u of v.usuarios.lista; track u.id) {
+              <tr>
+                <td>{{ u.nome }}</td>
+                <td>{{ u.email }}</td>
+                <td>
+                  <span class="tag"
+                    [class.tag-pendente]="u.status === 'pendente'"
+                    [class.tag-aprovado]="u.status === 'aprovado'"
+                    [class.tag-bloqueado]="u.status === 'bloqueado'">{{ u.status }}</span>
+                </td>
+                <td>
+                  <select class="txt sel-perfil" [attr.aria-label]="'Perfil de resposta de ' + u.nome"
+                    [ngModel]="u.perfilResposta ?? 'completa'" (ngModelChange)="alterarPerfil(u, $event)">
+                    <option value="completa">Completa (com código)</option>
+                    <option value="explicativa">Explicativa (sem código)</option>
+                  </select>
+                </td>
+                <td class="acoes">
+                  @if (u.status !== 'aprovado') {
+                    <button class="btn btn-primary mini" (click)="aprovar(u)">Aprovar</button>
+                  }
+                  @if (u.status !== 'bloqueado') {
+                    <button class="btn btn-tertiary mini" (click)="bloquear(u)">Bloquear</button>
+                  }
+                  <button class="btn btn-tertiary mini" (click)="abrirRedefinir(u)">Redefinir senha</button>
+                  <button class="btn btn-tertiary mini btn-perigo" (click)="abrirExcluir(u)">Excluir</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <p class="helper">
+          Resposta explicativa economiza só tokens de saída (a resposta fica menor); a leitura do código continua igual.
+          Vale a partir da próxima análise e não se aplica ao Criador de Tarefas, à curadoria nem à etapa 1 do Investigador de logs.
+        </p>
+      } @else {
+        <p class="helper">Nenhum usuario cadastrado ainda.</p>
+      }
+    </div>
+  }
+
+  <!-- ================= ABA USO E CONSUMO ================= -->
+  @if (aba() === 'uso') {
+    <div class="nota-consumo">
+      <strong>Como ler:</strong> <em>Créditos</em> = créditos Kiro que as análises do Hub consumiram,
+      informados pelo próprio Kiro em cada execução (1 para 1), <b>inclusive as que deram erro ou
+      tempo esgotado</b>. <em>Sem medição</em> = execuções em que o Kiro não informou o consumo (ex.:
+      cortada à força) — <b>não são estimadas</b>. <em>US$ ref.</em> = créditos × US$ {{ v.uso.precoCreditoUsd ?? 0.04 }}
+      (preço do crédito adicional na página oficial do Kiro) — <b>referência, não a fatura</b>.
+      O uso do Kiro IDE fora do Hub não aparece aqui: veja a conferência com a conta abaixo.
+    </div>
+
+    <div class="cards">
+      <div class="metric-card"><b>{{ v.uso.creditosTotais }}</b><span>Créditos medidos (Hub)</span></div>
+      <div class="metric-card"><b>US$ {{ v.uso.custoUsdRef ?? 0 }}</b><span>Custo de referência</span></div>
+      <div class="metric-card"><b>{{ v.uso.totalAnalises }}</b><span>Análises (todas, inclusive interrompidas)</span></div>
+      <div class="metric-card"><b>{{ v.uso.analisesInterrompidas ?? 0 }}</b><span>Interrompidas (erro/tempo) — também consomem</span></div>
+      <div class="metric-card"><b>{{ v.uso.execucoesSemMedicao ?? 0 }}</b><span>Execuções sem medição do Kiro</span></div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Conferência com a conta Kiro</h3>
+      @if (v.uso.conta; as c) {
+        <p>
+          Mês <b>{{ c.mes }}</b>: a conta Kiro consumiu <b>{{ c.consumidoConta }}</b>
+          @if (c.limiteConta) { de {{ c.limiteConta }} }
+          créditos. O Hub mediu <b>{{ c.medidoHubNoMes }}</b>
+          @if (c.percentHub !== null) { ({{ c.percentHub }}%) }.
+          Diferença (<b>uso fora do Hub</b>, ex.: Kiro IDE, ou execuções sem medição): <b>{{ c.foraDoHub }}</b>.
+        </p>
+        <p class="helper">Lançado em {{ c.atualizadoEm | date: 'dd/MM/yyyy HH:mm' }}.</p>
+      } @else {
+        <p class="helper">Lance o total do mês que aparece no Kiro (ex.: "Kiro Pro+ 941.53 / 2000") para comparar com o que o Hub mediu.</p>
+      }
+      <div class="linha conta-form">
+        <input class="txt" type="month" [ngModel]="contaMes()" (ngModelChange)="contaMes.set($event)" aria-label="Mês de referência" />
+        <input class="txt" type="text" inputmode="decimal" placeholder="Consumido (ex.: 941.53)" [ngModel]="contaConsumido()" (ngModelChange)="contaConsumido.set($event)" aria-label="Créditos consumidos na conta" />
+        <input class="txt" type="text" inputmode="decimal" placeholder="Limite (ex.: 2000)" [ngModel]="contaLimite()" (ngModelChange)="contaLimite.set($event)" aria-label="Limite do plano" />
+        <button class="btn btn-primary" type="button" (click)="lancarConta()">Lançar total da conta</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Consumo por usuário</h3>
+      @if (v.porUsuario.length) {
+        <table class="tabela">
+          <thead><tr><th>Usuário</th><th>Análises</th><th>Execuções</th><th>Créditos</th><th>US$ ref.</th><th>Interrompidas</th><th>Sem medição</th><th>Tempo total</th><th>Última</th></tr></thead>
+          <tbody>
+            @for (u of v.porUsuario; track u.usuarioId) {
+              <tr>
+                <td>{{ u.usuarioEmail }}</td>
+                <td>{{ u.analises }}</td>
+                <td>{{ u.execucoes ?? u.analises }}</td>
+                <td><b>{{ u.creditos }}</b></td>
+                <td>{{ u.custoUsdRef ?? '' }}</td>
+                <td>{{ u.interrompidas ?? 0 }}</td>
+                <td>{{ u.semMedicao ?? 0 }}</td>
+                <td>{{ fmtTempo(u.tempoTotalSegundos) }}</td>
+                <td>{{ u.ultimaData || '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="helper">Ainda nao ha analises registradas.</p>
+      }
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Consumo por agente</h3>
+      @if (v.porAgente.length) {
+        <table class="tabela">
+          <thead><tr><th>Agente</th><th>Análises</th><th>Execuções</th><th>Créditos</th><th>US$ ref.</th><th>Interrompidas</th><th>Sem medição</th></tr></thead>
+          <tbody>
+            @for (a of v.porAgente; track a.agente) {
+              <tr>
+                <td>{{ a.agente }}</td>
+                <td>{{ a.analises }}</td>
+                <td>{{ a.execucoes ?? a.analises }}</td>
+                <td><b>{{ a.creditos }}</b></td>
+                <td>{{ a.custoUsdRef ?? '' }}</td>
+                <td>{{ a.interrompidas ?? 0 }}</td>
+                <td>{{ a.semMedicao ?? 0 }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="helper">Ainda nao ha analises registradas.</p>
+      }
+    </div>
+
+    @if (v.porDia?.length) {
+      <div class="card">
+        <h3 class="section-title">Consumo por dia</h3>
+        <table class="tabela">
+          <thead><tr><th>Dia</th><th>Análises</th><th>Créditos</th><th>Sem medição</th></tr></thead>
+          <tbody>
+            @for (d of v.porDia!.slice(0, 31); track d.data) {
+              <tr><td>{{ d.data }}</td><td>{{ d.analises }}</td><td><b>{{ d.creditos }}</b></td><td>{{ d.semMedicao }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <div class="card">
+      <h3 class="section-title">Exportar</h3>
+      <p class="helper">Uma linha por análise: caso, data, usuário, agente, desfecho, execuções, créditos, sem medição, tempo. Abre no Excel.</p>
+      <button class="btn btn-primary" type="button" (click)="exportarCsv()" [disabled]="!v.detalhe?.length">Exportar CSV ({{ v.detalhe?.length || 0 }} análises)</button>
+    </div>
+  }
+
+  <!-- ================= ABA ÍNDICE DE CÓDIGO ================= -->
+  @if (aba() === 'indice') {
+    <app-indice [segredo]="segredoAdmin()" (abrirCaso)="verNoMonitor($event)"></app-indice>
+  }
+
+  <!-- ================= ABA MONITOR DE EXECUÇÕES ================= -->
+  @if (aba() === 'monitor') {
+    <div class="monitor-wrap">
+      <app-monitor [embutido]="true" [segredoExterno]="segredoAdmin()" [casoInicial]="casoParaMonitor()"></app-monitor>
+    </div>
+  }
+}
+
+<p class="rodape"><a routerLink="/login">← Ir para o login</a></p>

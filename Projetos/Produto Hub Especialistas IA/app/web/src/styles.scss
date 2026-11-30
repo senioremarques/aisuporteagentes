@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Tokens globais do Hub.
+   IDENTIDADE (redesign 10/11/2026): os tokens --senior-* abaixo sao a fonte unica da
+   identidade visual. Cores da paleta OFICIAL da Senior, de
+   Repositorios/Plataforma Senior X/snr-senior-design-tokens/lib/tokens/senior_colors.dart
+   (primaryColor #0E866A; escala 100..900; degrade #5288B6 -> #00C89A). Logos oficiais em
+   app/web/public/marca (ver README la). Neutros (fundo/borda/texto) sao do proprio Hub.
+   Fonte: Aptos (fonte corporativa) quando instalada na maquina; senao, Segoe UI/Arial.
+   ========================================================================== */
+
+:root {
+  /* ---- Identidade (paleta oficial senior_colors.dart) ---- */
+  --senior-font: Aptos, 'Segoe UI', Arial, sans-serif;
+  --senior-primary: #0E866A;        /* primaryColor (600) */
+  --senior-primary-hover: #0B6550;  /* 700 */
+  --senior-primary-active: #074335; /* 800 */
+  --senior-primary-light: #D0EEE7;  /* 100 */
+  /* Texto verde sobre fundo claro: 700 (o 600 sobre o fundo cinza nao passa AA em letra pequena) */
+  --senior-primary-text: #0B6550;
+  --senior-logo: #12A885;           /* 500, cor do logo */
+  --senior-gradient: linear-gradient(120deg, #5288B6 0%, #00C89A 100%); /* primaryGradientColors */
+  --senior-on-primary: #FFFFFF;
+  --senior-background: #F4F6F7;
+  --senior-surface: #FFFFFF;
+  --senior-surface-hover: #F7FAF9;
+  --senior-text-primary: #1F2937;
+  --senior-text-secondary: #4B5563;
+  --senior-border: #E2E6E9;
+  --senior-border-hover: #A0DCCE;   /* 200 */
+  --senior-success: #13795B;
+  --senior-warning: #9A5A12;
+  --senior-error: #C23B3B;
+  --senior-focus-ring: 0 0 0 3px rgba(18, 168, 133, 0.4);
+
+  /* Cores primarias (todas as telas usam estas; ligadas a identidade) */
+  --primary: var(--senior-primary);
+  --primary-hover: var(--senior-primary-hover);
+  --secondary: #718A96;
+
+  /* Escala de cinzas */
+  --gray-100: #1F2937;
+  --gray-90: #2D3748;
+  --gray-80: #3F4B5B;
+  --gray-70: #5A6570;
+  --gray-60: #7A828A;
+  --gray-50: #9CA3AB;
+  --gray-40: #B8BFC7;
+  --gray-30: #CFD4D9;
+  --gray-20: #E5E7EB;
+  --gray-10: #F3F4F6;
+  --gray-5: #F9FAFB;
+  --gray-0: #FFFFFF;
+
+  /* Criticidade */
+  --red: #D94444;
+  --orange: #F59E42;
+  --yellow: #F5C842;
+  --blue: #4A8FCA;
+  --green: #0FA958;
+
+  /* Espacamentos (multiplos de 4) */
+  --space-xxsmall: 4px;
+  --space-xsmall: 8px;
+  --space-small: 12px;
+  --space-default: 16px;
+  --space-medium: 20px;
+  --space-xmedium: 24px;
+  --space-big: 32px;
+  --space-xbig: 40px;
+
+  /* Border radius */
+  --radius-medium: 4px;
+  --radius-big: 6px;
+  --radius-xxbig: 10px;
+  --radius-huge: 15px;
+
+  /* Sombras (elevacoes) */
+  --dp01: 0 1px 2px rgba(31, 41, 55, 0.08);
+  --dp02: 0 1px 3px rgba(31, 41, 55, 0.12);
+  --dp04: 0 2px 6px rgba(31, 41, 55, 0.14);
+  --dp06: 0 4px 10px rgba(31, 41, 55, 0.16);
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   TEMA ESCURO. Ativado por data-theme="dark" no <html> (ThemeService).
+   A UI toda usa as CSS vars abaixo, entao basta INVERTER a escala de cinzas
+   (0 = fundo escuro, 100 = texto claro) e ajustar primarias/apoio para o escuro.
+   ========================================================================== */
+:root[data-theme='dark'] {
+  /* ---- Identidade no escuro (paleta oficial). Tons mais claros da escala para contraste;
+     texto ESCURO (900) sobre o botao verde (branco sobre verde claro nao passa no AA). ---- */
+  --senior-primary: #41B99D;        /* 400 */
+  --senior-primary-hover: #71CBB6;  /* 300 */
+  --senior-primary-active: #12A885; /* 500 */
+  --senior-primary-light: rgba(18, 168, 133, 0.16);
+  --senior-primary-text: #71CBB6;   /* 300 */
+  --senior-logo: #12A885;
+  --senior-on-primary: #04221B;     /* 900 */
+  --senior-background: #1C222B;
+  --senior-surface: #262E39;
+  --senior-surface-hover: #2C3542;
+  --senior-text-primary: #F3F4F6;
+  --senior-text-secondary: #AEB6BF;
+  --senior-border: #2C3542;
+  --senior-border-hover: #0B6550;   /* 700 */
+  --senior-success: #3FBE7C;
+  --senior-warning: #F2D06B;
+  --senior-error: #F17171;
+  --senior-focus-ring: 0 0 0 3px rgba(65, 185, 157, 0.5);
+
+  --primary: var(--senior-primary);
+  --primary-hover: var(--senior-primary-hover);
+  --secondary: #8AA0AC;
+
+  /* Escala invertida: o que era claro fica escuro e vice-versa. */
+  --gray-100: #F3F4F6; /* texto principal (claro) */
+  --gray-90:  #E5E7EB;
+  --gray-80:  #CFD4D9;
+  --gray-70:  #AEB6BF; /* textos secundarios/helper */
+  --gray-60:  #9199A2;
+  --gray-50:  #6B7480;
+  --gray-40:  #4A5563;
+  --gray-30:  #3A4453;
+  --gray-20:  #2C3542; /* bordas */
+  --gray-10:  #1C222B; /* fundo da pagina */
+  --gray-5:   #222A34;
+  --gray-0:   #262E39; /* fundo de cards/superficies */
+
+  --red: #F17171;
+  --orange: #F6B26B;
+  --yellow: #F2D06B;
+  --blue: #6BA8DC;
+  --green: #3FBE7C;
+
+  --dp01: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --dp02: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --dp04: 0 2px 6px rgba(0, 0, 0, 0.5);
+  --dp06: 0 4px 10px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* Transicao suave ao alternar o tema. */
+html { transition: background 0.2s ease, color 0.2s ease; }
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--senior-background);
+  color: var(--gray-100);
+  font-family: var(--senior-font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--senior-font);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.5;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+
+a {
+  color: var(--senior-primary-text);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ------------------------- utilitarios de UI ------------------------- */
+
+/* Foco visivel em tudo que e interativo (teclado), na cor da identidade. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--senior-focus-ring);
+  border-radius: var(--radius-medium);
+}
+
+/* Quem pede menos movimento no sistema nao ve transicoes/animacoes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.btn {
+  font-family: var(--senior-font);
+  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: var(--radius-medium);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--senior-on-primary);
+  box-shadow: var(--dp02);
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-primary:active:not(:disabled) { background: var(--senior-primary-active); }
+
+.btn-secondary {
+  background: var(--secondary);
+  color: #fff;
+}
+.btn-tertiary {
+  background: transparent;
+  color: var(--primary);
+  padding: 12px 16px;
+}
+.btn-tertiary:hover:not(:disabled) { background: var(--gray-10); }
+
+.card {
+  background: var(--gray-0);
+  border-radius: var(--radius-big);
+  box-shadow: var(--dp02);
+  padding: var(--space-xmedium);
+  margin-bottom: var(--space-xmedium);
+}
+
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: var(--gray-100);
+  margin-bottom: var(--space-default);
+}
+
+.label-bold {
+  font-weight: 700;
+  font-size: 14px;
+}
+.helper {
+  font-size: 12px;
+  color: var(--gray-60);
+  margin-top: var(--space-xxsmall);
+}
+
+
+/* ==========================================================================
+   AJUSTES DE TEMA ESCURO para telas com cores fixas (chat, agente, etc.).
+   Varios componentes usam cores cravadas (#fff, #1f2937, #f3f4f6...) em vez das
+   CSS vars; no escuro isso deixa caixas brancas com texto preto. Aqui corrigimos
+   por seletor global, sem reescrever cada .scss. Mapas: superficie clara -> escura,
+   texto escuro -> claro. Mantem os azuis/realces, que ja contrastam nos dois temas.
+   ========================================================================== */
+:root[data-theme='dark'] {
+  /* Caixas e cartoes claros */
+  app-chat .card,
+  app-chat .conversa,
+  app-chat .input-barra,
+  app-agente .card,
+  app-monitor .card,
+  .card { background: var(--gray-0); border-color: var(--gray-20); color: var(--gray-100); }
+
+  /* Fundos muito claros (f9fafb/f3f4f6) usados em dicas, bolhas, inputs */
+  app-chat .dica,
+  app-chat .bolha.agente,
+  app-chat .digitando,
+  app-chat textarea,
+  app-chat .campo-wrap,
+  app-agente .dica,
+  app-agente textarea,
+  app-agente input,
+  app-agente select { background: var(--gray-5) !important; color: var(--gray-100) !important; }
+
+  /* Textos escuros fixos -> claros */
+  app-chat h1, app-agente h1, app-monitor h1 { color: var(--gray-100); }
+  app-chat .bolha.agente .md,
+  app-chat .bolha.agente,
+  app-chat .chk,
+  app-agente .campo label { color: var(--gray-100); }
+
+  /* Bolha do usuario (azul) mantem; bolha do agente clara -> superficie escura */
+  app-chat .bolha.agente { border-color: var(--gray-20); }
+  app-chat .bolha.agente.falha { background: color-mix(in srgb, var(--red) 12%, var(--gray-0)) !important; border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+
+  /* code/pre inline */
+  app-chat .md code,
+  app-chat .caso-tag code { background: var(--gray-10); color: var(--gray-90); }
+
+  /* inputs de texto (textarea/placeholder) legiveis */
+  app-chat textarea, app-agente textarea, app-agente input {
+    border-color: var(--gray-30);
+  }
+  textarea::placeholder, input::placeholder { color: var(--gray-50); }
+
+  /* barras/areas com fundo branco cravado */
+  app-chat .barra, app-chat .input-barra { background: var(--gray-0); border-color: var(--gray-20); }
+}

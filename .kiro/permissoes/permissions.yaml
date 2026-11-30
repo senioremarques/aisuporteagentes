@@ -1,0 +1,121 @@
+# COPIA-FONTE das permissoes do Kiro para a area de trabalho c:\Users\Evan.Marques\Desktop\Workspace
+# O Kiro NAO le este arquivo. Ele le:
+#   C:\Users\Evan.Marques\.kiro\workspace-roots\f348c277d0e94d92\permissions.yaml
+# Ao alterar aqui, copie o conteudo para la (ver PERMISSOES-KIRO.md nesta pasta).
+# Regras do Kiro (doc oficial https://kiro.dev/docs/permissions/):
+#  - prioridade deny > ask > allow (a mais restritiva vence);
+#  - em shell so existe o curinga '*' ('?' e [..] NAO funcionam);
+#  - comandos compostos (; && || |) sao divididos e CADA parte precisa casar com uma regra.
+# Revisao 2 (13/11/2026): a revisao 1 usava '?LEITURA?*' e nao funcionava pelos dois motivos acima.
+
+rules:
+  # --- Regras que ja existiam antes de 13/11/2026 (mantidas como estavam) ---
+  - capability: shell
+    effect: allow
+    match:
+      - Invoke-RestMethod *
+      - "& *"
+
+  # --- Leitura e busca sem caixa de aprovacao (comandos do PowerShell que so consultam) ---
+  - capability: shell
+    effect: allow
+    match:
+      # A etiqueta explicativa obrigatoria ('[LEITURA] O que: ...') vira uma parte isolada: e so um texto.
+      - "'*"
+      # Arquivos e pastas
+      - "Get-ChildItem*"
+      - "Get-Content*"
+      - "Get-Item*"
+      - "Test-Path*"
+      - "Resolve-Path*"
+      - "Split-Path*"
+      - "Join-Path*"
+      - "Select-String*"
+      # Tratamento da saida (pipeline)
+      - "Select-Object*"
+      - "Where-Object*"
+      - "ForEach-Object*"
+      - "Sort-Object*"
+      - "Group-Object*"
+      - "Measure-Object*"
+      - "Format-Table*"
+      - "Format-List*"
+      - "ConvertFrom-Json*"
+      - "ConvertTo-Json*"
+      - "Out-String*"
+      # Sistema (so consulta)
+      - "Get-Date*"
+      - "Get-Process*"
+      - "Get-Service*"
+      - "Get-NetTCPConnection*"
+      - "Get-ItemProperty*"
+      # Variavel recebendo resultado de leitura (ex.: $c = Get-Content x)
+      - "$* = Get-*"
+      - "$* = Select-*"
+      - "$* = @(Get-*"
+      # Git so leitura
+      - "git status*"
+      - "git log*"
+      - "git diff*"
+      - "git rev-parse*"
+      - "git branch*"
+      - "git ls-remote*"
+      # Script do Hub: so as acoes de consulta
+      - '.\scripts\hub-admin.ps1 -Acao status*'
+      - '.\scripts\hub-admin.ps1 -Acao estrutura*'
+      - '.\scripts\hub-admin.ps1 -Acao consumo*'
+      - '.\scripts\hub-admin.ps1 -Acao pedidos*'
+      - '.\scripts\hub-admin.ps1 -Acao taxonomia*'
+      - '.\scripts\hub-admin.ps1 -Acao indice-novo*'
+      - '.\scripts\hub-admin.ps1 -Acao downloads*'
+
+  # Pesquisa e leitura de paginas web (documentacao) sem perguntar.
+  - capability: web_search
+    effect: allow
+    match: ["*"]
+  - capability: web_fetch
+    effect: allow
+    match: ["*"]
+
+  # --- Travas: qualquer parte de comando que contenha estes termos VOLTA a pedir aprovacao (ask vence allow) ---
+  - capability: shell
+    effect: ask
+    match:
+      - "*Remove-Item*"
+      - "*Move-Item*"
+      - "*Rename-Item*"
+      - "*Copy-Item*"
+      - "*New-Item*"
+      - "*Set-Content*"
+      - "*Out-File*"
+      - "*Add-Content*"
+      - "*WriteAll*"
+      - "*Set-ItemProperty*"
+      - "*Invoke-Expression*"
+      - "*iex *"
+      - "*Start-Process*"
+      - "* > *"
+      - "*>>*"
+      - "*.env*"
+      - "*schtasks*"
+      - "*ScheduledTask*"
+      - "*icacls*"
+      - "*Set-Acl*"
+      - "*reg add*"
+      - "*reg delete*"
+      - "*Restart-Service*"
+      - "*Stop-Service*"
+      - "*Start-Service*"
+      - "*Stop-Process*"
+      - "*git push*"
+      - "*git reset*"
+      - "*git clean*"
+      - "*git checkout*"
+      - "*pip install*"
+      - "*npm install*"
+
+  # Segredos: o arquivo .env do Hub nunca e lido diretamente pela LLM.
+  - capability: fs_read
+    effect: deny
+    match:
+      - "**/.env"

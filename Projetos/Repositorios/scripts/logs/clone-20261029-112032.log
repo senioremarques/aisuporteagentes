@@ -1,0 +1,32 @@
+﻿[11:20:32] Lendo catalogo: C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositórios\github-repos-cache.json
+[11:20:33] Total de repos no catalogo: 2826
+[11:20:34] Relatorio de classificacao gravado em: C:\Users\Evan.Marques\Desktop\Workspace\Projetos\Repositórios\scripts\logs\relatorio-20261029-112032.txt
+[11:20:34] Resumo por pasta:
+[11:20:34]     GestÃ£o de pessoas HCM X         205
+[11:20:34]     GestÃ£o de pessoas HCM Folha X   54
+[11:20:34]     GestÃ£o de pessoas HCM XT        4
+[11:20:34]     Integrador HCM                   34
+[11:20:34]     Plataforma Senior X              138
+[11:20:34]     TOTAL NO ESCOPO                  435
+[11:20:34]     FORA DO ESCOPO                   2386
+[11:20:34] === Processando 'GestÃ£o de pessoas HCM X' (205 repos) ===
+[11:20:34]   CLONANDO: snr-analytics-hcm-backend
+[11:20:44]   CLONANDO: snr-analytics-sst-backend
+[11:20:59]   ERRO em snr-analytics-sst-backend: error: unable to create file java/impl/src/main/java/br/com/senior/hcm/analyticssst/controller/employeepersonalprotectiveequipment/EmployeePersonalProtectiveEquipmentController.java: Filename too long
+[11:20:59]   CLONANDO: snr-analytics-sst-components-frontend
+[11:21:04]   ERRO em snr-analytics-sst-components-frontend: error: unable to create file src/app/components/s-stats-card-personal-protective-equipment-showcase/s-stats-card-personal-protective-equipment-showcase-routing.module.ts: Filename too long
+[11:21:04]   CLONANDO: snr-analytics-sst-frontend
+[11:21:10]   CLONANDO: snr-happiness-index-analytics-frontend
+[11:21:17]   CLONANDO: snr-hcm-admissao-digital-dpsi-config
+[11:21:23]   CLONANDO: snr-hcm-advanced-filter-engine
+[11:21:27]   CLONANDO: snr-hcm-advanced-filter-general-backend
+[11:21:33]   ERRO em snr-hcm-advanced-filter-general-backend: error: unable to create file java/impl/src/main/java/br/com/senior/hcmadvancedfilter/general/advancedfilterfragment/repository/AdvancedFilterFragmentRepository.java: Filename too long
+[11:21:34]   CLONANDO: snr-hcm-advanced-filter-general-frontend
+[11:21:44]   CLONANDO: snr-hcm-ai-assistants
+[11:22:02]   ERRO em snr-hcm-ai-assistants: error: unable to create file ai-platform/ai-hcm-automatizador-de-testes/ai-orchestration/orchestrator/tests/fixtures/invalido-required-alias-sem-resolved-record/diagnosis-report.md: Filename too long
+[11:22:03]   CLONANDO: snr-hcm-analytics
+[11:22:13]   CLONANDO: snr-hcm-api-publica-test
+[11:22:19]   CLONANDO: snr-hcm-apitest-commons
+[11:22:26]   CLONANDO: snr-hcm-apitest-core
+[11:22:40]   CLONANDO: snr-hcm-ats-dpsi-config
+[11:22:55]   CLONANDO: snr-hcm-backend

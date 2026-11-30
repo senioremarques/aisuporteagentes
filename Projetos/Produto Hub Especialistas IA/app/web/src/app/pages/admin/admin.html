@@ -1,0 +1,126 @@
+<a routerLink="/" class="voltar">← Voltar ao hub</a>
+
+<section class="titulo">
+  <h1>Painel de Métricas</h1>
+  <p class="sub">Indicadores de uso, qualidade e consumo do Curador Sara.</p>
+</section>
+
+@if (carregando()) {
+  <div class="card">Carregando métricas...</div>
+}
+@if (erro()) {
+  <div class="card erro">{{ erro() }}</div>
+}
+
+@if (m(); as m) {
+  <div class="acoes-topo">
+    <button class="btn btn-tertiary" (click)="carregar()">Atualizar</button>
+  </div>
+
+  <!-- Cards principais -->
+  <div class="cards">
+    <div class="metric-card">
+      <span class="metric-num">{{ m.totalAnalises }}</span>
+      <span class="metric-label">Análises realizadas</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">{{ m.desempenho.tempoMedioSegundos }}s</span>
+      <span class="metric-label">Tempo médio</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">{{ m.consumo.creditosTotais }}</span>
+      <span class="metric-label">Créditos totais</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">{{ m.consumo.creditosMedios }}</span>
+      <span class="metric-label">Créditos / análise</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">{{ m.kcs.evitados }}</span>
+      <span class="metric-label">KCS evitados</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num">
+        {{ m.qualidade.percentUteis === null ? '—' : m.qualidade.percentUteis + '%' }}
+      </span>
+      <span class="metric-label">Pareceres úteis</span>
+    </div>
+  </div>
+
+  <!-- Distribuições -->
+  <div class="painel">
+    <h3 class="section-title">Classificações</h3>
+    @if (classificacoes().length) {
+      @for (f of classificacoes(); track f.rotulo) {
+        <div class="barra-linha">
+          <span class="barra-rotulo">{{ f.rotulo }}</span>
+          <div class="barra-trilho"><div class="barra-preenchida" [style.width.%]="f.percent"></div></div>
+          <span class="barra-valor">{{ f.valor }} ({{ f.percent }}%)</span>
+        </div>
+      }
+    } @else {
+      <p class="helper">Sem dados ainda.</p>
+    }
+  </div>
+
+  <div class="painel">
+    <h3 class="section-title">Necessidade de KCS</h3>
+    @for (f of necessidadeKcs(); track f.rotulo) {
+      <div class="barra-linha">
+        <span class="barra-rotulo">{{ f.rotulo }}</span>
+        <div class="barra-trilho"><div class="barra-preenchida kcs" [style.width.%]="f.percent"></div></div>
+        <span class="barra-valor">{{ f.valor }} ({{ f.percent }}%)</span>
+      </div>
+    } @empty {
+      <p class="helper">Sem dados ainda.</p>
+    }
+  </div>
+
+  <div class="painel">
+    <h3 class="section-title">Confiança dos pareceres</h3>
+    @for (f of confianca(); track f.rotulo) {
+      <div class="barra-linha">
+        <span class="barra-rotulo">{{ f.rotulo }}</span>
+        <div class="barra-trilho"><div class="barra-preenchida conf" [style.width.%]="f.percent"></div></div>
+        <span class="barra-valor">{{ f.valor }} ({{ f.percent }}%)</span>
+      </div>
+    } @empty {
+      <p class="helper">Sem dados ainda.</p>
+    }
+  </div>
+
+  <!-- Qualidade e consumo detalhados -->
+  <div class="painel">
+    <h3 class="section-title">Qualidade (feedback dos curadores)</h3>
+    <p>Feedbacks recebidos: <strong>{{ m.qualidade.comFeedback }}</strong>
+      (👍 {{ m.qualidade.uteis }} · 👎 {{ m.qualidade.naoUteis }})</p>
+    <p class="helper">Cobertura de feedback: {{ m.qualidade.coberturaFeedback }}% das análises.
+      @if (m.qualidade.comFeedback < 5) { A qualidade é preliminar até haver mais feedbacks. }</p>
+  </div>
+
+  <div class="painel">
+    <h3 class="section-title">Eficiência de entrada</h3>
+    <p>Tamanho médio do prompt enviado ao agente:
+      <strong>{{ m.consumo.promptCharsMedio }}</strong> caracteres.</p>
+    <p class="helper">Quanto menor, menos tokens. Ajustável via MAX_CHARS_TICKET.</p>
+  </div>
+
+  <p class="helper gerado">Gerado em {{ m.gerador }}</p>
+}
+
+<div class="painel">
+  <h3 class="section-title">Gestão de usuários</h3>
+  <p class="helper">
+    A aprovação de cadastros fica em uma área própria, protegida pelo segredo de
+    administrador: <a routerLink="/admin-usuarios">abrir Administração de Usuários</a>.
+  </p>
+</div>
+
+<div class="painel">
+  <h3 class="section-title">Monitor de execuções</h3>
+  <p class="helper">
+    Acompanhe em tempo real as análises (em andamento, concluídas, erros), a linha do
+    tempo de cada caso com data e hora, e os eventos ao vivo. Fica no
+    <a routerLink="/admin-usuarios">Console de Administração</a>, na aba "Monitor de execuções".
+  </p>
+</div>

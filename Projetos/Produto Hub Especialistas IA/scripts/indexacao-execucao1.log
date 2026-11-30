@@ -1,0 +1,486 @@
+[17:44:49] ==== Inicio da indexacao (modo=moderate) ====
+[17:44:49] Raiz: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX
+[17:44:49] Consultando projetos ja indexados...
+[17:44:49] Ja indexados: 30
+[17:44:49] Descobrindo repositorios sob a raiz...
+[17:49:22] ==== Inicio da indexacao (modo=moderate) ====
+[17:49:22] Raiz: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX
+[17:49:22] Consultando projetos ja indexados...
+[17:49:22] Ja indexados: 30
+[17:49:23] Descobrindo repositorios sob a raiz (varredura dirigida)...
+[17:49:23] Repositorios candidatos: 372
+[17:49:23] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\authentication-backend
+[17:49:25]   OK: 1944 nos, 6002 arestas
+[17:49:25] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\authentication-frontend
+[17:49:27]   OK: 369 nos, 535 arestas
+[17:49:27] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\authorization-backend
+[17:49:30]   OK: 4844 nos, 17913 arestas
+[17:49:30] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\authorization-frontend
+[17:49:31]   OK: 832 nos, 1786 arestas
+[17:49:31] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\external-users
+[17:49:34]   OK: 4309 nos, 14954 arestas
+[17:49:34] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\external-users-frontend
+[17:49:35]   OK: 196 nos, 198 arestas
+[17:49:35] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\ldap-backend
+[17:49:37]   OK: 500 nos, 904 arestas
+[17:49:37] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\ldap-manager
+[17:49:38]   OK: 404 nos, 939 arestas
+[17:49:38] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\lgpd-backend
+[17:49:40]   OK: 2558 nos, 9285 arestas
+[17:49:40] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\lgpd-frontend
+[17:49:47]   OK: 872 nos, 2053 arestas
+[17:49:47] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\login-backend
+[17:49:49]   OK: 1878 nos, 8109 arestas
+[17:49:49] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\login-control
+[17:49:51]   OK: 371 nos, 1302 arestas
+[17:49:51] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\login-frontend
+[17:49:52]   OK: 855 nos, 1024 arestas
+[17:49:52] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-cloud-authentication
+[17:49:54]   OK: 543 nos, 2570 arestas
+[17:49:54] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-cloud-authentication-client
+[17:49:55]   OK: 100 nos, 104 arestas
+[17:49:55] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-identity
+[17:49:57]   OK: 1166 nos, 4689 arestas
+[17:49:57] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-identity-keycloak
+[17:49:59]   OK: 114 nos, 110 arestas
+[17:49:59] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-identity-keycloak-theme
+[17:50:00]   OK: 780 nos, 1120 arestas
+[17:50:00] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-platform-authentication
+[17:50:02]   OK: 780 nos, 2072 arestas
+[17:50:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-platform-authentication-api
+[17:50:04]   OK: 16 nos, 15 arestas
+[17:50:04] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-platform-authentication-ui
+[17:50:06]   OK: 1074 nos, 3131 arestas
+[17:50:06] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-x-keycloak-authenticator-utils
+[17:50:07]   OK: 227 nos, 379 arestas
+[17:50:07] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-x-keycloak-idp-mappers
+[17:50:09]   OK: 307 nos, 452 arestas
+[17:50:09] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\senior-x-keycloak-user-storage
+[17:50:10]   OK: 850 nos, 1411 arestas
+[17:50:10] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\user-backend
+[17:50:13]   OK: 5691 nos, 24086 arestas
+[17:50:13] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\user-frontend
+[17:50:15]   OK: 401 nos, 741 arestas
+[17:50:15] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\users-frontend
+[17:50:17]   OK: 2388 nos, 3670 arestas
+[17:50:17] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Autenticacao e Identidade\usuarios-backend
+[17:50:20]   OK: 5701 nos, 21386 arestas
+[17:50:20] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\ECM-GED\ecm-ged-backend
+[17:50:26]   OK: 17280 nos, 73554 arestas
+[17:50:26] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\blob-service
+[17:50:28]   OK: 1017 nos, 3351 arestas
+[17:50:28] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\events-hub-backend
+[17:50:31]   OK: 3260 nos, 13211 arestas
+[17:50:31] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\events-hub-frontend
+[17:50:32]   OK: 442 nos, 939 arestas
+[17:50:32] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\integration-management-backend
+[17:50:34]   OK: 531 nos, 522 arestas
+[17:50:34] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\integration-management-frontend
+[17:50:36]   OK: 441 nos, 823 arestas
+[17:50:36] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\notifications-backend
+[17:50:38]   OK: 2237 nos, 9620 arestas
+[17:50:38] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\notifications-hub-frontend
+[17:50:40]   OK: 685 nos, 1164 arestas
+[17:50:40] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\scheduler-service
+[17:50:42]   OK: 2808 nos, 11866 arestas
+[17:50:42] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Flow Plataforma\senior-x-frontend
+[17:50:44]   OK: 1752 nos, 3860 arestas
+[17:50:44] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\License Manager\license-manager-backend
+[17:50:46]   OK: 343 nos, 610 arestas
+[17:50:46] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\License Manager\license-manager-frontend
+[17:50:47]   OK: 151 nos, 211 arestas
+[17:50:47] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\configuration
+[17:50:50]   OK: 3970 nos, 20083 arestas
+[17:50:50] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\configuration-frontend
+[17:50:52]   OK: 855 nos, 885 arestas
+[17:50:52] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\edl
+[17:50:54]   OK: 510 nos, 595 arestas
+[17:50:54] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\messaging
+[17:50:56]   OK: 3520 nos, 18556 arestas
+[17:50:56] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\pdl
+[17:50:58]   OK: 416 nos, 415 arestas
+[17:50:58] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\platform-backend
+[17:51:00]   OK: 2285 nos, 7117 arestas
+[17:51:00] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\platform-frontend
+[17:51:02]   OK: 398 nos, 676 arestas
+[17:51:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\sdl
+[17:51:05]   OK: 7672 nos, 29475 arestas
+[17:51:05] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\service-catalog
+[17:51:07]   OK: 3140 nos, 12053 arestas
+[17:51:07] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\service-model
+[17:51:11]   OK: 7204 nos, 31125 arestas
+[17:51:11] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\tenant-frontend
+[17:51:13]   OK: 609 nos, 1241 arestas
+[17:51:13] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Plataforma Core\tenant-service
+[17:51:17]   OK: 5728 nos, 23093 arestas
+[17:51:17] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Sign\sign-backend
+[17:51:20]   OK: 5929 nos, 21540 arestas
+[17:51:20] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Sign\sign-pdf-resume
+[17:51:21]   OK: 295 nos, 611 arestas
+[17:51:21] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\customization-management-frontend
+[17:51:23]   OK: 736 nos, 1443 arestas
+[17:51:23] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\domain-filter-backend
+[17:51:25]   OK: 2171 nos, 7408 arestas
+[17:51:25] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\domain-filter-frontend
+[17:51:27]   OK: 662 nos, 1611 arestas
+[17:51:27] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\field-customization-backend
+[17:51:29]   OK: 2715 nos, 9035 arestas
+[17:51:29] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\filter-service
+[17:51:31]   OK: 3684 nos, 12213 arestas
+[17:51:31] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\form-customization-backend
+[17:51:33]   OK: 1612 nos, 4498 arestas
+[17:51:33] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\personalization-backend
+[17:51:35]   OK: 1273 nos, 3656 arestas
+[17:51:35] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Plataforma Senior X - Arquitetura\Visoes Dinamicas\personalization-frontend
+[17:51:37]   OK: 572 nos, 1202 arestas
+[17:51:37] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\digital-hiring-bridge-backend
+[17:51:37]   OK: 484 nos, 525 arestas
+[17:51:37] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\digital-hiring-candidate-backend
+[17:51:38]   OK: 267 nos, 266 arestas
+[17:51:38] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\digital-hiring-mcp-backend
+[17:51:39]   OK: 664 nos, 815 arestas
+[17:51:39] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\digital-hiring-ocr-backend
+[17:51:39]   OK: 310 nos, 361 arestas
+[17:51:39] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\digital-hiring-processor-backend
+[17:51:39]   OK: 490 nos, 494 arestas
+[17:51:39] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\digital-hiring-recruiter-backend
+[17:51:40]   OK: 398 nos, 401 arestas
+[17:51:40] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\onboarding
+[17:51:41]   OK: 141 nos, 191 arestas
+[17:51:41] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\onboarding-backend
+[17:51:45]   OK: 23911 nos, 47534 arestas
+[17:51:45] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\onboarding-frontend
+[17:51:48]   OK: 9753 nos, 25530 arestas
+[17:51:48] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Admissão Digital - Onboarding\onboarding-frontend-employee
+[17:51:49]   OK: 3732 nos, 8276 arestas
+[17:51:49] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\analytics-backend
+[17:51:50]   OK: 943 nos, 1849 arestas
+[17:51:50] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\analytics-frontend
+[17:51:52]   OK: 3530 nos, 8221 arestas
+[17:51:52] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\analytics-hcm-backend
+[17:51:53]   OK: 4387 nos, 14275 arestas
+[17:51:53] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\analytics-payroll-backend
+[17:51:55]   OK: 3808 nos, 10818 arestas
+[17:51:55] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\analytics-payroll-frontend
+[17:51:55]   OK: 341 nos, 593 arestas
+[17:51:55] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\hcm-people-analytics-database-backend
+[17:51:56]   OK: 319 nos, 325 arestas
+[17:51:56] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\hcm-people-analytics-frontend
+[17:51:56]   OK: 859 nos, 1327 arestas
+[17:51:56] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\hcm-people-analytics-general-backend
+[17:51:57]   OK: 1176 nos, 2299 arestas
+[17:51:57] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Analytics\headcount-backend
+[17:51:57]   OK: 1528 nos, 2970 arestas
+[17:51:57] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\candidatesearch-backend
+[17:51:59]   OK: 2020 nos, 8996 arestas
+[17:51:59] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\curriculo-web-frontend
+[17:52:00]   OK: 3509 nos, 4163 arestas
+[17:52:00] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\gestao-recrutamento-frontend
+[17:52:01]   OK: 8413 nos, 9950 arestas
+[17:52:01] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\matcher-candidato-api
+[17:52:02]   OK: 205 nos, 599 arestas
+[17:52:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\module-lambda-careers-share-vacancy
+[17:52:02]   OK: 71 nos, 93 arestas
+[17:52:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\profileassessments-backend
+[17:52:12]   OK: 5859 nos, 24277 arestas
+[17:52:12] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\questionnaire-backend
+[17:52:20]   OK: 1802 nos, 6544 arestas
+[17:52:20] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\questionnaire-carrer-backend
+[17:52:21]   OK: 317 nos, 480 arestas
+[17:52:21] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\questionnaire-carrer-frontend
+[17:52:21]   OK: 20 nos, 18 arestas
+[17:52:21] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\recruitment-backend
+[17:52:28]   OK: 20246 nos, 99818 arestas
+[17:52:28] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\recruitment-bff-backend
+[17:52:29]   OK: 1986 nos, 5167 arestas
+[17:52:29] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\recruitment-integration-backend
+[17:52:29]   OK: 234 nos, 228 arestas
+[17:52:29] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\recruitment-process-management
+[17:52:30]   OK: 1218 nos, 1927 arestas
+[17:52:30] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\recruitment-settings-frontend
+[17:52:30]   OK: 1591 nos, 3413 arestas
+[17:52:30] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\vacancy-share-backend
+[17:52:31]   OK: 2 nos, 1 arestas
+[17:52:31] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\vacancymanagement-backend
+[17:52:44]   OK: 31925 nos, 119019 arestas
+[17:52:44] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ATS - GRS\vacancymanagement-frontend
+[17:52:47]   OK: 7683 nos, 19341 arestas
+[17:52:47] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\general-register-backend
+[17:52:49]   OK: 9143 nos, 14719 arestas
+[17:52:49] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\general-register-frontend
+[17:52:51]   OK: 6366 nos, 22133 arestas
+[17:52:51] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-database-backend
+[17:52:51]   OK: 1599 nos, 1715 arestas
+[17:52:51] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-general-backend
+[17:52:52]   OK: 4022 nos, 10317 arestas
+[17:52:52] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-general-frontend
+[17:52:54]   OK: 3006 nos, 9757 arestas
+[17:52:54] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-person-frontend
+[17:52:55]   OK: 5654 nos, 7927 arestas
+[17:52:55] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-position-backend
+[17:52:56]   OK: 2678 nos, 4935 arestas
+[17:52:56] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-position-frontend
+[17:52:57]   OK: 1598 nos, 3955 arestas
+[17:52:57] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-processor-backend
+[17:52:57]   OK: 1039 nos, 1419 arestas
+[17:52:58] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-work-schedule-backend
+[17:52:58]   OK: 1570 nos, 2042 arestas
+[17:52:58] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-foundation-work-schedule-frontend
+[17:52:59]   OK: 1188 nos, 2903 arestas
+[17:52:59] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-job-position-backend
+[17:53:00]   OK: 1054 nos, 2327 arestas
+[17:53:00] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\hcm-job-position-frontend
+[17:53:00]   OK: 560 nos, 990 arestas
+[17:53:00] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\legal-register-backend
+[17:53:01]   OK: 5 nos, 4 arestas
+[17:53:01] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\legal-register-shared-backend
+[17:53:01]   OK: 516 nos, 620 arestas
+[17:53:01] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\legal-register-shared-frontend
+[17:53:02]   OK: 509 nos, 1180 arestas
+[17:53:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\localization-backend
+[17:53:02]   OK: 5 nos, 4 arestas
+[17:53:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\localization-shared-backend
+[17:53:10]   OK: 821 nos, 1569 arestas
+[17:53:10] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\localization-shared-frontend
+[17:53:10]   OK: 613 nos, 1677 arestas
+[17:53:10] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\organization-register-backend
+[17:53:11]   OK: 5646 nos, 8210 arestas
+[17:53:11] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\organization-register-frontend
+[17:53:13]   OK: 4129 nos, 16203 arestas
+[17:53:13] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Cadastros Gerais\person-backend
+[17:53:14]   OK: 1035 nos, 1550 arestas
+[17:53:14] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Carreira e Sucessão\career-backend
+[17:53:16]   OK: 6452 nos, 21740 arestas
+[17:53:16] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Carreira e Sucessão\career-frontend
+[17:53:17]   OK: 2640 nos, 7551 arestas
+[17:53:17] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Carreira e Sucessão\career-questionnaire-backend
+[17:53:18]   OK: 1061 nos, 1789 arestas
+[17:53:18] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Carreira e Sucessão\career-questionnaire-frontend
+[17:53:18]   OK: 918 nos, 1757 arestas
+[17:53:18] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Carreira e Sucessão\hcm-carreira-sucessao-frontend
+[17:53:19]   OK: 2 nos, 1 arestas
+[17:53:19] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Comunicados\communications-management-backend
+[17:53:19]   OK: 195 nos, 193 arestas
+[17:53:19] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Comunicados\communications-management-frontend
+[17:53:19]   OK: 5 nos, 4 arestas
+[17:53:19] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Comunicados\gestao-pessoas-ws-comunicados
+[17:53:20]   OK: 140 nos, 202 arestas
+[17:53:20] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\EmployeeJourney - Jornada do colaborador\hcm-employee-journey
+[17:53:21]   OK: 834 nos, 1177 arestas
+[17:53:21] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\EmployeeJourney - Jornada do colaborador\hcm-employee-journey-docs
+[17:53:21]   OK: 43 nos, 49 arestas
+[17:53:21] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\EmployeeJourney - Jornada do colaborador\journey-flexibilization-general-backend
+[17:53:22]   OK: 225 nos, 218 arestas
+[17:53:22] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\EmployeeJourney - Jornada do colaborador\journey-flexibilization-general-frontend
+[17:53:22]   OK: 1492 nos, 2777 arestas
+[17:53:22] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\esocial-backend
+[17:53:26]   OK: 15630 nos, 56122 arestas
+[17:53:26] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\esocial-frontend
+[17:53:28]   OK: 2710 nos, 6876 arestas
+[17:53:28] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\esocial-frontend-components
+[17:53:28]   OK: 709 nos, 1520 arestas
+[17:53:28] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\esocial2edoc-backend
+[17:53:29]   OK: 1808 nos, 4401 arestas
+[17:53:29] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\esocial4integration-backend
+[17:53:32]   OK: 8842 nos, 16645 arestas
+[17:53:32] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\esocial4integration-frontend
+[17:53:32]   OK: 1008 nos, 2408 arestas
+[17:53:32] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\esocialconverter-backend
+[17:53:33]   OK: 228 nos, 685 arestas
+[17:53:33] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-generator-database-backend
+[17:53:34]   OK: 794 nos, 823 arestas
+[17:53:34] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-generator-general-backend
+[17:53:34]   OK: 607 nos, 748 arestas
+[17:53:34] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-generator-general-frontend
+[17:53:35]   OK: 1052 nos, 2633 arestas
+[17:53:35] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-generator-pendency-backend
+[17:53:36]   OK: 495 nos, 679 arestas
+[17:53:36] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-generator-processor-backend
+[17:53:38]   OK: 3050 nos, 3518 arestas
+[17:53:38] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-manager-database-backend
+[17:53:39]   OK: 1594 nos, 1758 arestas
+[17:53:39] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-manager-general-backend
+[17:53:39]   OK: 739 nos, 969 arestas
+[17:53:39] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-manager-general-frontend
+[17:53:40]   OK: 991 nos, 2310 arestas
+[17:53:40] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-manager-integrator-backend
+[17:53:41]   OK: 1949 nos, 3141 arestas
+[17:53:41] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\hcm-esocial-manager-notificator-backend
+[17:53:42]   OK: 727 nos, 1066 arestas
+[17:53:42] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\ESocial\xmls-esocial
+[17:53:43]   OK: 685 nos, 2379 arestas
+[17:53:43] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Flow - Platform\gestao-processos-frontend
+[17:53:44]   OK: 460 nos, 474 arestas
+[17:53:44] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Flow - Platform\hcm-bpm-integration-backend
+[17:53:45]   OK: 362 nos, 596 arestas
+[17:53:45] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Flow - Platform\hcm-ged-backend
+[17:53:46]   OK: 2204 nos, 7163 arestas
+[17:53:46] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Flow - Platform\hcm-ged-database-migrate
+[17:53:46]   OK: 380 nos, 756 arestas
+[17:53:46] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Flow - Platform\hcm-ged-database-migration
+[17:53:47]   OK: 17 nos, 16 arestas
+[17:53:47] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Flow - Platform\hcm-ged-processor-backend
+[17:53:48]   OK: 2289 nos, 7390 arestas
+[17:53:48] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-legacy-payroll-foundation-extractor-backend
+[17:53:49]   OK: 300 nos, 300 arestas
+[17:53:49] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-legacy-payroll-wage-type-extractor-backend
+[17:53:49]   OK: 349 nos, 349 arestas
+[17:53:49] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-acquisitive-period-update
+[17:53:50]   OK: 98 nos, 95 arestas
+[17:53:50] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-cache-data
+[17:53:50]   OK: 909 nos, 1326 arestas
+[17:53:50] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-calculation-database-backend
+[17:53:51]   OK: 304 nos, 304 arestas
+[17:53:51] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-calculation-manager-backend
+[17:53:52]   OK: 427 nos, 425 arestas
+[17:53:52] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-calculation-manager-frontend
+[17:53:53]   OK: 480 nos, 896 arestas
+[17:53:53] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-calculation-monitor-backend
+[17:53:53]   OK: 348 nos, 349 arestas
+[17:53:53] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-calculation-orchestrator-backend
+[17:53:54]   OK: 334 nos, 333 arestas
+[17:53:54] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-calculation-processor-backend
+[17:53:54]   OK: 338 nos, 337 arestas
+[17:53:54] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-client
+[17:53:57]   OK: 673 nos, 1659 arestas
+[17:53:57] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-dismissal-database-backend
+[17:53:58]   OK: 343 nos, 343 arestas
+[17:53:58] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-dismissal-general-backend
+[17:53:59]   OK: 380 nos, 383 arestas
+[17:53:59] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-dismissal-general-frontend
+[17:54:00]   OK: 1372 nos, 2567 arestas
+[17:54:00] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-dismissal-general-processor-backend
+[17:54:01]   OK: 328 nos, 329 arestas
+[17:54:01] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-employee-database-backend
+[17:54:02]   OK: 347 nos, 348 arestas
+[17:54:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-employee-general-backend
+[17:54:03]   OK: 770 nos, 774 arestas
+[17:54:03] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-employee-general-frontend
+[17:54:05]   OK: 1218 nos, 2697 arestas
+[17:54:05] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-employee-general-processor-backend
+[17:54:06]   OK: 326 nos, 327 arestas
+[17:54:06] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-entry-consolidator-orchestrator-backend
+[17:54:06]   OK: 321 nos, 320 arestas
+[17:54:06] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-entry-consolidator-processor-backend
+[17:54:07]   OK: 328 nos, 327 arestas
+[17:54:07] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-entry-database-backend
+[17:54:09]   OK: 421 nos, 422 arestas
+[17:54:09] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-entry-general-backend
+[17:54:09]   OK: 935 nos, 985 arestas
+[17:54:09] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-entry-general-frontend
+[17:54:10]   OK: 1367 nos, 3675 arestas
+[17:54:10] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-entry-general-processor-backend
+[17:54:11]   OK: 344 nos, 344 arestas
+[17:54:11] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-financial-statement-database-backend
+[17:54:12]   OK: 323 nos, 323 arestas
+[17:54:12] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-financial-statement-general-backend
+[17:54:12]   OK: 364 nos, 364 arestas
+[17:54:12] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-financial-statement-general-frontend
+[17:54:14]   OK: 1192 nos, 2663 arestas
+[17:54:14] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-financial-statement-general-processor-backend
+[17:54:14]   OK: 310 nos, 311 arestas
+[17:54:14] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-foundation-database-backend
+[17:54:15]   OK: 276 nos, 272 arestas
+[17:54:15] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-foundation-general-backend
+[17:54:16]   OK: 435 nos, 434 arestas
+[17:54:16] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-foundation-general-frontend
+[17:54:18]   OK: 982 nos, 2333 arestas
+[17:54:18] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-foundation-general-processor-backend
+[17:54:19]   OK: 450 nos, 450 arestas
+[17:54:19] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-frontend
+[17:54:19]   OK: 5 nos, 4 arestas
+[17:54:19] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-integration-frontend
+[17:54:20]   OK: 367 nos, 667 arestas
+[17:54:20] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-integration-processor-backend
+[17:54:21]   OK: 313 nos, 314 arestas
+[17:54:21] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-report-backend
+[17:54:22]   OK: 619 nos, 860 arestas
+[17:54:22] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-report-frontend
+[17:54:24]   OK: 1407 nos, 2635 arestas
+[17:54:24] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-shared-backend
+[17:54:26]   OK: 748 nos, 785 arestas
+[17:54:26] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-tax-cache-data
+[17:54:27]   OK: 538 nos, 825 arestas
+[17:54:27] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-time-evaluation-database-backend
+[17:54:27]   OK: 314 nos, 313 arestas
+[17:54:27] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-time-evaluation-monitor-backend
+[17:54:28]   OK: 326 nos, 319 arestas
+[17:54:28] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-time-evaluation-orchestrator-backend
+[17:54:28]   OK: 337 nos, 330 arestas
+[17:54:28] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-time-evaluation-processor-backend
+[17:54:29]   OK: 327 nos, 326 arestas
+[17:54:29] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-vacation-database-backend
+[17:54:30]   OK: 340 nos, 340 arestas
+[17:54:30] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-vacation-general-backend
+[17:54:31]   OK: 551 nos, 553 arestas
+[17:54:31] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-vacation-general-frontend
+[17:54:32]   OK: 1099 nos, 2574 arestas
+[17:54:32] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-vacation-general-processor-backend
+[17:54:33]   OK: 515 nos, 514 arestas
+[17:54:33] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-wage-type-database-backend
+[17:54:34]   OK: 327 nos, 327 arestas
+[17:54:34] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-wage-type-general-backend
+[17:54:34]   OK: 385 nos, 385 arestas
+[17:54:34] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-wage-type-general-frontend
+[17:54:36]   OK: 1652 nos, 4096 arestas
+[17:54:36] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-payroll-wage-type-general-processor-backend
+[17:54:37]   OK: 332 nos, 331 arestas
+[17:54:37] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-replication-payroll-employee-general
+[17:54:37]   OK: 114 nos, 111 arestas
+[17:54:37] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-replication-payroll-foundation-general
+[17:54:38]   OK: 378 nos, 375 arestas
+[17:54:38] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-replication-payroll-shared
+[17:54:39]   OK: 77 nos, 75 arestas
+[17:54:39] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\hcm-replication-payroll-wage-type-general
+[17:54:39]   OK: 180 nos, 222 arestas
+[17:54:39] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\payroll-admission-frontend
+[17:54:42]   OK: 3328 nos, 7444 arestas
+[17:54:42] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\payroll-backend
+[17:54:51]   OK: 24437 nos, 62818 arestas
+[17:54:51] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\payroll-core-frontend
+[17:54:53]   OK: 1631 nos, 3423 arestas
+[17:54:53] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Departamento Pessoal\payroll-movimentation-frontend
+[17:54:54]   OK: 1346 nos, 2038 arestas
+[17:54:54] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\competency-management-backend
+[17:54:55]   OK: 1624 nos, 2810 arestas
+[17:54:55] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\competency-management-frontend
+[17:54:57]   OK: 1739 nos, 3593 arestas
+[17:54:57] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\hcm-performance-backend
+[17:54:58]   OK: 304 nos, 514 arestas
+[17:54:58] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\hcm-performance-frontend
+[17:54:58]   OK: 161 nos, 270 arestas
+[17:54:58] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\hcm-performanceappraisal-collectivegoal-processor-backend
+[17:54:59]   OK: 334 nos, 338 arestas
+[17:54:59] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\hcm-performanceappraisal-performanceappraisal-processor-backend
+[17:55:00]   OK: 468 nos, 472 arestas
+[17:55:00] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\management-matrix-backend
+[17:55:02]   OK: 1984 nos, 4360 arestas
+[17:55:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\management-matrix-frontend
+[17:55:02]   OK: 804 nos, 1918 arestas
+[17:55:02] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\management-matrix-processor-backend
+[17:55:03]   OK: 671 nos, 844 arestas
+[17:55:03] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\one-management-flow-backend
+[17:55:05]   OK: 2044 nos, 6415 arestas
+[17:55:05] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\one-management-flow-frontend
+[17:55:07]   OK: 643 nos, 1238 arestas
+[17:55:07] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\performance-frontend
+[17:55:09]   OK: 435 nos, 811 arestas
+[17:55:09] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\performance-management-backend
+[17:55:12]   OK: 5328 nos, 10362 arestas
+[17:55:12] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Desempenho\performance-management-frontend
+[17:55:13]   OK: 3355 nos, 6425 arestas
+[17:55:13] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de pessoas XT\gestao-pessoas-acesso
+[17:56:18]   OK: 221687 nos, 827823 arestas
+[17:56:18] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de pessoas XT\gestao-pessoas-fontes
+[18:00:07]   FALHA: 
+[18:00:07] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de pessoas XT\gestao-pessoas-integracao
+[18:00:07]   FALHA: 
+[18:00:07] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Remuneração\hcm-remuneration-bonus-backend
+[18:00:08]   FALHA: 
+[18:00:08] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Remuneração\hcm-remuneration-commons
+[18:00:08]   FALHA: 
+[18:00:08] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Remuneração\hcm-remuneration-config-backend
+[18:00:08]   FALHA: 
+[18:00:08] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Remuneração\hcm-remuneration-proposal-backend
+[18:00:08]   FALHA: 
+[18:00:08] INDEXANDO: C:\Users\evan.marques\Desktop\Workstation\Projetos\Projetos Plataforma SeniorX\Projetos Gestão de pessoas HCM\Gestão de Remuneração\hcm-remuneration-proposal-frontend

@@ -1,0 +1,131 @@
+@if (!embutido) {
+  <a routerLink="/admin" class="voltar">← Voltar ao painel admin</a>
+  <section class="titulo">
+    <h1>Monitor de Execuções</h1>
+    <p class="sub">Acompanhe em tempo real as análises: em andamento, concluídas e erros, com data e hora.</p>
+  </section>
+}
+
+@if (!logado()) {
+  <div class="card login">
+    <label>Segredo de administrador</label>
+    <input type="password" [ngModel]="segredo()" (ngModelChange)="segredo.set($event)"
+           (keyup.enter)="entrar()" placeholder="informe o segredo" />
+    <button class="btn" (click)="entrar()">Entrar</button>
+    @if (erro()) { <p class="erro">{{ erro() }}</p> }
+  </div>
+} @else {
+  <div class="barra-topo">
+    <span class="live"><span class="dot" [class.on]="conectado()"></span>{{ conectado() ? 'ao vivo' : 'reconectando…' }}</span>
+    <div class="cards">
+      <div class="card-num run"><b>{{ contadores().emAndamento }}</b><span>Em andamento</span></div>
+      <div class="card-num ok"><b>{{ contadores().concluidos }}</b><span>Concluídas</span></div>
+      <div class="card-num err"><b>{{ contadores().erros }}</b><span>Erros</span></div>
+      <div class="card-num rec"><b>{{ contadores().recusados }}</b><span>Recusadas</span></div>
+      <div class="card-num int"><b>{{ contadores().interrompidas || 0 }}</b><span>Interrompidas</span></div>
+    </div>
+    <button class="btn-sec" (click)="recarregar()" [disabled]="carregando()">{{ carregando() ? 'Atualizando…' : 'Atualizar' }}</button>
+    @if (atualizadoEm(); as t) { <span class="peq atualizado">Atualizado às {{ t.toLocaleTimeString('pt-BR') }}</span> }
+    @if (erroAtualizar()) { <span class="erro">{{ erroAtualizar() }}</span> }
+  </div>
+
+  <div class="grade">
+    <!-- Casos -->
+    <section class="casos">
+      <h2>Casos recentes <span class="peq">({{ casosFiltrados().length }} de {{ casos().length }})</span></h2>
+      <div class="filtros">
+        <select [ngModel]="fStatus()" (ngModelChange)="fStatus.set($event)" aria-label="Filtrar por status">
+          <option value="">Todos os status</option>
+          <option value="em_andamento">Em andamento</option>
+          <option value="concluido">Concluídas</option>
+          <option value="erro">Erros</option>
+          <option value="interrompida">Interrompidas</option>
+          <option value="recusado_ocupado">Recusadas</option>
+          <option value="encerrado_manual">Encerradas (manual)</option>
+        </select>
+        <input type="search" list="mon-agentes" placeholder="Agente (digite parte do nome)" class="f-curto"
+               [ngModel]="fAgente()" (ngModelChange)="fAgente.set($event)" aria-label="Filtrar por agente" />
+        <datalist id="mon-agentes">
+          @for (a of agentesDisponiveis(); track a) { <option [value]="a"></option> }
+        </datalist>
+        <input type="search" list="mon-usuarios" placeholder="Usuário (digite parte do e-mail)" class="f-curto"
+               [ngModel]="fUsuario()" (ngModelChange)="fUsuario.set($event)" aria-label="Filtrar por usuário" />
+        <datalist id="mon-usuarios">
+          @for (u of usuariosDisponiveis(); track u) { <option [value]="u"></option> }
+        </datalist>
+        <select [ngModel]="fPeriodo()" (ngModelChange)="fPeriodo.set($event)" aria-label="Filtrar por período">
+          <option value="hoje">Hoje</option>
+          <option value="7d">Últimos 7 dias</option>
+          <option value="30d">Últimos 30 dias</option>
+          <option value="todos">Todo o período</option>
+        </select>
+        <input type="search" placeholder="Buscar código do caso ou erro" [ngModel]="fBusca()" (ngModelChange)="fBusca.set($event)" aria-label="Buscar caso" />
+        <button class="btn-sec" type="button" (click)="limparFiltros()">Limpar</button>
+      </div>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>Caso</th><th>Agente</th><th>Usuário</th><th>Status</th><th>Modelo</th><th>Tempo</th><th>Créditos</th><th>Início (data e hora)</th></tr>
+          </thead>
+          <tbody>
+            @for (c of casosFiltrados(); track c.caso) {
+              <tr class="caso-row" [class.sel]="selecionado() === c.caso" (click)="abrir(c.caso)">
+                <td class="mono">{{ c.caso }}</td>
+                <td>{{ c.agente || '—' }}</td>
+                <td class="peq">{{ c.usuario || '—' }}</td>
+                <td><span class="badge" [class]="classeStatus(c.statusAtual)">{{ rotuloStatus(c.statusAtual) }}</span></td>
+                <td class="mono peq">{{ c.modelo || '—' }}</td>
+                <td>{{ c.tempo || '' }}</td>
+                <td>{{ c.creditos || '' }}</td>
+                <td class="mono peq">{{ dataHora(c.inicio) }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="8" class="vazio">Nenhuma análise com esses filtros.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detalhe -->
+    <section class="detalhe">
+      <div class="detalhe-cab">
+        <h2>Linha do tempo <span class="mono peq">{{ selecionado() }}</span></h2>
+        @if (selecionado() && eventos().length) {
+          <button class="btn-ordem" (click)="copiarMd()" title="Copia a linha do tempo formatada em Markdown (.md)">⧉ Copiar (.md)</button>
+          @if (podeEncerrar()) {
+            <button class="btn-ordem" (click)="encerrarSelecionado()" title="Marca como encerrado (so acrescenta um registro ao log)">✓ Marcar como encerrado</button>
+          }
+          <button class="btn-ordem" (click)="alternarOrdem()"
+                  [title]="ordem() === 'desc' ? 'Mostrando do mais recente para o mais antigo' : 'Mostrando do mais antigo para o mais recente'">
+            {{ ordem() === 'desc' ? '▼ mais recente primeiro' : '▲ mais antigo primeiro' }}
+          </button>
+        }
+      </div>
+      @if (msgAcao()) { <p class="msg-acao" role="status">{{ msgAcao() }}</p> }
+      @if (selecionado()) {
+        @if (eventos().length) {
+          <div class="timeline">
+            @for (e of eventosOrdenados(); track $index) {
+              <div class="step" [class]="classeStep(e)">
+                <span class="dh mono">{{ dataHora(e.ts) }}</span>
+                <span class="st">
+                  {{ rotuloPasso(e.status) }}
+                  @if (codigoHttp(e); as cod) { <span class="http" [class.http-ok]="cod === '200'" [class.http-err]="cod !== '200'">{{ cod }}</span> }
+                </span>
+                <span class="ex">
+                  @if (resumoEvento(e); as frase) { <span class="frase">{{ frase }}</span> }
+                  <span class="tec mono">{{ detalhes(e) }}</span>
+                </span>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="vazio">Sem eventos para este caso.</p>
+        }
+      } @else {
+        <p class="vazio">Clique em um caso para ver o passo a passo (com data e hora).</p>
+      }
+    </section>
+  </div>
+}

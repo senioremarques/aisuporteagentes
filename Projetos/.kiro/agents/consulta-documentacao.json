@@ -1,0 +1,99 @@
+{
+  "name": "consulta-documentacao",
+  "description": "Verifica se o assunto esta documentado na documentacao oficial Senior e resume o que ela diz. Somente leitura.",
+  "prompt": "file://../../Produto Hub Especialistas IA/Agentes/Consulta Documentacao/consulta-documentacao.md",
+  "mcpServers": {
+    "codebase-memory-mcp": {
+      "command": "C:/Users/Evan.Marques/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe"
+    }
+  },
+  "tools": [
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/query_graph",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/get_file_outline",
+    "fs_list",
+    "read_file",
+    "list_directory",
+    "web",
+    "web_fetch",
+    "web_search"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/query_graph",
+    "@codebase-memory-mcp/get_file_outline"
+  ],
+  "toolsSettings": {
+    "read": {
+      "deniedPaths": [
+        ".env",
+        "**/.env",
+        "**/secrets/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.angular/**",
+        "**/target/**",
+        "**/coverage/**"
+      ]
+    }
+  },
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          ".env",
+          "**/.env",
+          "**/.env/**",
+          "**/secrets/**",
+          "**/node_modules/**",
+          "**/.git/**",
+          "**/dist/**",
+          "**/build/**",
+          "**/.angular/**",
+          "**/target/**",
+          "**/coverage/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "codebase-memory-mcp/get_code_snippet",
+          "codebase-memory-mcp/query_graph",
+          "codebase-memory-mcp/search_graph",
+          "codebase-memory-mcp/trace_path",
+          "codebase-memory-mcp/get_file_outline"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:0b32024b05bc8c94db092fc6b4edc89a35ace06ed0f7a8217c4a4fb003060ccf",
+    "source": "sha256:2bfc57248372131ad18383041b6a92d64ce2b39d7828f950b972e1abf927b63e"
+  }
+}

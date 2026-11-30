@@ -1,0 +1,76 @@
+{
+  "name": "investigador-logs",
+  "description": "Investiga erros dos Kibanas (OpenSearch e ElasticSearch) e cruza com codigo e documentacao. Somente leitura.",
+  "prompt": "file://C:/Users/Evan.Marques/Desktop/Workspace/Projetos/Produto Hub Especialistas IA/Agentes/Investigador Logs/investigador-logs.md",
+  "mcpServers": {
+    "codebase-memory-mcp": {
+      "command": "C:/Users/Evan.Marques/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe"
+    },
+    "logs-platform": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_platform",
+        "--tool-prefix",
+        "platform_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "logs-legacy": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_legacy",
+        "--tool-prefix",
+        "legacy_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  },
+  "tools": [
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch",
+    "@logs-platform",
+    "@logs-legacy",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/query_graph"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch",
+    "@logs-platform",
+    "@logs-legacy",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/query_graph"
+  ],
+  "toolsSettings": {
+    "read": {
+      "deniedPaths": [
+        ".env",
+        "**/.env",
+        "**/secrets/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.angular/**",
+        "**/target/**",
+        "**/coverage/**"
+      ]
+    }
+  }
+}

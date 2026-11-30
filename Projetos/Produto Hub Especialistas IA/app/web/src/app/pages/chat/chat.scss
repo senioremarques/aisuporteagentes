@@ -1,0 +1,270 @@
+/*
+ * Cores via variaveis de tema (styles.scss): mudam sozinhas no modo escuro.
+ * NAO use cor fixa de texto/fundo aqui: o CSS do componente tem prioridade maior que
+ * os ajustes globais do tema escuro, entao cor fixa some no escuro (bug de 09/11).
+ * Azul de destaque (var(--senior-primary)) e vermelho/verde via color-mix funcionam nos dois temas.
+ */
+:host {
+  display: block;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 24px 24px;
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--gray-70);
+  text-decoration: none;
+  font-size: 13px;
+  &:hover { color: var(--senior-primary); }
+}
+
+.titulo {
+  h1 { font-size: 24px; font-weight: 400; color: var(--gray-100); margin: 0 0 4px; }
+  .sub { font-size: 13px; color: var(--senior-primary); margin: 0 0 16px; }
+}
+
+/* ----- Barra de contexto (fontes + modelo) ----- */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--gray-0);
+  border: 1px solid var(--gray-20);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+
+  .fontes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .rotulo { font-size: 11px; color: var(--gray-60); text-transform: uppercase; letter-spacing: .3px; }
+  .chk {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--gray-100); cursor: pointer;
+    &.travado { opacity: .7; cursor: not-allowed; }
+    input { accent-color: var(--senior-primary); }
+  }
+  .depara-tag {
+    font-size: 11px; color: var(--green);
+    background: color-mix(in srgb, var(--green) 14%, transparent);
+    padding: 3px 9px; border-radius: 10px; white-space: nowrap;
+  }
+  .barra-dir { display: flex; align-items: center; gap: 12px; }
+  .badge-modelo {
+    font-size: 11px; color: var(--senior-primary);
+    background: color-mix(in srgb, var(--senior-primary) 16%, transparent);
+    padding: 4px 10px; border-radius: 11px; white-space: nowrap;
+  }
+  .btn-nova {
+    font-size: 12px; color: var(--gray-80); background: transparent;
+    border: 1px solid var(--gray-30); border-radius: 4px; padding: 5px 10px; cursor: pointer;
+    &:hover { background: var(--gray-5); }
+  }
+}
+
+/* ----- Conversa ----- */
+.conversa {
+  background: var(--gray-0);
+  border: 1px solid var(--gray-20);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dica {
+  background: var(--gray-5); border-radius: 6px; padding: 14px 16px;
+  p { margin: 0 0 4px; font-size: 12.5px; color: var(--gray-70); }
+  .op { color: var(--gray-60); }
+}
+
+.linha { display: flex; &.dir { justify-content: flex-end; } &.esq { justify-content: flex-start; } }
+
+.bolha {
+  max-width: 76%;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+
+  &.voce {
+    background: var(--senior-primary); color: var(--senior-on-primary);
+    .texto { white-space: pre-wrap; }
+    .anexos-tag { margin-top: 6px; font-size: 11px; opacity: .9; }
+  }
+
+  &.agente {
+    background: var(--gray-5); border: 1px solid var(--gray-20); color: var(--gray-100); max-width: 86%;
+    .cab {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+      .ia { background: var(--senior-primary); color: var(--senior-on-primary); font-size: 10px; width: 20px; height: 20px;
+            border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+      .nome { font-size: 11px; color: var(--gray-70); flex: 1; }
+      .copiar { font-size: 11px; color: var(--senior-primary); background: transparent; border: none; cursor: pointer; }
+    }
+  }
+
+  &.digitando {
+    background: var(--gray-5); display: flex; align-items: center; gap: 6px;
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-50); animation: pulsa 1.2s infinite; }
+    .dot:nth-child(2) { animation-delay: .2s; } .dot:nth-child(3) { animation-delay: .4s; }
+    .txt { font-size: 11px; color: var(--gray-60); margin-left: 6px; }
+  }
+}
+
+@keyframes pulsa { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+
+/* Markdown renderizado dentro da bolha do agente */
+.md {
+  // Garante que nada (URL/token longo) estoure a largura da bolha.
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: var(--gray-100);
+
+  :first-child { margin-top: 0; }
+  h3, h4, h5 { font-weight: 700; margin: 10px 0 4px; color: var(--gray-100); }
+  h3 { font-size: 15px; } h4 { font-size: 14px; } h5 { font-size: 13px; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0; padding-left: 20px; }
+  code { background: var(--gray-20); color: var(--gray-100); padding: 1px 5px; border-radius: 3px; font-size: 12px; overflow-wrap: anywhere; }
+  pre.cod { background: #1f2937; color: #f3f4f6; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
+  pre.cod code { background: transparent; color: inherit; white-space: pre; overflow-wrap: normal; }
+  a { color: var(--senior-primary); overflow-wrap: anywhere; }
+  blockquote { border-left: 3px solid var(--gray-30); margin: 6px 0; padding-left: 10px; color: var(--gray-70); }
+
+  /* Tabelas: scroll horizontal se forem largas, sem estourar a pagina */
+  .tabela-wrap { overflow-x: auto; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td {
+    border: 1px solid var(--gray-20); padding: 6px 10px; text-align: left; vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  th { background: var(--gray-10); font-weight: 700; }
+  tbody tr:nth-child(even) { background: var(--gray-10); }
+}
+
+.erro-box {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  border: 1px solid var(--red); color: var(--red);
+  border-radius: 6px; padding: 10px 14px; font-size: 13px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+
+// Botao "Tentar de novo" (reenvia a ultima mensagem que falhou).
+.btn-retentar {
+  background: var(--senior-primary); color: var(--senior-on-primary); border: none; border-radius: 6px;
+  padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+  &:hover:not(:disabled) { background: var(--senior-primary-hover); }
+  &:disabled { opacity: .5; cursor: not-allowed; }
+}
+
+/* ----- Input ----- */
+.input-barra {
+  display: flex; align-items: flex-end; gap: 10px;
+  background: var(--gray-0); border: 1px solid var(--gray-30); border-radius: 10px; padding: 10px 12px;
+
+  .clipe {
+    cursor: pointer; font-size: 18px; line-height: 1;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--gray-5); flex-shrink: 0;
+    &:hover { background: var(--gray-20); }
+  }
+
+  // Caixa visivel do campo de digitacao (pedido do Rodrigo 11/11: parecia "nao ter onde digitar").
+  .campo-wrap {
+    flex: 1; display: flex; flex-direction: column; gap: 4px;
+    background: var(--senior-background); border: 1px solid var(--gray-40); border-radius: 8px; padding: 6px 10px;
+    &:focus-within { border-color: var(--senior-primary); box-shadow: var(--senior-focus-ring); }
+  }
+
+  .anexos-prev { display: flex; flex-wrap: wrap; gap: 6px; }
+  .anx {
+    font-size: 11px; background: color-mix(in srgb, var(--senior-primary) 16%, transparent); color: var(--senior-primary);
+    padding: 2px 8px; border-radius: 10px;
+    button { background: none; border: none; color: var(--senior-primary); cursor: pointer; font-size: 13px; }
+  }
+
+  textarea {
+    width: 100%; border: none; outline: none; resize: none; background: transparent;
+    font-family: inherit; font-size: 13.5px; color: var(--gray-100);
+    min-height: 44px; max-height: 140px; line-height: 1.5;
+    overflow-y: auto;
+    &::placeholder { color: var(--gray-60); }
+  }
+
+  .aviso-fonte { font-size: 11px; color: var(--red); }
+
+  .btn-enviar {
+    background: var(--senior-primary); color: var(--senior-on-primary); border: none; border-radius: 6px;
+    padding: 9px 20px; font-size: 13px; cursor: pointer; flex-shrink: 0;
+    &:hover:not(:disabled) { background: var(--senior-primary-hover); }
+    &:disabled { background: color-mix(in srgb, var(--senior-primary) 45%, transparent); cursor: not-allowed; }
+  }
+}
+
+// Codigo da requisicao (caseId) na bolha do agente — para o usuario reportar ao suporte.
+.bolha.agente {
+  .caso-tag {
+    margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--gray-30);
+    font-size: 11.5px; color: var(--gray-70); display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    code {
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+      background: var(--gray-20); color: var(--gray-100); padding: 2px 7px; border-radius: 5px; cursor: pointer;
+    }
+    .caso-copiar { color: var(--senior-primary); cursor: pointer; font-size: 11px; }
+    .caso-copiar:hover { text-decoration: underline; }
+  }
+  // Bolha de timeout/erro: leve destaque em vermelho.
+  &.falha {
+    border: 1px solid color-mix(in srgb, var(--red) 45%, transparent);
+    background: color-mix(in srgb, var(--red) 8%, var(--gray-0));
+    .caso-tag { border-top-color: color-mix(in srgb, var(--red) 45%, transparent); }
+  }
+}
+
+// Botao da etapa 2 (analisar codigo) na bolha do agente.
+.bolha.agente .etapa2 {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--gray-30);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  .btn-etapa2 {
+    background: var(--senior-primary); color: var(--senior-on-primary); border: none; border-radius: 6px;
+    padding: 8px 16px; font-size: 13px; cursor: pointer; font-weight: 600;
+    &:hover:not(:disabled) { background: var(--senior-primary-hover); }
+    &:disabled { opacity: .5; cursor: not-allowed; }
+  }
+  .etapa2-op { font-size: 11.5px; color: var(--gray-70); }
+}
+
+// Campos do Investigador (como no Kibana).
+.campos-log {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 10px 0;
+  .cl { display: flex; flex-direction: column; gap: 3px; min-width: 0; &.largo { grid-column: 1 / -1; } }
+  label { font-size: 12px; font-weight: 700; color: var(--gray-100); }
+  input, select {
+    font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 6px; width: 100%;
+    border: 1px solid var(--gray-40); background: var(--senior-surface); color: var(--gray-100);
+    &:focus { outline: none; border-color: var(--senior-primary); box-shadow: var(--senior-focus-ring); }
+  }
+}
+.campos-log .linha-intervalo {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px;
+}
+.campos-log .legenda { color: var(--gray-60); font-size: 12px; }
+
+// Campos obrigatorios (so variaveis de tema).
+.req { color: var(--red); font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.msg-campo { display: block; color: var(--red); font-size: 12px; }
+.campos-log input.invalido, .campos-log select.invalido { border-color: var(--red); }
+.alerta-obrig {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  border: 1px solid var(--red); color: var(--red);
+  border-radius: 6px; padding: 10px 14px; font-size: 13px; margin: 8px 0; overflow-wrap: anywhere;
+}
+@media (max-width: 640px) { .campos-log { grid-template-columns: 1fr; } .campos-log .linha-intervalo { grid-template-columns: 1fr; } }

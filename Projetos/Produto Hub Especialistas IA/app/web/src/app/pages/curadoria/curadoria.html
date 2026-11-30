@@ -1,0 +1,332 @@
+<a routerLink="/" class="voltar">← Voltar ao hub</a>
+
+<section class="titulo">
+  <h1>Curador Inteligente Sara</h1>
+  <p class="sub">
+    Analise respostas da Sara Copiloto utilizando tickets, documentacao oficial
+    e codigo-fonte.
+  </p>
+</section>
+
+<!-- ============================ FORMULARIO ============================ -->
+@if (estado() === 'form') {
+  <div class="card">
+    <h3 class="section-title">Upload</h3>
+
+    <div class="campo">
+      <label class="label-bold">Ticket original <span class="req">*</span></label>
+      <input type="file" accept=".txt,.md,.pdf,.png,.jpg,.jpeg" (change)="onTicketOriginal($event)" />
+      @if (ticketOriginal()) {
+        <span class="arquivo-ok">{{ ticketOriginal()!.name }}</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label class="label-bold">Ticket de curadoria <span class="req">*</span></label>
+      <input type="file" accept=".txt,.md,.pdf,.png,.jpg,.jpeg" (change)="onTicketCuradoria($event)" />
+      @if (ticketCuradoria()) {
+        <span class="arquivo-ok">{{ ticketCuradoria()!.name }}</span>
+      }
+    </div>
+
+    <span class="helper">
+      PDF exportado do Zendesk: o texto e os prints dos tickets são lidos juntos, e cada print fica
+      marcado no ponto da conversa em que aparece.
+    </span>
+
+    <app-imagens-caso [(imagens)]="imagens" [(enviar)]="enviarImagens" />
+
+    <div class="campo">
+      <label class="label-bold" for="curadoria-anexos">Outros documentos (opcional)</label>
+      <input id="curadoria-anexos" type="file" multiple accept=".txt,.md,.pdf" (change)="onAnexos($event)" />
+      @if (anexos().length) {
+        <span class="arquivo-ok">{{ anexos().length }} arquivo(s) selecionado(s)</span>
+      }
+      <span class="helper">TXT, MD ou PDF (máx. 10 MB por arquivo). O conteúdo e os prints são enviados ao agente.</span>
+    </div>
+
+    <div class="campo">
+      <label class="label-bold">Numero do caso (opcional)</label>
+      <input type="text" class="txt" placeholder="Ex.: 1422504" [ngModel]="caseId()" (ngModelChange)="caseId.set($event)" />
+    </div>
+
+    <div class="campo">
+      <label class="label-bold">Observacoes (opcional)</label>
+      <textarea class="txt" rows="3" [ngModel]="observacoes()" (ngModelChange)="observacoes.set($event)"></textarea>
+    </div>
+
+    <div class="campo">
+      <label class="label-bold" for="cur-pontos">Pontos que o parecer precisa cobrir (opcional)</label>
+      <textarea id="cur-pontos" class="txt" rows="2" maxlength="2000" [ngModel]="pontos()" (ngModelChange)="pontos.set($event)"
+                placeholder="ex.: a Sara citou o artigo certo? faltou o passo de liberar a folha?"></textarea>
+      <span class="helper">Direciona a análise. Textos exatos da tela ou do erro entre aspas também são procurados no código.</span>
+    </div>
+
+    <h3 class="section-title" style="margin-top: 32px;">Configuracoes</h3>
+    <div class="configs">
+      <label class="chk">
+        <input type="checkbox" [checked]="config().permitirDocumentacao" (change)="toggleConfig('permitirDocumentacao')" />
+        Consultar documentação
+      </label>
+      <label class="chk">
+        <input type="checkbox" [checked]="config().permitirBaseConhecimento" (change)="toggleConfig('permitirBaseConhecimento')" />
+        Consultar base de conhecimento
+      </label>
+      <label class="chk">
+        <input type="checkbox" [checked]="config().permitirLogs" (change)="toggleConfig('permitirLogs')" />
+        Consultar logs
+      </label>
+      <label class="chk">
+        <input type="checkbox" [checked]="config().permitirCodigo" (change)="toggleConfig('permitirCodigo')" />
+        Consultar código-fonte
+      </label>
+      <label class="chk">
+        <input type="checkbox" [checked]="config().permitirDeParaCodigoDoc" (change)="toggleConfig('permitirDeParaCodigoDoc')" />
+        Validar código × documentação (de-para)
+      </label>
+    </div>
+    <span class="helper">
+      O de-para inclui automaticamente a consulta de código e de documentação. A base de
+      conhecimento usa só a pasta local de artigos e páginas públicas (sem acesso ao Zendesk).
+    </span>
+
+    <h3 class="section-title" style="margin-top: 32px;">Resultado esperado</h3>
+    <div class="radios">
+      <label class="rad">
+        <input type="radio" name="resultado" [checked]="config().resultado === 'parecer'" (change)="setResultado('parecer')" />
+        Apenas parecer
+      </label>
+      <label class="rad">
+        <input type="radio" name="resultado" [checked]="config().resultado === 'parecer_kcs'" (change)="setResultado('parecer_kcs')" />
+        Parecer + proposta de KCS
+      </label>
+    </div>
+
+    @if (erro()) {
+      <div class="erro-box">{{ erro() }}</div>
+    }
+
+    <div class="acoes">
+      <button class="btn btn-primary" [disabled]="!podeAnalisar()" (click)="analisar()">
+        Analisar curadoria
+      </button>
+      @if (!podeAnalisar()) {
+        <span class="helper">Envie o ticket original e o ticket de curadoria para habilitar.</span>
+      }
+    </div>
+  </div>
+}
+
+<!-- ============================ PROCESSANDO ============================ -->
+@if (estado() === 'processando') {
+  <div class="card processando">
+    <div class="spinner"></div>
+    <div>
+      <strong>Analisando curadoria...</strong>
+      <p class="helper">O especialista esta comparando o problema, a consulta e as referencias.</p>
+      @if (caseIdAtual()) {
+        <p class="helper">Identificador da chamada: <code>{{ caseIdAtual() }}</code> — use este ID para consultar o log.</p>
+      }
+    </div>
+  </div>
+}
+
+<!-- ============================ AGUARDANDO AGENTE (modo fila) ============================ -->
+@if (estado() === 'aguardando') {
+  <div class="card processando">
+    <div class="spinner"></div>
+    <div>
+      <strong>Aguardando o agente processar...</strong>
+      <p class="helper">
+        Os tickets foram enviados para o agente Sara curadoria (caso
+        <code>{{ caseIdAtual() }}</code>). Assim que o agente concluir a analise
+        no Kiro, o parecer aparece aqui automaticamente.
+      </p>
+      <button class="btn btn-tertiary mini" (click)="cancelarAguardo()">Cancelar</button>
+    </div>
+  </div>
+}
+
+<!-- ============================ RESULTADO ============================ -->
+@if (estado() === 'resultado' && parecer(); as p) {
+  @if (p.origem.adaptador === 'replay') {
+    <div class="aviso-replay card">
+      <strong>⚠ Modo demonstracao (replay)</strong>
+      <p>
+        Este parecer e um exemplo pre-gravado e <strong>nao reflete o conteudo dos
+        tickets enviados</strong>. A analise real do texto sera feita quando a
+        integracao com um modelo (LLM) for ativada. Ver <code>docs/externalizacao.md</code>.
+      </p>
+    </div>
+  }
+  <div class="resultado-topo card">
+    <div class="chips">
+      <span class="chip chip-id">Caso: {{ p.caseId }}</span>
+      <span class="chip chip-classe">{{ p.classificacao }}</span>
+      <span class="chip">Confianca: {{ p.confianca }}</span>
+      <span class="chip">KCS: {{ p.necessidadeKcs }}</span>
+      <span class="chip chip-origem">Origem: {{ p.origem.adaptador }}</span>
+    </div>
+    <div class="export">
+      <button class="btn btn-tertiary" (click)="copiarParecer()">Copiar parecer</button>
+      <button class="btn btn-tertiary" (click)="baixarMarkdown()">Baixar Markdown</button>
+      <button class="btn btn-tertiary" (click)="baixarJson()">Baixar JSON</button>
+      <button class="btn btn-secondary" (click)="novaAnalise()">Nova analise</button>
+    </div>
+    <p class="origem-nota helper">{{ p.origem.observacao }}</p>
+
+    <div class="feedback">
+      @if (feedbackEnviado() === null) {
+        <span class="feedback-label">Este parecer foi util?</span>
+        <button class="btn btn-tertiary mini" (click)="darFeedback(true)">👍 Sim</button>
+        <button class="btn btn-tertiary mini" (click)="darFeedback(false)">👎 Nao</button>
+      } @else {
+        <span class="feedback-ok">Obrigado pelo feedback! ({{ feedbackEnviado() ? 'util' : 'nao util' }})</span>
+      }
+    </div>
+  </div>
+
+  <!-- Cartoes recolhiveis -->
+  @for (bloco of [
+    { chave: 'resumoExecutivo', titulo: 'Resumo executivo', texto: p.secoes.resumoExecutivo },
+    { chave: 'comparacaoProblemaConsulta', titulo: 'Comparacao problema x consulta', texto: p.secoes.comparacaoProblemaConsulta },
+    { chave: 'causaProvavel', titulo: 'Causa provavel', texto: p.secoes.causaProvavel },
+    { chave: 'acaoRecomendada', titulo: 'Acao recomendada', texto: p.secoes.acaoRecomendada },
+    { chave: 'orientacaoAvaliador', titulo: 'Orientacao ao avaliador', texto: p.secoes.orientacaoAvaliador },
+    { chave: 'novaConsultaSugerida', titulo: 'Nova consulta sugerida', texto: p.secoes.novaConsultaSugerida },
+    { chave: 'proximaValidacao', titulo: 'Proxima validacao minima', texto: p.secoes.proximaValidacao },
+    { chave: 'conclusaoFinal', titulo: 'Conclusao final', texto: p.secoes.conclusaoFinal }
+  ]; track bloco.chave) {
+    <div class="bloco card">
+      <button class="bloco-head" (click)="toggleCartao(bloco.chave)">
+        <span>{{ bloco.titulo }}</span>
+        <span class="chevron">{{ abertos()[bloco.chave] ? '▲' : '▼' }}</span>
+      </button>
+      @if (abertos()[bloco.chave]) {
+        <div class="bloco-body">
+          <pre>{{ txt(bloco.texto) }}</pre>
+          @if (bloco.chave === 'orientacaoAvaliador') {
+            <button class="btn btn-tertiary mini" (click)="copiarOrientacao()">Copiar orientacao</button>
+          }
+          @if (bloco.chave === 'novaConsultaSugerida') {
+            <button class="btn btn-tertiary mini" (click)="copiarNovaConsulta()">Copiar consulta</button>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Referencias -->
+  <div class="bloco card">
+    <button class="bloco-head" (click)="toggleCartao('referencias')">
+      <span>Referencias analisadas ({{ p.secoes.referencias.length }})</span>
+      <span class="chevron">{{ abertos()['referencias'] ? '▲' : '▼' }}</span>
+    </button>
+    @if (abertos()['referencias']) {
+      <div class="bloco-body">
+        @for (r of p.secoes.referencias; track r.titulo) {
+          <div class="ref">
+            <strong>{{ r.titulo }}</strong>
+            <span class="ref-meta">{{ r.tipo }} · {{ r.aderencia }}</span>
+            @if (r.linkOuArquivo) {
+              <a [href]="r.linkOuArquivo" target="_blank" rel="noopener">{{ r.linkOuArquivo }}</a>
+            }
+            @if (r.observacao) { <p class="helper">{{ r.observacao }}</p> }
+          </div>
+        } @empty {
+          <p class="helper">Nenhuma referencia analisada.</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Analise da documentacao (so quando permitirDocumentacao foi marcado e o agente preencheu) -->
+  @if (p.secoes.analiseDocumentacao; as doc) {
+    <div class="bloco card">
+      <button class="bloco-head" (click)="toggleCartao('analiseDocumentacao')">
+        <span>Analise da documentacao</span>
+        <span class="chevron">{{ abertos()['analiseDocumentacao'] ? '▲' : '▼' }}</span>
+      </button>
+      @if (abertos()['analiseDocumentacao']) {
+        <div class="bloco-body">
+          <pre>{{ txt(doc.texto) }}</pre>
+          @for (d of doc.documentos; track d.titulo) {
+            <div class="ref">
+              <strong>{{ d.titulo }}</strong>
+              <span class="ref-meta">{{ d.tipo }} · {{ d.aderencia }}</span>
+              @if (d.linkOuArquivo) {
+                <a [href]="d.linkOuArquivo" target="_blank" rel="noopener">{{ d.linkOuArquivo }}</a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Analise do codigo (so quando 'Consultar codigo' foi marcado e o agente preencheu) -->
+  @if (p.secoes.analiseCodigo; as cod) {
+    <div class="bloco card">
+      <button class="bloco-head" (click)="toggleCartao('analiseCodigo')">
+        <span>
+          Análise do código
+          @if (cod.trechos.length) {
+            <span class="selo selo-sim">consultou {{ cod.trechos.length }} trecho(s)</span>
+          } @else {
+            <span class="selo selo-nao">sem trechos de código citados</span>
+          }
+        </span>
+        <span class="chevron">{{ abertos()['analiseCodigo'] ? '▲' : '▼' }}</span>
+      </button>
+      @if (abertos()['analiseCodigo']) {
+        <div class="bloco-body">
+          <pre>{{ txt(cod.texto) }}</pre>
+          @if (cod.trechos.length) {
+            <p class="label-bold" style="margin-top: 12px;">Trechos de código consultados:</p>
+          }
+          @for (t of cod.trechos; track t.caminho) {
+            <div class="ref">
+              <strong>{{ t.caminho }}{{ t.linha ? ':' + t.linha : '' }}</strong>
+              <p class="helper">{{ t.observacao }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- De-para codigo x documentacao (so quando a opcao foi marcada e o agente preencheu) -->
+  @if (p.secoes.deParaCodigoDocumentacao; as dp) {
+    <div class="bloco card">
+      <button class="bloco-head" (click)="toggleCartao('deParaCodigoDocumentacao')">
+        <span>De-para código × documentação</span>
+        <span class="chevron">{{ abertos()['deParaCodigoDocumentacao'] ? '▲' : '▼' }}</span>
+      </button>
+      @if (abertos()['deParaCodigoDocumentacao']) {
+        <div class="bloco-body">
+          <pre>{{ txt(dp.texto) }}</pre>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Proposta de KCS (so quando "Parecer + proposta de KCS" e o agente preencheu) -->
+  @if (p.secoes.propostaKcs; as kcs) {
+    <div class="bloco card">
+      <button class="bloco-head" (click)="toggleCartao('propostaKcs')">
+        <span>Proposta de KCS ({{ kcs.tipo }})</span>
+        <span class="chevron">{{ abertos()['propostaKcs'] ? '▲' : '▼' }}</span>
+      </button>
+      @if (abertos()['propostaKcs']) {
+        <div class="bloco-body">
+          @if (kcs.titulo) { <p><strong>Titulo:</strong> {{ kcs.titulo }}</p> }
+          <p><strong>Justificativa:</strong> {{ txt(kcs.justificativa) }}</p>
+          @if (kcs.rascunho) {
+            <p><strong>Rascunho:</strong></p>
+            <pre>{{ txt(kcs.rascunho) }}</pre>
+          }
+        </div>
+      }
+    </div>
+  }
+}

@@ -1,0 +1,12 @@
+<a routerLink="/" class="voltar">← Voltar ao hub</a>
+
+<div class="card em-breve-card">
+  <span class="fase-tag">{{ agente()?.fase || 'Em breve' }}</span>
+  <h1>{{ agente()?.nome || 'Especialista' }}</h1>
+  <p class="desc">{{ agente()?.descricao }}</p>
+  <div class="aviso">
+    Este especialista ainda nao esta disponivel no MVP. Ele entra no roadmap
+    em <strong>{{ agente()?.fase }}</strong>. A estrutura da plataforma ja esta
+    preparada para ativa-lo quando o agente correspondente for homologado.
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon do Hub: fundo no verde oficial (primaryColor500 #12A885) + simbolo da Senior em
+       branco, com os 2 tracos ORIGINAIS de senior-logo-branco.svg (so escala/posicao). -->
+  <rect width="64" height="64" rx="14" fill="#12A885"/>
+  <g fill="#FFFFFF" transform="translate(19.3 8) scale(0.359)">
+    <path d="M35.35,19.82l-17.37,17.37c-5.57,5.57-5.57,14.6,0,20.17l17.37,17.37c5.47,5.47,5.47,14.34,0,19.82l-26.92-26.92c-11.24-11.24-11.24-29.46,0-40.7L35.35,0c5.47,5.47,5.47,14.34,0,19.82Z"/>
+    <path d="M35.56,113.2l17.37-17.37c5.57-5.57,5.57-14.6,0-20.17l-17.37-17.37c-5.47-5.47-5.47-14.34,0-19.82l26.92,26.92c11.24,11.24,11.24,29.46,0,40.7l-26.92,26.92c-5.47-5.47-5.47-14.34,0-19.82Z"/>
+  </g>
+</svg>

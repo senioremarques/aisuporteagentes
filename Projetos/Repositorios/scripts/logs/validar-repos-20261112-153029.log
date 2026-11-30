@@ -1,0 +1,5 @@
+﻿2026-11-12 15:31:35 [INFO] Inicio. Entradas=2 DryRun=False Reindexar=False Modo=fast
+2026-11-12 15:32:44 [AVISO] snr-platform-authorization -> nao existe no GitHub. Parecidos (nao clonado): snr-platform
+2026-11-12 15:33:35 [AVISO] snr-hcm-sgu-sync -> nao existe no GitHub e sem parecidos.
+2026-11-12 15:33:46 [INFO] Vindos dos logs do Hub: snr-platform-authorization, snr-hcm-sgu-sync
+2026-11-12 15:33:52 [INFO] Fim. Clonados=0 Indexados=0 FalhasIndexacao=0 Resolvidos=0

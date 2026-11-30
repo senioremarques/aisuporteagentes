@@ -1,0 +1,22 @@
+{
+    "environments": {
+        "production_platform": {
+            "kibana_base": "https://kibana.platform.senior.com.br:8443",
+            "index_pattern": "logstash-*",
+            "description": "Logstash - Plataforma (Produção)",
+            "type": "logstash"
+        },
+        "production_legacy": {
+            "kibana_base": "https://hcm-kibana.senior.com.br:8443",
+            "index_pattern": "hcm-wildfly-*",
+            "description": "Kibana - Legado (Produção)",
+            "type": "legacy"
+        }
+    },
+    "default_environment": "production_platform",
+    "server_info": {
+        "name": "mcp-server-logs-kiro",
+        "version": "2.0.0",
+        "description": "MCP Server para Kiro IDE - Análise de logs Elasticsearch"
+    }
+}

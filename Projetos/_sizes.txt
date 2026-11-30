@@ -1,0 +1,4 @@
+    0,00 GB  .kiro
+    0,00 GB  mcp-codebase
+    0,00 GB  mcp-logs-kiro
+    0,39 GB  Produto Hub Especialistas IA

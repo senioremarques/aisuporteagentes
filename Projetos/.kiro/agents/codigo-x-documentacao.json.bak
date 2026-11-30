@@ -1,0 +1,46 @@
+{
+  "name": "codigo-x-documentacao",
+  "description": "De-para entre o comportamento do codigo-fonte (producao) e a documentacao oficial. Somente leitura.",
+  "prompt": "file://C:/Users/Evan.Marques/Desktop/Workspace/Projetos/Produto Hub Especialistas IA/Agentes/Codigo x Documentacao/codigo-x-documentacao.md",
+  "mcpServers": {
+    "codebase-memory-mcp": {
+      "command": "C:/Users/Evan.Marques/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe"
+    }
+  },
+  "tools": [
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/query_graph"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/query_graph"
+  ],
+  "toolsSettings": {
+    "read": {
+      "deniedPaths": [
+        ".env",
+        "**/.env",
+        "**/secrets/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.angular/**",
+        "**/target/**",
+        "**/coverage/**"
+      ]
+    }
+  }
+}

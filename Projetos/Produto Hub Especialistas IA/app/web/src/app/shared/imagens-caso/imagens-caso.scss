@@ -1,0 +1,106 @@
+.imagens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxsmall);
+  margin-bottom: var(--space-medium);
+}
+.titulo-campo {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gray-100);
+}
+.zona {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-small) var(--space-default);
+  border: 1px dashed var(--gray-40);
+  border-radius: var(--radius-medium);
+  background: var(--gray-5);
+}
+.zona input[type='file'] {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+}
+.dica {
+  font-size: 12px;
+  color: var(--gray-70);
+}
+kbd {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid var(--gray-40);
+  border-radius: var(--radius-medium);
+  background: var(--gray-0);
+}
+.ajuda {
+  font-size: 12px;
+  color: var(--gray-60);
+  line-height: 1.5;
+}
+.lista {
+  list-style: none;
+  margin: var(--space-xsmall) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xsmall);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-xsmall) var(--space-small);
+  background: var(--gray-0);
+  border: 1px solid var(--gray-20);
+  border-radius: var(--radius-medium);
+}
+.item img {
+  width: 64px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius-medium);
+  border: 1px solid var(--gray-20);
+}
+.nome {
+  flex: 1;
+  font-size: 13px;
+  color: var(--gray-100);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tam {
+  font-size: 12px;
+  color: var(--gray-60);
+}
+.remover {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--gray-70);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--radius-medium);
+}
+.remover:hover,
+.remover:focus-visible {
+  color: var(--red);
+  background: var(--gray-10);
+}
+.aviso {
+  font-size: 12px;
+  color: var(--orange);
+}
+.chk {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+  margin-top: var(--space-small);
+  font-size: 14px;
+  cursor: pointer;
+}

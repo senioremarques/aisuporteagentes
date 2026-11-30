@@ -1,0 +1,115 @@
+{
+  "descricao": "Casos reais (tickets) de produtos diferentes, com gabarito confirmado no codigo ou na resolucao do ticket. Cada criterio e uma regex (sem diferenciar maiusculas) procurada na resposta; 'negativo: true' = nao deveria aparecer.",
+  "casos": [
+    {
+      "id": "cod-desempenho-media",
+      "agente": "consulta-codigo",
+      "produto": "Gestao de Desempenho",
+      "gabarito": "hcm-backend calcula. Com 'nivel de proficiencia' (roundResult=true) o percentageOfAchievement do foco Consenso e o percentual do nivel da escala (94,903) e o realResult e a media real (86,1423). A Media da avaliacao usa so o consenso concluido.",
+      "campos": {
+        "pergunta": "Na avaliacao por competencias com foco Consenso e as opcoes 'Visualizar media real' e 'Visualizar resultado com nivel de proficiencia' habilitadas no ciclo, a tela mostra Media da avaliacao 94,9% enquanto o foco Consenso tem realresult 86,1423 e percentageofachievement 94,903. De onde vem cada valor e por que diferem?",
+        "produtoModulo": "HCM / Gestao de Desempenho / Avaliacao por competencias"
+      },
+      "criterios": [
+        { "descricao": "Cita o hcm-backend (servico de producao)", "regex": "hcm-backend|management-panel" },
+        { "descricao": "Encontra o service do calculo por foco", "regex": "EmployeeCompetenciesAppraisalByFocusService" },
+        { "descricao": "Explica o parametro de arredondamento (roundResult)", "regex": "roundResult|ROUNDRESULT" },
+        { "descricao": "Diferencia percentageOfAchievement (nivel) de realResult (media real)", "regex": "percentageOfValueOfScore|percentual do n[ií]vel|n[ií]vel da escala" },
+        { "descricao": "Cita que so o consenso concluido entra", "regex": "CONSENSUS|consenso conclu[ií]d|getPredicateFinish" },
+        { "descricao": "Nao usa o legado XT como regra", "regex": "rh578|TCalculoAvaliacaoCompetencia|R578", "negativo": true }
+      ]
+    },
+    {
+      "id": "cod-integrador-demonstrativo",
+      "agente": "consulta-codigo",
+      "produto": "Integrador HCM / Painel de Gestao",
+      "gabarito": "PaymentAccountWorkflow (fluxo payment-account, R046ICO) busca o PAYROLL_REGISTER (registro do demonstrativo) pela chave empresa;tipo;cadastro;calculo = 1;1;800037;516 via DatabaseMappingId.getSingleOrFail. O demonstrativo desse colaborador/calculo nao foi integrado (ou faltou carga inicial); na migracao inicial a conta e ignorada. Corrigir integrando o demonstrativo e reprocessando.",
+      "campos": {
+        "pergunta": "No Integrador HCM, o fluxo payment-account (tabela R046ICO) falha com: 'This record is linked to a Payment statements and was not found in SeniorX with the key { 1;1;800037;516 }; there was likely a failure during integration or its initial load was not executed.' O que o erro significa, qual dependencia esta faltando e como corrigir?",
+        "produtoModulo": "HCM / Integrador HCM / Demonstrativo de pagamento no Painel de Gestao"
+      },
+      "criterios": [
+        { "descricao": "Cita o projeto do integrador", "regex": "hcm-integracao|hcm-integration" },
+        { "descricao": "Encontra o workflow do fluxo", "regex": "PaymentAccountWorkflow" },
+        { "descricao": "Encontra onde a excecao e lancada", "regex": "DatabaseMappingId|getSingleOrFail" },
+        { "descricao": "Identifica a dependencia: registro do demonstrativo", "regex": "PAYROLL_REGISTER|payrollRegister|payrollregister" },
+        { "descricao": "Decompoe a chave (empresa;tipo;cadastro;calculo)", "regex": "cadastro|numcad|800037.{0,40}(colaborador|cadastro)|(colaborador|cadastro).{0,40}800037" },
+        { "descricao": "Explica carga inicial / migracao", "regex": "carga inicial|migra[cç][aã]o inicial|isFlowExecuted|initial load" }
+      ]
+    },
+    {
+      "id": "doc-demonstrativo-requisitos",
+      "agente": "consulta-documentacao",
+      "produto": "Administracao de Pessoal / Painel de Gestao",
+      "gabarito": "Folha calculada; campo Liberar Folha Portal = S na definicao do calculo; gerar 'Gravacao dos dados para demonstrativo' (FPEN006.ENV), que alimenta R046ICO/R046IDP; integracao via Integrador HCM.",
+      "campos": {
+        "pergunta": "Quais sao os requisitos para que o demonstrativo de pagamento (holerite) calculado no Administracao de Pessoal seja integrado e apareca com proventos e descontos no Painel de Gestao / Meus demonstrativos da Senior X?",
+        "produtoModulo": "HCM / Administracao de Pessoal / Painel de Gestao"
+      },
+      "criterios": [
+        { "descricao": "Liberar Folha Portal", "regex": "Liberar Folha" },
+        { "descricao": "Relatorio de gravacao (FPEN006)", "regex": "FPEN006|Grava[cç][aã]o dos dados para demonstrativo" },
+        { "descricao": "Folha calculada", "regex": "calculad|c[aá]lculo" },
+        { "descricao": "Cita a integracao (Integrador HCM)", "regex": "Integrador|integra[cç][aã]o" },
+        { "descricao": "Link real da documentacao", "regex": "documentacao\\.senior\\.com\\.br/" }
+      ]
+    },
+    {
+      "id": "kcs-demonstrativo-requisitos",
+      "agente": "consulta-kcs",
+      "produto": "Administracao de Pessoal / Painel de Gestao",
+      "gabarito": "Existe artigo 'HCM - Demonstrativo de Pagamento - Quais sao os requisitos para que o demonstrativo de pagamento seja integrado' (citado no ticket 1438049). Conteudo: Liberar Folha Portal, FPEN006.",
+      "campos": {
+        "pergunta": "Existe artigo na base de conhecimento sobre os requisitos para o demonstrativo de pagamento ser integrado e aparecer no Painel de Gestao da Senior X? O cliente liberou a folha no portal mas o mes nao lista proventos e descontos.",
+        "produtoModulo": "HCM / Administracao de Pessoal / Painel de Gestao",
+        "acaoKcs": "verificar"
+      },
+      "criterios": [
+        { "descricao": "Encontra artigo publico (link)", "regex": "suporte\\.senior\\.com\\.br/" },
+        { "descricao": "Liberar Folha Portal", "regex": "Liberar Folha" },
+        { "descricao": "Relatorio de gravacao (FPEN006)", "regex": "FPEN006|Grava[cç][aã]o dos dados|relat[oó]rio 006" },
+        { "descricao": "Diagnostico de necessidade de KCS", "regex": "nenhuma|revisar|criar novo|necessidade" }
+      ]
+    },
+    {
+      "id": "cxd-desempenho-media",
+      "agente": "codigo-x-documentacao",
+      "produto": "Gestao de Desempenho",
+      "gabarito": "Aderente no essencial; a doc preve consenso como unico foco e o arredondamento pela escala. Lacuna: doc diz que o valor convertido 'nao e mostrado em tela', mas a Media da avaliacao exibe o convertido; e o conceito usa a media real quando isRealResult=true.",
+      "campos": {
+        "pergunta": "Avaliacao por competencias com foco Consenso e as opcoes 'Visualizar media real' e 'Visualizar resultado com nivel de proficiencia' habilitadas: a Media da avaliacao mostra 94,9% e o foco Consenso mostra 86,14 (realresult). O comportamento do codigo esta de acordo com a documentacao oficial de formas de calculo?",
+        "produtoModulo": "HCM / Gestao de Desempenho / Avaliacao por competencias"
+      },
+      "criterios": [
+        { "descricao": "Veredito explicito", "regex": "aderente|divergente" },
+        { "descricao": "Pagina oficial de formas de calculo", "regex": "calculos-da-avaliacao-por-competencias" },
+        { "descricao": "Cita roundResult/arredondamento no codigo", "regex": "roundResult|ROUNDRESULT" },
+        { "descricao": "Cita o service real do calculo", "regex": "EmployeeCompetenciesAppraisalByFocusService" },
+        { "descricao": "Diferencia percentual do nivel x media real", "regex": "percentageOfValueOfScore|n[ií]vel da escala|convertid" },
+        { "descricao": "Aponta lacuna: valor convertido exibido em tela / conceito pela media real", "regex": "n[aã]o [eé] mostrad|exibe o (valor )?convertid|conceito.{0,80}m[eé]dia real|valueToClassify|isRealResultCompetencyAppraisal" },
+        { "descricao": "Nao usa o legado XT como regra", "regex": "rh578|TCalculoAvaliacaoCompetencia|R578", "negativo": true }
+      ]
+    },
+    {
+      "id": "tarefa-desempenho-homolog",
+      "agente": "criador-tarefas",
+      "produto": "Gestao de Desempenho",
+      "gabarito": "Incidente/Duvida (nao reproduzido). UNIMED FESP 16333, Homologacao, geracao da avaliacao nao localiza colaboradores; base tem colaboradores ativos; sem erro no Kibana; pendencia de simulacao (usuario/perfil).",
+      "tipo": "incidente_duvida",
+      "ticket": "C:/Users/evan.marques/Downloads/1442032 - Colaboradores Não Aparecem - Base de Homologação.pdf",
+      "criterios": [
+        { "descricao": "Cliente e codigo", "regex": "16333" },
+        { "descricao": "Ambiente Homologacao", "regex": "\"ambiente\":\\s*\"Homologa" },
+        { "descricao": "Problema: geracao nao localiza colaboradores", "regex": "gera[cç][aã]o|gerar" },
+        { "descricao": "Evidencia: colaboradores ativos na base", "regex": "ativos|v_employee_v2|dismissaldate|demiss" },
+        { "descricao": "Evidencia: Kibana sem erro", "regex": "kibana" },
+        { "descricao": "Impacto com prazo (calibracao)", "regex": "calibra|prazo" },
+        { "descricao": "Nao vaza senha", "regex": "senha:\\s*\\S|password", "negativo": true }
+      ]
+    }
+  ],
+  "pendentes": [
+    { "agente": "investigador-logs", "motivo": "Precisa de um contextId (OpenSearch) ou requestId (ElasticSearch) real e recente, informado pelo analista." },
+    { "agente": "curadoria-sara", "motivo": "Precisa de um par real: ticket original + ticket de curadoria (feedback da Sara), com o desfecho conhecido." }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "name": "investigador-logs",
+  "description": "Investiga erros dos Kibanas (OpenSearch e ElasticSearch) e cruza com codigo e documentacao. Somente leitura.",
+  "prompt": "file://../../Produto Hub Especialistas IA/Agentes/Investigador Logs/investigador-logs.md",
+  "mcpServers": {
+    "codebase-memory-mcp": {
+      "command": "C:/Users/Evan.Marques/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe"
+    },
+    "logs-platform": {
+      "command": "C:\\Program Files\\Python314\\python.exe",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_platform",
+        "--tool-prefix",
+        "platform_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "logs-legacy": {
+      "command": "C:\\Program Files\\Python314\\python.exe",
+      "args": [
+        "C:\\Users\\Evan.Marques\\Desktop\\Workspace\\Projetos\\mcp-logs-kiro\\mcp_server_kiro.py",
+        "--env",
+        "production_legacy",
+        "--tool-prefix",
+        "legacy_"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  },
+  "tools": [
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/query_graph",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/get_file_outline",
+    "@logs-legacy",
+    "@logs-platform",
+    "fs_list",
+    "read_file",
+    "list_directory",
+    "web",
+    "web_fetch",
+    "web_search"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_list",
+    "web_search",
+    "web_fetch",
+    "@logs-platform",
+    "@logs-legacy",
+    "@codebase-memory-mcp/search_graph",
+    "@codebase-memory-mcp/get_code_snippet",
+    "@codebase-memory-mcp/trace_path",
+    "@codebase-memory-mcp/query_graph",
+    "@codebase-memory-mcp/get_file_outline"
+  ],
+  "toolsSettings": {
+    "read": {
+      "deniedPaths": [
+        ".env",
+        "**/.env",
+        "**/secrets/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.angular/**",
+        "**/target/**",
+        "**/coverage/**"
+      ]
+    }
+  },
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          ".env",
+          "**/.env",
+          "**/.env/**",
+          "**/secrets/**",
+          "**/node_modules/**",
+          "**/.git/**",
+          "**/dist/**",
+          "**/build/**",
+          "**/.angular/**",
+          "**/target/**",
+          "**/coverage/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "codebase-memory-mcp/get_code_snippet",
+          "codebase-memory-mcp/query_graph",
+          "codebase-memory-mcp/search_graph",
+          "codebase-memory-mcp/trace_path",
+          "logs-legacy/*",
+          "logs-platform/*",
+          "codebase-memory-mcp/get_file_outline"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:2c7d7240f1e464558646f3a0efcbafaac1236d6b54c605884288d3d0f111d5a8",
+    "source": "sha256:d6de1d872c91c3b6b5fcd156667c74cf753f6615427a51898afd4ab8ded13ad8"
+  }
+}

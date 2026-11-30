@@ -1,0 +1,31 @@
+# =====================================================
+# .gitignore - raiz do repositório: Workspace/
+# =====================================================
+
+# --- 1. Repositórios clonados (já versionados no GitHub da empresa) ---
+# Ignora tudo em Repositorios, exceto a pasta scripts
+/Projetos/Repositorios/*
+!/Projetos/Repositorios/scripts/
+
+# --- 2. Credenciais ---
+# Cobre Projetos/Produto Hub Especialistas IA/app/api/.env
+.env
+
+# --- 3. Gerados / recriáveis ---
+node_modules/
+dist/
+.angular/
+__pycache__/
+/Projetos/Produto Hub Especialistas IA/app/api/tmp/
+
+# --- 4. Sistema e editor ---
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+# --- Logs reais do Kibana (podem ter dado de cliente) ---
+/Projetos/mcp-logs-kiro/logs_legacy.json
+
+# --- Configuracao local da IDE ---
+.idea/

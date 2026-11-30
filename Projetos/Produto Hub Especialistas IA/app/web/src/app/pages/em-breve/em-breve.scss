@@ -1,0 +1,33 @@
+.voltar {
+  display: inline-block;
+  margin-bottom: var(--space-default);
+  font-size: 14px;
+}
+
+.em-breve-card {
+  max-width: 640px;
+}
+
+.fase-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-70);
+  background: var(--gray-10);
+  padding: 3px 10px;
+  border-radius: var(--radius-medium);
+  margin-bottom: var(--space-small);
+}
+
+.desc {
+  color: var(--gray-70);
+}
+
+.aviso {
+  margin-top: var(--space-default);
+  padding: var(--space-default);
+  background: rgba(74, 143, 202, 0.08);
+  border-left: 3px solid var(--blue);
+  border-radius: var(--radius-medium);
+  color: var(--gray-90);
+}
