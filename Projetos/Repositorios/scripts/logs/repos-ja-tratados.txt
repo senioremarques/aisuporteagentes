@@ -1,3 +1,0 @@
-﻿snr-recruitment-backend
-snr-platform-authorization
-snr-hcm-sgu-sync

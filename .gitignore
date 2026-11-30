@@ -29,3 +29,6 @@ desktop.ini
 
 # --- Configuracao local da IDE ---
 .idea/
+
+# --- Logs de execucao dos scripts (gerados pelo Hub) ---
+/Projetos/Repositorios/scripts/logs/
