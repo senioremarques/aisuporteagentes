@@ -1,7 +1,0 @@
-{
-  "task_id": "task-criador-anexos-campos",
-  "task_description": "Criador de Tarefas: remover a secao 'Prints' do final da tela; anexos multiplos (docx/xlsx/csv/har/pdf/imagens/txt) em todos os agentes com extracao sem IA e truncamento; adicionar na tela os campos exigidos pelos templates Incidente/Erro, Servico e Documentacao.",
-  "status": "pending",
-  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
-  "blocked_reason": null
-}

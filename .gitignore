@@ -6,6 +6,8 @@
 # Ignora tudo em Repositorios, exceto a pasta scripts
 /Projetos/Repositorios/*
 !/Projetos/Repositorios/scripts/
+# Versiona o .ignore do ripgrep (controla o que o grep do Hub enxerga)
+!/Projetos/Repositorios/.ignore
 
 # --- 2. Credenciais ---
 # Cobre Projetos/Produto Hub Especialistas IA/app/api/.env
@@ -32,3 +34,10 @@ desktop.ini
 
 # --- Logs de execucao dos scripts (gerados pelo Hub) ---
 /Projetos/Repositorios/scripts/logs/
+/Projetos/Produto Hub Especialistas IA/scripts/*.log
+
+# --- Ruido: backups e saidas temporarias de build/diagnostico ---
+*.bak
+*.bak.*
+ngbuild.txt
+_sizes.txt

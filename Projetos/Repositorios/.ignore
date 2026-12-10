@@ -1,0 +1,46 @@
+# Libera as buscas do ripgrep em Repositorios, mesmo com o Git da raiz Workspace ignorando esta pasta.
+# Deve ficar ANTES das exclusoes abaixo (a ultima regra vence).
+!*
+
+# Lido pelo ripgrep (grep_search do kiro-cli) nas buscas dentro de Repositorios.
+# Exclui dependencias/artefatos para o grep nao varrer gigabytes e estourar o tempo.
+node_modules/
+dist/
+build/
+out/
+target/
+bin/
+obj/
+coverage/
+.angular/
+.gradle/
+.m2/
+.nx/
+.cache/
+__pycache__/
+.venv/
+venv/
+.git/
+.idea/
+.vscode/
+.vs/
+*.jar
+*.war
+*.class
+*.min.js
+*.map
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.zip
+*.gz
+*.tgz
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.exe
+*.dll
+# Mantem a exclusao que antes vinha de Projetos\.ignore
+*.lock
