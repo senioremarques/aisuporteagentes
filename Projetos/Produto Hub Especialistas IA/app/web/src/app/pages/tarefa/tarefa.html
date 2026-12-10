@@ -42,11 +42,7 @@
     @if (opcaoTipo(); as op) {
       <p class="obrigatorios">
         <strong>Obrigatórios para {{ op.nome }}:</strong> {{ op.obrigatorios.join(' · ') }}.
-        @if (temSimulacao()) {
-          Todos os campos são obrigatórios, exceto o arquivo .har.
-        } @else {
-          O agente procura cada um no ticket; o que não achar aparece em "O que falta".
-        }
+        Os campos marcados com * são obrigatórios. Os demais são opcionais: em branco, o agente procura no ticket e o que não achar aparece em "O que falta".
       </p>
       @if (alertaObrigatorios(); as alerta) {
         <div id="alerta-obrig" class="alerta-obrig" role="alert">{{ alerta }}</div>
@@ -88,6 +84,7 @@
           </div>
         }
       </div>
+      <app-anexos-caso [(arquivos)]="anexos" rotulo="Anexos adicionais (opcional): .har, planilha, Word, PDF, imagens" />
       <div class="campo">
         <label for="relato">@if (temSimulacao()) { Relato / contexto <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> } @else { Relato / contexto (opcional se anexar o ticket) }</label>
         <textarea id="relato" class="txt" rows="4" maxlength="5000" [class.invalido]="falta('relato')" [attr.aria-invalid]="falta('relato')"
@@ -97,54 +94,62 @@
         <small class="ajuda" aria-live="polite">{{ relato().length }}/5000 caracteres</small>
       </div>
 
-      <h3 class="section-title">3. Artefatos @if (!temSimulacao()) { (preencha o que já souber) }</h3>
-      <div class="grade">
-        @if (!ehServico()) {
-          <div class="campo">
-            <label for="amb">Ambiente @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
-            <select id="amb" class="txt" [class.invalido]="falta('ambiente')" [attr.aria-invalid]="falta('ambiente')"
-                    [ngModel]="ambiente()" (ngModelChange)="ambiente.set($event)">
-              @if (temSimulacao()) {
-                <option value="" disabled>Selecione</option>
-              } @else {
-                <option value="">(o agente busca no ticket)</option>
-              }
-              <option value="Produção">Produção</option>
-              <option value="Homologação">Homologação</option>
-            </select>
-            @if (falta('ambiente')) { <small class="msg-campo">Campo obrigatório.</small> }
-          </div>
-        }
-        <div class="campo">
-          <label for="ten">Tenant @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
-          <input id="ten" class="txt" maxlength="200" [class.invalido]="falta('tenant')" [attr.aria-invalid]="falta('tenant')"
-                 [ngModel]="tenant()" (ngModelChange)="tenant.set($event)" placeholder="ex.: acme.com.br" />
-          @if (falta('tenant')) { <small class="msg-campo">Campo obrigatório.</small> }
-        </div>
-        <div class="campo">
-          <label for="cli">Cliente @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
-          <input id="cli" class="txt" maxlength="200" [class.invalido]="falta('clienteNome')" [attr.aria-invalid]="falta('clienteNome')"
-                 [ngModel]="clienteNome()" (ngModelChange)="clienteNome.set($event)"
-                 placeholder="ex.: TAXCO SERVICOS CONTABEIS S S /37319/" aria-describedby="cli-ajuda" />
-          @if (falta('clienteNome')) { <small class="msg-campo">Campo obrigatório.</small> }
-          <small id="cli-ajuda" class="ajuda">Como vem no campo "Nome do Cliente" do Zendesk (nome e código juntos).</small>
-        </div>
-      </div>
-      <div class="campo">
-        <label for="ctx">Módulo (produto / módulo / tela) @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
-        <input id="ctx" class="txt" maxlength="200" [class.invalido]="falta('contexto')" [attr.aria-invalid]="falta('contexto')"
-               [ngModel]="contexto()" (ngModelChange)="contexto.set($event)"
-               placeholder="ex.: HCM / Gestão de Desempenho / Avaliação por competências" />
-        @if (falta('contexto')) { <small class="msg-campo">Campo obrigatório.</small> }
-      </div>
-      <div class="campo">
-        <label for="imp">{{ ehServico() ? 'Impacto ao cliente (operacional, legal, financeiro, negócio)' : 'Impacto no negócio' }} @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span> }</label>
-        <textarea id="imp" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('impacto')" [attr.aria-invalid]="falta('impacto')"
-                  [ngModel]="impacto()" (ngModelChange)="impacto.set($event)"
-                  [placeholder]="ehServico() ? 'O que acontece se a solicitação não for atendida? Operacional, legal, financeiro ou de negócio.' : 'Quantos usuários ou quais operações são afetadas? O trabalho está impedido?'"></textarea>
-        @if (falta('impacto')) { <small class="msg-campo">Campo obrigatório.</small> }
-      </div>
       @if (temSimulacao()) {
+        <!-- ============ INCIDENTE / ERRO: ordem dos titulos do template ============ -->
+        <h3 class="section-title">3. Identificação</h3>
+        <div class="grade">
+          <div class="campo">
+            <label for="ana">Analista técnico responsável (opcional)</label>
+            <input id="ana" class="txt" maxlength="200" [ngModel]="v('analistaResponsavel')" (ngModelChange)="set('analistaResponsavel', $event)" />
+          </div>
+          <div class="campo">
+            <label for="ctx">Módulo (produto / módulo / tela) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <input id="ctx" class="txt" maxlength="200" [class.invalido]="falta('contexto')" [attr.aria-invalid]="falta('contexto')"
+                   [ngModel]="contexto()" (ngModelChange)="contexto.set($event)"
+                   placeholder="ex.: HCM / Gestão de Desempenho / Avaliação por competências" />
+            @if (falta('contexto')) { <small class="msg-campo">Campo obrigatório.</small> }
+          </div>
+        </div>
+        <div class="campo">
+          <label for="res">Breve resumo do problema (opcional)</label>
+          <textarea id="res" class="txt" rows="2" maxlength="400" [ngModel]="v('resumo')" (ngModelChange)="set('resumo', $event)"
+                    placeholder="Uma ou duas frases. Se deixar vazio, o agente resume a partir do ticket."></textarea>
+        </div>
+
+        <h3 class="section-title">4. Artefatos</h3>
+        <div class="campo">
+          <label for="art">Artefato, rotina ou local <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+          <textarea id="art" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('artefato')" [attr.aria-invalid]="falta('artefato')"
+                    [ngModel]="v('artefato')" (ngModelChange)="set('artefato', $event)"
+                    placeholder="ex.: Tela Férias > Programação de férias; relatório X; serviço Y."></textarea>
+          @if (falta('artefato')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+        <div class="campo">
+          <label for="cham">Primitivas/chamadas envolvidas (opcional, uma por linha)</label>
+          <textarea id="cham" class="txt" rows="3" maxlength="6000" [ngModel]="v('chamadas')" (ngModelChange)="set('chamadas', $event)"
+                    aria-describedby="cham-ajuda"
+                    placeholder="POST /rest/hcm/vacation/actions/saveVacationSchedule -> 500"></textarea>
+          <small id="cham-ajuda" class="ajuda">Complementa o arquivo .har (até 25 chamadas no total).</small>
+        </div>
+
+        <h3 class="section-title">5. Impacto, severidade e contorno</h3>
+        <div class="campo">
+          <label for="imp">Impacto no negócio <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+          <textarea id="imp" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('impacto')" [attr.aria-invalid]="falta('impacto')"
+                    [ngModel]="impacto()" (ngModelChange)="impacto.set($event)"
+                    placeholder="Quantos usuários ou quais operações são afetadas? O trabalho está impedido?"></textarea>
+          @if (falta('impacto')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+        <div class="grade">
+          <div class="campo">
+            <label for="sev">Severidade selecionada (opcional)</label>
+            <input id="sev" class="txt" maxlength="200" [ngModel]="v('severidade')" (ngModelChange)="set('severidade', $event)" />
+          </div>
+          <div class="campo">
+            <label for="jsev">Justificativa da severidade (opcional)</label>
+            <input id="jsev" class="txt" maxlength="2000" [ngModel]="v('justificativaSeveridade')" (ngModelChange)="set('justificativaSeveridade', $event)" />
+          </div>
+        </div>
         <div class="campo">
           <label for="cto">Existe contorno temporário? (texto curto) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
           <textarea id="cto" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('contorno')" [attr.aria-invalid]="falta('contorno')"
@@ -152,51 +157,294 @@
                     placeholder="ex.: Não existe. / Sim: o cliente lança manualmente pela tela X."></textarea>
           @if (falta('contorno')) { <small class="msg-campo">Campo obrigatório.</small> }
         </div>
+
+        <h3 class="section-title">6. Detalhamento da situação no cliente</h3>
+        <div class="campo">
+          <label for="pas">Passo a passo no cliente (opcional, um passo por linha, até 20)</label>
+          <textarea id="pas" class="txt" rows="4" maxlength="6000" [ngModel]="v('passos')" (ngModelChange)="set('passos', $event)"
+                    placeholder="Acessar Férias > Programação de férias&#10;Informar 10 dias de abono&#10;Clicar em Salvar"></textarea>
+        </div>
+        <div class="campo">
+          <label for="msp">Motivo de não haver passo a passo (opcional)</label>
+          <input id="msp" class="txt" maxlength="2000" [ngModel]="v('motivoSemPassos')" (ngModelChange)="set('motivoSemPassos', $event)" />
+        </div>
+        <div class="grade">
+          <div class="campo">
+            <label for="resp">Resultado esperado (opcional)</label>
+            <textarea id="resp" class="txt" rows="3" maxlength="2000" [ngModel]="v('resultadoEsperado')" (ngModelChange)="set('resultadoEsperado', $event)"></textarea>
+          </div>
+          <div class="campo">
+            <label for="resb">Resultado obtido (opcional)</label>
+            <textarea id="resb" class="txt" rows="3" maxlength="2000" [ngModel]="v('resultadoObtido')" (ngModelChange)="set('resultadoObtido', $event)"></textarea>
+          </div>
+        </div>
+        <small class="ajuda">Os campos opcionais em branco são preenchidos pelo agente a partir do ticket; o que ele não achar aparece em "O que falta".</small>
+
+        <h3 class="section-title">7. Ambiente do cliente</h3>
+        <div class="grade">
+          <div class="campo">
+            <label for="amb">Ambiente <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <select id="amb" class="txt" [class.invalido]="falta('ambiente')" [attr.aria-invalid]="falta('ambiente')"
+                    [ngModel]="ambiente()" (ngModelChange)="ambiente.set($event)">
+              <option value="" disabled>Selecione</option>
+              <option value="Produção">Produção</option>
+              <option value="Homologação">Homologação</option>
+              <option value="Outro">Outro</option>
+            </select>
+            @if (ambiente() === 'Outro') {
+              <input id="ambo" class="txt" maxlength="200" aria-label="Qual é o outro ambiente?" [class.invalido]="falta('ambiente')"
+                     [ngModel]="ambienteOutro()" (ngModelChange)="ambienteOutro.set($event)" placeholder="Qual ambiente?" />
+            }
+            @if (falta('ambiente')) { <small class="msg-campo">Campo obrigatório.</small> }
+          </div>
+          <div class="campo">
+            <label for="ten">Tenant <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <input id="ten" class="txt" maxlength="200" [class.invalido]="falta('tenant')" [attr.aria-invalid]="falta('tenant')"
+                   [ngModel]="tenant()" (ngModelChange)="tenant.set($event)" placeholder="ex.: acme.com.br" />
+            @if (falta('tenant')) { <small class="msg-campo">Campo obrigatório.</small> }
+          </div>
+          <div class="campo">
+            <label for="cli">Cliente <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <input id="cli" class="txt" maxlength="200" [class.invalido]="falta('clienteNome')" [attr.aria-invalid]="falta('clienteNome')"
+                   [ngModel]="clienteNome()" (ngModelChange)="clienteNome.set($event)"
+                   placeholder="ex.: TAXCO SERVICOS CONTABEIS S S /37319/" aria-describedby="cli-ajuda" />
+            @if (falta('clienteNome')) { <small class="msg-campo">Campo obrigatório.</small> }
+            <small id="cli-ajuda" class="ajuda">Como vem no campo "Nome do Cliente" do Zendesk (nome e código juntos).</small>
+          </div>
+          <div class="campo">
+            <label for="nav">Navegador (opcional)</label>
+            <input id="nav" class="txt" maxlength="200" [ngModel]="v('navegador')" (ngModelChange)="set('navegador', $event)" placeholder="ex.: Chrome 130" />
+          </div>
+        </div>
+
+        <h3 class="section-title">8. Frequência e ações realizadas</h3>
+        <div class="grade">
+          <div class="campo">
+            <label for="freq">Frequência (opcional)</label>
+            <select id="freq" class="txt" [ngModel]="v('frequencia')" (ngModelChange)="set('frequencia', $event)">
+              <option value="">(o agente busca no ticket)</option>
+              <option value="Pontual">Pontual</option>
+              <option value="Aleatória/Intermitente">Aleatória/Intermitente</option>
+              <option value="Contínua">Contínua</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="desde">Desde quando ocorre (opcional)</label>
+            <input id="desde" class="txt" maxlength="200" [ngModel]="v('desdeQuando')" (ngModelChange)="set('desdeQuando', $event)" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="tent">O que já foi tentado no ambiente do cliente e qual foi o resultado (opcional)</label>
+          <textarea id="tent" class="txt" rows="3" maxlength="2000" [ngModel]="v('tentativas')" (ngModelChange)="set('tentativas', $event)"></textarea>
+        </div>
+
+        <h3 class="section-title">9. Logs e evidências</h3>
+        <small class="ajuda">Os anexos, prints e o .har da seção 2 entram como evidências automaticamente.</small>
+        <div class="grade">
+          <div class="campo">
+            <label for="dh">Data e horário aproximado da ocorrência (opcional)</label>
+            <input id="dh" class="txt" maxlength="200" [ngModel]="v('dataHora')" (ngModelChange)="set('dataHora', $event)" placeholder="ex.: 12/11/2026 por volta das 14h30" />
+          </div>
+          <div class="campo">
+            <label for="enao">Evidência não obtida e justificativa (opcional)</label>
+            <input id="enao" class="txt" maxlength="2000" [ngModel]="v('evidenciaNaoObtida')" (ngModelChange)="set('evidenciaNaoObtida', $event)" />
+          </div>
+        </div>
+
+        <h3 class="section-title">10. Integração (quando aplicável)</h3>
+        <div class="grade">
+          <div class="campo">
+            <label for="integ">Integração envolvida (opcional)</label>
+            <input id="integ" class="txt" maxlength="200" [ngModel]="v('integracao')" (ngModelChange)="set('integracao', $event)" />
+          </div>
+          <div class="campo">
+            <label for="cint">Comportamento esperado na integração (opcional)</label>
+            <input id="cint" class="txt" maxlength="2000" [ngModel]="v('comportamentoIntegracao')" (ngModelChange)="set('comportamentoIntegracao', $event)" />
+          </div>
+        </div>
+        <small class="ajuda">Em branco, a tarefa traz "Não se aplica.".</small>
+
+        <h3 class="section-title">11. Simulação interna e acesso à base <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></h3>
+        <div class="campo simulacao">
+          <span id="sim-real-rotulo" class="rotulo-grupo">Foi realizada simulação interna? <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></span>
+          <div class="opcoes" role="radiogroup" aria-labelledby="sim-real-rotulo">
+            <label><input type="radio" name="simreal" value="sim" [checked]="v('simulacaoRealizada') === 'sim'" (change)="set('simulacaoRealizada', 'sim')" /> Sim</label>
+            <label><input type="radio" name="simreal" value="nao" [checked]="v('simulacaoRealizada') === 'nao'" (change)="set('simulacaoRealizada', 'nao')" /> Não</label>
+          </div>
+          @if (falta('simulacaoRealizada')) { <small class="msg-campo">Campo obrigatório.</small> }
+
+          @if (v('simulacaoRealizada') === 'sim') {
+            <label for="sim">Simulação interna (descreva do seu jeito) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <small id="sim-ajuda" class="ajuda">
+              O agente separa em ambiente, passos, resultado, etapa em que parou, o que foi validado e o que falta testar.
+              Fica separada dos passos do cliente. Nunca informe senha.
+            </small>
+            <textarea id="sim" class="txt" rows="4" maxlength="5000" [class.invalido]="falta('simulacao')" [attr.aria-invalid]="falta('simulacao')"
+                      [ngModel]="simulacao()" (ngModelChange)="simulacao.set($event)"
+                      aria-describedby="sim-ajuda"
+                      placeholder="ex.: Simulei na base interna 9.1 com o usuário rh.teste: acessei Férias > Programação, informei 10 dias de abono e salvei. Deu o mesmo erro. Sem abono grava normal; falta testar com menos dias."></textarea>
+            @if (falta('simulacao')) { <small class="msg-campo">Campo obrigatório.</small> }
+            <label for="teni">Tenant interno da simulação <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório; informe o tenant ou o ambiente)</span></label>
+            <input id="teni" class="txt" maxlength="200" [class.invalido]="falta('tenantInterno')" [attr.aria-invalid]="falta('tenantInterno')"
+                   [ngModel]="tenantInterno()" (ngModelChange)="tenantInterno.set($event)"
+                   placeholder="ex.: teste.local" />
+            <label for="ambi">Ambiente interno utilizado</label>
+            <input id="ambi" class="txt" maxlength="200" [ngModel]="v('ambienteInterno')" (ngModelChange)="set('ambienteInterno', $event)"
+                   aria-describedby="ambi-ajuda" placeholder="ex.: Base interna 9.1" />
+            <small id="ambi-ajuda" class="ajuda">Informe ao menos o tenant ou o ambiente interno.</small>
+            @if (falta('tenantInterno')) { <small class="msg-campo">Campo obrigatório.</small> }
+          }
+          @if (v('simulacaoRealizada') === 'nao') {
+            <label for="mns">Se não foi possível simular: descreva os testes realizados e o motivo <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
+            <textarea id="mns" class="txt" rows="3" maxlength="2000" [class.invalido]="falta('motivoNaoSimulou')" [attr.aria-invalid]="falta('motivoNaoSimulou')"
+                      [ngModel]="v('motivoNaoSimulou')" (ngModelChange)="set('motivoNaoSimulou', $event)"></textarea>
+            @if (falta('motivoNaoSimulou')) { <small class="msg-campo">Campo obrigatório.</small> }
+          }
+        </div>
       }
 
-      @if (tipo() === 'documentacao') {
+      @if (ehServico()) {
+        <!-- ============ SERVICO (excecao) ============ -->
+        <h3 class="section-title">3. Identificação</h3>
+        <div class="grade">
+          <div class="campo">
+            <label for="ten">Tenant do cliente <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório informar o tenant ou o cliente)</span></label>
+            <input id="ten" class="txt" maxlength="200" [class.invalido]="falta('tenantOuCliente')" [attr.aria-invalid]="falta('tenantOuCliente')"
+                   [ngModel]="tenant()" (ngModelChange)="tenant.set($event)" placeholder="ex.: acme.com.br" />
+          </div>
+          <div class="campo">
+            <label for="cli">Nome do cliente <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório informar o tenant ou o cliente)</span></label>
+            <input id="cli" class="txt" maxlength="200" [class.invalido]="falta('tenantOuCliente')" [attr.aria-invalid]="falta('tenantOuCliente')"
+                   [ngModel]="clienteNome()" (ngModelChange)="clienteNome.set($event)"
+                   placeholder="ex.: TAXCO SERVICOS CONTABEIS S S /37319/" aria-describedby="cli-ajuda" />
+            <small id="cli-ajuda" class="ajuda">Como vem no campo "Nome do Cliente" do Zendesk (nome e código juntos).</small>
+          </div>
+        </div>
+        @if (falta('tenantOuCliente')) { <small class="msg-campo">Informe o tenant ou o cliente.</small> }
+        <div class="campo">
+          <label for="ctx">Módulo (produto / módulo / tela)</label>
+          <input id="ctx" class="txt" maxlength="200" [ngModel]="contexto()" (ngModelChange)="contexto.set($event)"
+                 placeholder="ex.: HCM / Gestão de Desempenho / Avaliação por competências" />
+        </div>
+
+        <h3 class="section-title">4. Origem do problema <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></h3>
+        <div class="campo">
+          <label for="orig">O que causou a necessidade deste serviço</label>
+          <textarea id="orig" class="txt" rows="3" maxlength="2000" [class.invalido]="falta('origemProblema')" [attr.aria-invalid]="falta('origemProblema')"
+                    [ngModel]="v('origemProblema')" (ngModelChange)="set('origemProblema', $event)"></textarea>
+          @if (falta('origemProblema')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+
+        <h3 class="section-title">5. Descrição do serviço solicitado <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></h3>
+        <div class="campo">
+          <label for="srv">O que precisa ser realizado</label>
+          <textarea id="srv" class="txt" rows="3" maxlength="2000" [class.invalido]="falta('servicoSolicitado')" [attr.aria-invalid]="falta('servicoSolicitado')"
+                    [ngModel]="v('servicoSolicitado')" (ngModelChange)="set('servicoSolicitado', $event)"></textarea>
+          @if (falta('servicoSolicitado')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+
+        <h3 class="section-title">6. Impacto ao cliente <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório preencher ao menos uma categoria)</span></h3>
+        <small class="ajuda">Informe o impacto caso a solicitação não seja atendida. Preencha ao menos uma categoria.</small>
+        <div class="grade">
+          <div class="campo">
+            <label for="ioper">Operacional</label>
+            <textarea id="ioper" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('impacto')" [ngModel]="v('impactoOperacional')" (ngModelChange)="set('impactoOperacional', $event)"></textarea>
+          </div>
+          <div class="campo">
+            <label for="ileg">Legal</label>
+            <textarea id="ileg" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('impacto')" [ngModel]="v('impactoLegal')" (ngModelChange)="set('impactoLegal', $event)"></textarea>
+          </div>
+          <div class="campo">
+            <label for="ifin">Financeiro</label>
+            <textarea id="ifin" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('impacto')" [ngModel]="v('impactoFinanceiro')" (ngModelChange)="set('impactoFinanceiro', $event)"></textarea>
+          </div>
+          <div class="campo">
+            <label for="ineg">Negócio</label>
+            <textarea id="ineg" class="txt" rows="2" maxlength="2000" [class.invalido]="falta('impacto')" [ngModel]="v('impactoNegocio')" (ngModelChange)="set('impactoNegocio', $event)"></textarea>
+          </div>
+        </div>
+        @if (falta('impacto')) { <small class="msg-campo">Preencha ao menos uma categoria de impacto.</small> }
+        <small class="ajuda">As evidências são os anexos, prints e o .har da seção 2.</small>
+      }
+
+      @if (ehDocumentacao()) {
+        <!-- ============ DOCUMENTACAO ============ -->
+        <h3 class="section-title">3. Artefatos <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></h3>
+        <div class="campo">
+          <label for="art">Artefatos que precisam ser ajustados e o local no sistema</label>
+          <textarea id="art" class="txt" rows="3" maxlength="2000" [class.invalido]="falta('artefato')" [attr.aria-invalid]="falta('artefato')"
+                    [ngModel]="v('artefato')" (ngModelChange)="set('artefato', $event)"
+                    placeholder="ex.: Ajuda de tela: Benefícios - Descontos."></textarea>
+          @if (falta('artefato')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
         <div class="campo">
           <label for="pag">Página da documentação (se houver)</label>
           <input id="pag" class="txt" maxlength="500" [ngModel]="paginaDocumentacao()" (ngModelChange)="paginaDocumentacao.set($event)"
                  placeholder="https://documentacao.senior.com.br/..." />
         </div>
-      }
 
-      @if (temSimulacao()) {
-        <div class="campo simulacao">
-          <label for="sim">Simulação interna (descreva do seu jeito) <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
-          <small id="sim-ajuda" class="ajuda">
-            O agente separa em ambiente, passos, resultado, etapa em que parou, o que foi validado e o que falta testar.
-            Fica separada dos passos do cliente. Nunca informe senha.
-          </small>
-          <textarea id="sim" class="txt" rows="4" maxlength="5000" [class.invalido]="falta('simulacao')" [attr.aria-invalid]="falta('simulacao')"
-                    [ngModel]="simulacao()" (ngModelChange)="simulacao.set($event)"
-                    aria-describedby="sim-ajuda"
-                    placeholder="ex.: Simulei na base interna 9.1 com o usuário rh.teste: acessei Férias > Programação, informei 10 dias de abono e salvei. Deu o mesmo erro. Sem abono grava normal; falta testar com menos dias."></textarea>
-          @if (falta('simulacao')) { <small class="msg-campo">Campo obrigatório.</small> }
-          <label for="teni">Tenant interno da simulação <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></label>
-          <input id="teni" class="txt" maxlength="200" [class.invalido]="falta('tenantInterno')" [attr.aria-invalid]="falta('tenantInterno')"
-                 [ngModel]="tenantInterno()" (ngModelChange)="tenantInterno.set($event)"
-                 placeholder="ex.: teste.local" />
-          @if (falta('tenantInterno')) { <small class="msg-campo">Campo obrigatório.</small> }
+        <h3 class="section-title">4. Descrição do problema da documentação <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></h3>
+        <div class="campo">
+          <label for="desc">O que está errado ou faltando na documentação</label>
+          <textarea id="desc" class="txt" rows="3" maxlength="2000" [class.invalido]="falta('resultadoObtido')" [attr.aria-invalid]="falta('resultadoObtido')"
+                    [ngModel]="v('resultadoObtido')" (ngModelChange)="set('resultadoObtido', $event)"></textarea>
+          @if (falta('resultadoObtido')) { <small class="msg-campo">Campo obrigatório.</small> }
+        </div>
+        <div class="campo">
+          <label for="novad">Nova documentação ou melhoria (opcional)</label>
+          <textarea id="novad" class="txt" rows="3" maxlength="2000" [ngModel]="v('novaDocumentacao')" (ngModelChange)="set('novaDocumentacao', $event)"></textarea>
+        </div>
+        <div class="campo">
+          <label for="solu">Solução: conteúdo correto (opcional)</label>
+          <textarea id="solu" class="txt" rows="3" maxlength="2000" [ngModel]="v('solucao')" (ngModelChange)="set('solucao', $event)"></textarea>
+        </div>
+        <div class="campo">
+          <label for="orgm">Origem: número da tarefa (opcional)</label>
+          <input id="orgm" class="txt" maxlength="200" [ngModel]="v('origem')" (ngModelChange)="set('origem', $event)" />
+        </div>
+
+        <h3 class="section-title">5. Contexto (opcional)</h3>
+        <div class="grade">
+          <div class="campo">
+            <label for="amb">Ambiente</label>
+            <select id="amb" class="txt" [ngModel]="ambiente()" (ngModelChange)="ambiente.set($event)">
+              <option value="">(o agente busca no ticket)</option>
+              <option value="Produção">Produção</option>
+              <option value="Homologação">Homologação</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="ten">Tenant</label>
+            <input id="ten" class="txt" maxlength="200" [ngModel]="tenant()" (ngModelChange)="tenant.set($event)" placeholder="ex.: acme.com.br" />
+          </div>
+          <div class="campo">
+            <label for="cli">Cliente</label>
+            <input id="cli" class="txt" maxlength="200" [ngModel]="clienteNome()" (ngModelChange)="clienteNome.set($event)"
+                   placeholder="ex.: TAXCO SERVICOS CONTABEIS S S /37319/" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="ctx">Módulo (produto / módulo / tela)</label>
+          <input id="ctx" class="txt" maxlength="200" [ngModel]="contexto()" (ngModelChange)="contexto.set($event)"
+                 placeholder="ex.: HCM / Gestão de Desempenho / Avaliação por competências" />
+        </div>
+        <div class="campo">
+          <label for="imp">Impacto no negócio</label>
+          <textarea id="imp" class="txt" rows="2" maxlength="2000" [ngModel]="impacto()" (ngModelChange)="impacto.set($event)"></textarea>
         </div>
       }
 
-<h3 class="section-title">4. Prints @if (temSimulacao()) { <span class="req" aria-hidden="true">*</span><span class="sr-only"> (obrigatório, ao menos 1)</span> }</h3>
-      <app-imagens-caso [(imagens)]="imagens" [(enviar)]="enviarImagens" />
-      @if (falta('imagens')) { <small class="msg-campo">Campo obrigatório: anexe ao menos 1 print.</small> }
-
-      <div class="acoes">
+<div class="acoes">
         <button class="btn btn-primary" [disabled]="!podeGerar()" (click)="gerar()">
           {{ rascunho() ? 'Gerar de novo' : 'Gerar rascunho' }}
         </button>
         @if (rascunho()) {
           <button class="btn btn-tertiary" (click)="estado.set('rascunho')">Voltar ao rascunho</button>
         }
-        @if (temSimulacao()) {
-          <span class="ajuda">Preencha todos os campos obrigatórios (exceto o .har).</span>
+        @if (temSimulacao() || ehServico() || ehDocumentacao()) {
+          <span class="ajuda">Preencha os campos marcados com *.</span>
         } @else if (!podeGerar()) {
-          <span class="ajuda">Anexe o ticket, escreva o relato, envie prints ou o arquivo .har.</span>
+          <span class="ajuda">Anexe o ticket, escreva o relato, envie anexos ou o arquivo .har.</span>
         }
       </div>
     }
@@ -217,7 +465,7 @@
         <p class="sub">{{ fila()!.rodando }} de {{ fila()!.vagas }} vagas em uso. O rascunho começa sozinho quando abrir uma vaga — não precisa reenviar.</p>
       } @else {
         <strong>Montando o rascunho...</strong>
-        <p class="sub">Lendo o ticket, os prints e o .har. Leva cerca de 1 a 2 minutos.</p>
+        <p class="sub">Lendo o ticket e os anexos. Leva cerca de 1 a 2 minutos.</p>
       }
     </div>
   </div>

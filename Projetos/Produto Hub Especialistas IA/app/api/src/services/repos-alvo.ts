@@ -167,11 +167,17 @@ export function montarReposAlvo(textoCaso: string, forcar: string[] = []): Resul
     ...naoClonados.map(
       (n) => `- ${n} (NAO CLONADO no workspace: o codigo deste servico nao esta aqui; escreva no fim "REPO_NAO_ENCONTRADO: ${n}")`,
     ),
-    ...gruposCitados.map(
-      (g) =>
-        `- Pasta citada no caso "${g}" (project=${project({ grupo: g, nome: '', indexado: true })}<repo>): ` +
-        catalogo.filter((r) => r.grupo === g).map((r) => r.nome).join(', '),
-    ),
+    // nomeProjeto() tira o "-" final do prefixo: sem o "-" explicito o modelo montava
+    // "...Painel-de-gestaosnr-hcm-backend" (project inexistente; 15-56 s por busca, casos
+    // 24064047, 7cae72cd, 2b86af63). Por isso o separador e um exemplo pronto.
+    ...gruposCitados.map((g) => {
+      const doGrupo = catalogo.filter((r) => r.grupo === g);
+      const ex = doGrupo[0] ? `, ex.: project=${project(doGrupo[0])}` : '';
+      return (
+        `- Pasta citada no caso "${g}" (project=${project({ grupo: g, nome: '', indexado: true })}-<repo>${ex}): ` +
+        doGrupo.map((r) => r.nome).join(', ')
+      );
+    }),
     ...(escopo ? ['', 'Trecho do escopo do produto (ja lido pelo Hub):', escopo.trecho] : []),
   ].join('\n');
   return { secao, repos: escolhidos.map((r) => r.nome), escopo: escopo ? 'sim' : undefined };

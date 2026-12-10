@@ -46,7 +46,6 @@ input[type='file'].invalido {
   overflow-wrap: anywhere;
 }
 
-/* ---------- tipo ---------- */
 .tipos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -98,7 +97,6 @@ input[type='file'].invalido {
   color: var(--gray-90);
 }
 
-/* ---------- orientacao de evidencias (F12, .har, Kibana) ---------- */
 .dica-evidencias {
   margin: 0 0 var(--space-medium);
   padding: var(--space-small) var(--space-default);
@@ -116,7 +114,6 @@ input[type='file'].invalido {
   margin-bottom: var(--space-xxsmall);
 }
 
-/* ---------- formulario ---------- */
 .grade {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -134,7 +131,8 @@ input[type='file'].invalido {
   font-size: 14px;
   color: var(--gray-100);
 }
-/* toggle Incidente x Erro: reaproveita .tipo, so mais estreito */
+.opcoes { display: flex; gap: var(--space-xmedium); }
+.opcoes label { display: inline-flex; gap: var(--space-xxsmall); cursor: pointer; }
 .subtipos {
   grid-template-columns: repeat(2, minmax(120px, 200px));
 }
@@ -195,7 +193,6 @@ input[type='file'] {
   color: var(--red);
 }
 
-/* ---------- processando ---------- */
 .processando {
   display: flex;
   align-items: center;
@@ -214,7 +211,6 @@ input[type='file'] {
   to { transform: rotate(360deg); }
 }
 
-/* ---------- topo do rascunho ---------- */
 .topo {
   display: flex;
   flex-direction: column;
@@ -260,7 +256,6 @@ input[type='file'] {
   color: #9a5a12;
 }
 
-/* Botao principal de copia: sempre liberado e bem visivel */
 .copiar-destaque {
   display: flex;
   flex-direction: column;
@@ -280,7 +275,6 @@ input[type='file'] {
   outline-offset: 2px;
 }
 
-/* "O que falta": aviso, nao bloqueio */
 .o-que-falta {
   padding: var(--space-small) var(--space-default);
   background: rgba(245, 200, 66, 0.12);
@@ -325,7 +319,6 @@ input[type='file'] {
   color: #b03030;
 }
 
-/* ---------- preview ---------- */
 .doc {
   background: var(--gray-0);
   border: 1px solid var(--gray-20);
@@ -345,7 +338,6 @@ input[type='file'] {
   margin: 0 0 var(--space-xsmall);
   padding-left: var(--space-medium);
 }
-/* Prints dentro do texto: tamanho original, so encolhem para caber (sem perder qualidade) */
 .doc ::ng-deep img {
   display: block;
   max-width: 100%;

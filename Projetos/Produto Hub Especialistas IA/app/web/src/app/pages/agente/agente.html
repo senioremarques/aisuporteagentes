@@ -77,7 +77,7 @@
         <label for="perg">Pergunta ou assunto <span class="req">*</span></label>
         <textarea id="perg" class="txt" rows="4" [ngModel]="pergunta()" (ngModelChange)="pergunta.set($event)"
                   placeholder="ex.: O que a rotina de fechamento do ciclo faz quando o colaborador foi transferido?"></textarea>
-        <small class="ajuda">Informe a pergunta, anexe o ticket ou envie prints (ao menos um).</small>
+        <small class="ajuda">Informe a pergunta, anexe o ticket ou envie anexos (ao menos um).</small>
       </div>
       <div class="campo">
         <label for="prod">Produto / módulo (se souber)</label>
@@ -163,7 +163,7 @@
     }
 
     <!-- Prints do caso (comum a todos) -->
-    <app-imagens-caso [(imagens)]="imagens" [(enviar)]="enviarImagens" />
+    <app-anexos-caso [(arquivos)]="anexos" [(enviar)]="enviarImagens" [permitirVisual]="true" />
 
     <!-- Dicas do analista (comum a todos) -->
     <div class="campo">

@@ -1,0 +1,30 @@
+﻿{
+    "id":  "FEAT-002",
+    "type":  "feat",
+    "description":  "Front: componente compartilhado app-anexos-caso (varios tipos, Ctrl+V de print, limites iguais ao back) usado em tarefa, agente, curadoria e chat; remocao da secao \u00274. Prints\u0027 do Criador de Tarefas (e do campo de prints obrigatorio no front e no back). Depende da FEAT-001. Independente da FEAT-003, mas FEAT-003 edita os mesmos arquivos da tela da tarefa, entao vem depois.",
+    "status":  "completed",
+    "steps":  [
+                  "Ler plan.md (PARTE 1 e PARTE 2, secao Front) e os arquivos: shared/imagens-caso/*, pages/{tarefa,agente,curadoria,chat}/*, core/hub-api.service.ts.",
+                  "Criar app/web/src/app/shared/anexos-caso/{anexos-caso.ts,.html,.scss}: model\u003cFile[]\u003e arquivos, input multiple com accept dos tipos (txt,md,csv,log,json,har,pdf,docx,xlsx,png,jpg,jpeg), lista com nome/tamanho/remover, previa de imagem, Ctrl+V de print (migrar de imagens-caso.ts, incluindo print-colado-N e revokeObjectURL), validacao de extensao/quantidade (10)/tamanho (10 MB; .har 40 MB) com aviso em portugues, input permitirVisual (checkbox \u0027Enviar imagens ao agente\u0027 + model enviar), reidratacao ao recriar o formulario (ngOnInit). Exportar funcao separarAnexos(files) -\u003e { imagens, outros, har }. Usar tokens de tema (var(--...)), nunca cores fixas.",
+                  "hub-api.service.ts: adicionar parametro anexos: File[] = [] em analisarAgente, enviarMensagemChat e gerarTarefa (append em \u0027anexos\u0027); curadoria continua com anexos/imagens.",
+                  "tarefa: remover a secao \u00274. Prints\u0027 (h3 + app-imagens-caso + mensagem falta(\u0027imagens\u0027)), os signals imagens/enviarImagens, \u0027imagens\u0027 de faltando/OBRIGATORIOS_INCIDENTE/podeGerar/gerar()/novaTarefa() e o import ImagensCaso; incluir app-anexos-caso (permitirVisual=false) na secao 2 como \u0027Anexos adicionais (opcional): .har, planilha, Word, PDF, imagens\u0027; usar separarAnexos para enviar imagens em \u0027imagens\u0027 e demais em \u0027anexos\u0027; atualizar textos de ajuda e a frase \u0027copie (texto e prints juntos)\u0027 se ainda fizer sentido. Manter o input dedicado do .har.",
+                  "Back (arquivos pequenos): remover \u0027imagens\u0027 de CAMPOS_OBRIGATORIOS_ENTRADA_INCIDENTE e de faltandoEntradaIncidente em app/api/src/domain/tarefa.ts e o argumento correspondente (nImagens) em /tarefa/gerar em routes.ts, mantendo a 400 \u0027Anexe o ticket, cole o relato, envie prints ou o arquivo .har.\u0027 quando nao ha nenhuma entrada.",
+                  "agente e curadoria: trocar app-imagens-caso pelo componente novo (permitirVisual=true) e enviar anexos/imagens separados; chat: ampliar accept do clipe, enviar o 1o PDF/doc de texto como ticket e os demais como anexos (corrige o descarte silencioso), manter ultimoEnvio/\u0027Tentar de novo\u0027 com File[].",
+                  "Remover shared/imagens-caso apenas se nenhuma tela o importar mais (buscar antes); senao manter. Rodar ng build."
+              ],
+    "acceptance_criteria":  [
+                                "npx ng build em app/web passa",
+                                "A tela do Criador de Tarefas nao tem mais a secao 4 Prints nem exige print; imagens avulsas continuam possiveis pelo campo de anexos e por Ctrl+V",
+                                "Todas as telas de agente (tarefa, agente, curadoria, chat) permitem varios anexos dos tipos listados",
+                                "Chat nao descarta mais anexos nao-imagem alem do primeiro; \u0027Tentar de novo\u0027 reenvia texto + todos os anexos",
+                                "npm run typecheck e npm run build em app/api continuam passando",
+                                "Sem emojis novos, sem cores fixas, textos em portugues com acentos"
+                            ],
+    "verification":  [
+                         "cd app/web \u0026\u0026 npx ng build",
+                         "cd app/api \u0026\u0026 npm run typecheck",
+                         "Revisao por leitura: buscar usos de \u0027imagens\u0027 no front da tarefa e confirmar que nada referencia o campo removido"
+                     ],
+    "blocked_reason":  null,
+    "findings":  "Implementado; ng build, typecheck e build do back OK (aviso de budget do chat.scss e anterior). Sem commit/deploy/IA. NOVO shared/anexos-caso (app-anexos-caso: model arquivos, permitirVisual, enviar, rotulo; Ctrl+V; limites 10 anexos/10 imagens, 10 MB, .har 40 MB; recusa .doc/.xls; exporta separarAnexos(files, separarHar) e ACCEPT_ANEXOS). hub-api.service: parametro anexos em analisarAgente, enviarMensagemChat, gerarTarefa. TAREFA: secao 4 Prints removida, signals imagens/enviarImagens removidos; anexos adicionais na secao 2 (permitirVisual=false, sem leitura visual); .har dos anexos vale se o campo dedicado estiver vazio. BACK: removido \u0027imagens\u0027 de CAMPOS_OBRIGATORIOS_ENTRADA_INCIDENTE/faltandoEntradaIncidente e do argumento em /tarefa/gerar (400 \u0027Anexe o ticket...\u0027 mantida). AGENTE e CURADORIA: usam o componente com permitirVisual=true (curadoria juntou \u0027Outros documentos\u0027 e imagens num so campo). CHAT: clipe aceita todos os tipos; 1o PDF/TXT/MD = ticket, demais em \u0027anexos\u0027 (nao descarta mais); \u0027Tentar de novo\u0027 inalterado (File[]). shared/imagens-caso removido (sem usos). Nao testado ao vivo (sem deploy). Obs.: checkbox de leitura visual sumiu do Criador de Tarefas (decisao C do plano); no chat nao ha Ctrl+V de print nem previa (so o clipe). Para FEAT-003: tarefa.ts/html ja sem \u0027imagens\u0027; seccao 3 em diante intacta."
+}

@@ -52,6 +52,8 @@ export const usaTemplateServico = (t: TipoTarefa): boolean => t === 'servico';
 /**
  * Campos de ENTRADA obrigatorios no Incidente/Erro (todos, exceto o arquivo .har).
  * Validados em codigo antes de OCR, fila e IA. Espelho no front: pages/tarefa/tarefa.ts.
+ * A simulacao interna e obrigatoria: "foi realizada?" sempre; se Sim, o texto da simulacao e o
+ * tenant/ambiente interno; se Nao, o motivo de nao ter simulado.
  */
 export const CAMPOS_OBRIGATORIOS_ENTRADA_INCIDENTE: { chave: string; rotulo: string }[] = [
   { chave: 'ticket', rotulo: 'Ticket do Zendesk (PDF)' },
@@ -60,44 +62,90 @@ export const CAMPOS_OBRIGATORIOS_ENTRADA_INCIDENTE: { chave: string; rotulo: str
   { chave: 'tenant', rotulo: 'Tenant' },
   { chave: 'clienteNome', rotulo: 'Cliente' },
   { chave: 'contexto', rotulo: 'Módulo' },
+  { chave: 'artefato', rotulo: 'Artefato, rotina ou local' },
   { chave: 'impacto', rotulo: 'Impacto no negócio' },
   { chave: 'contorno', rotulo: 'Contorno temporário' },
+  { chave: 'simulacaoRealizada', rotulo: 'Foi realizada simulação interna?' },
   { chave: 'simulacao', rotulo: 'Simulação interna' },
-  { chave: 'tenantInterno', rotulo: 'Tenant interno da simulação' },
-  { chave: 'imagens', rotulo: 'Prints (ao menos 1)' },
+  { chave: 'tenantInterno', rotulo: 'Tenant ou ambiente interno da simulação' },
+  { chave: 'motivoNaoSimulou', rotulo: 'Motivo de não ter simulado' },
 ];
 
 const semAcento = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-/** Devolve os campos obrigatorios de entrada que faltam no Incidente/Erro (.har nunca e exigido). */
+/**
+ * Devolve os campos obrigatorios de entrada que faltam no Incidente/Erro (.har nunca e exigido).
+ * Ambiente aceita Producao, Homologacao ou "Outro" com texto livre (qualquer texto nao vazio).
+ */
 export function faltandoEntradaIncidente(v: {
   ticket: boolean;
-  imagens: number;
   relato: string;
   ambiente: string;
   tenant: string;
   clienteNome: string;
   contexto: string;
+  artefato: string;
   impacto: string;
   contorno: string;
+  /** 'sim' | 'nao' | '' */
+  simulacaoRealizada: string;
   simulacao: string;
   tenantInterno: string;
+  ambienteInterno: string;
+  motivoNaoSimulou: string;
 }): { chave: string; rotulo: string }[] {
-  const amb = semAcento(v.ambiente);
+  const realizada = normalizarRealizada(v.simulacaoRealizada);
   const ok: Record<string, boolean> = {
     ticket: v.ticket,
     relato: !!v.relato.trim(),
-    ambiente: amb === 'producao' || amb === 'homologacao',
+    ambiente: !!semAcento(v.ambiente),
     tenant: !!v.tenant.trim(),
     clienteNome: !!v.clienteNome.trim(),
     contexto: !!v.contexto.trim(),
+    artefato: !!v.artefato.trim(),
     impacto: !!v.impacto.trim(),
     contorno: !!v.contorno.trim(),
-    simulacao: !!v.simulacao.trim(),
-    tenantInterno: !!v.tenantInterno.trim(),
-    imagens: v.imagens > 0,
+    simulacaoRealizada: !!realizada,
+    simulacao: realizada !== 'sim' || !!v.simulacao.trim(),
+    tenantInterno: realizada !== 'sim' || !!(v.tenantInterno.trim() || v.ambienteInterno.trim()),
+    motivoNaoSimulou: realizada !== 'nao' || !!v.motivoNaoSimulou.trim(),
   };
   return CAMPOS_OBRIGATORIOS_ENTRADA_INCIDENTE.filter((c) => !ok[c.chave]);
+}
+
+/** Servico (excecao): tenant ou cliente, origem, servico solicitado e ao menos um impacto. */
+export function faltandoEntradaServico(v: {
+  tenant: string;
+  clienteNome: string;
+  origemProblema: string;
+  servicoSolicitado: string;
+  impactoOperacional: string;
+  impactoLegal: string;
+  impactoFinanceiro: string;
+  impactoNegocio: string;
+  /** Impacto livre (clientes antigos); conta como impacto informado. */
+  impacto: string;
+}): { chave: string; rotulo: string }[] {
+  const out: { chave: string; rotulo: string }[] = [];
+  if (!v.tenant.trim() && !v.clienteNome.trim()) out.push({ chave: 'tenantOuCliente', rotulo: 'Tenant ou cliente' });
+  if (!v.origemProblema.trim()) out.push({ chave: 'origemProblema', rotulo: 'Origem do problema' });
+  if (!v.servicoSolicitado.trim()) out.push({ chave: 'servicoSolicitado', rotulo: 'Descrição do serviço solicitado' });
+  const impactos = [v.impactoOperacional, v.impactoLegal, v.impactoFinanceiro, v.impactoNegocio, v.impacto];
+  if (!impactos.some((i) => i.trim())) {
+    out.push({ chave: 'impacto', rotulo: 'Impacto ao cliente (ao menos uma categoria)' });
+  }
+  return out;
+}
+
+/** Documentacao: artefatos e descricao do problema da documentacao (guardada em resultadoObtido). */
+export function faltandoEntradaDocumentacao(v: {
+  artefato: string;
+  resultadoObtido: string;
+}): { chave: string; rotulo: string }[] {
+  const out: { chave: string; rotulo: string }[] = [];
+  if (!v.artefato.trim()) out.push({ chave: 'artefato', rotulo: 'Artefatos' });
+  if (!v.resultadoObtido.trim()) out.push({ chave: 'resultadoObtido', rotulo: 'Descrição do problema da documentação' });
+  return out;
 }
 
 /** Simulacao interna do analista (obrigatoria em Incidente/Erro/Servico). */

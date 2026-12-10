@@ -163,6 +163,12 @@
   &:disabled { opacity: .5; cursor: not-allowed; }
 }
 
+// "Continuar de onde parou" (retoma a sessao cortada por timeout): variante com contorno.
+.btn-continuar {
+  background: transparent; color: var(--senior-primary-text); border: 1px solid var(--senior-primary);
+  &:hover:not(:disabled) { background: color-mix(in srgb, var(--senior-primary) 12%, transparent); }
+}
+
 /* ----- Input ----- */
 .input-barra {
   display: flex; align-items: flex-end; gap: 10px;

@@ -4,14 +4,14 @@ import { RouterLink } from '@angular/router';
 import { HubApiService } from '../../core/hub-api.service';
 import { CuradoriaConfig, Parecer } from '../../core/models';
 import { copiarTexto } from '../../core/markdown';
-import { ImagensCaso } from '../../shared/imagens-caso/imagens-caso';
+import { AnexosCaso, separarAnexos } from '../../shared/anexos-caso/anexos-caso';
 
 // 'processando' = sincrono (replay/llm); 'aguardando' = fila (polling do agente)
 type Estado = 'form' | 'processando' | 'aguardando' | 'resultado';
 
 @Component({
   selector: 'app-curadoria',
-  imports: [FormsModule, RouterLink, ImagensCaso],
+  imports: [FormsModule, RouterLink, AnexosCaso],
   templateUrl: './curadoria.html',
   styleUrl: './curadoria.scss',
 })
@@ -27,9 +27,8 @@ export class Curadoria implements OnDestroy {
 
   ticketOriginal = signal<File | null>(null);
   ticketCuradoria = signal<File | null>(null);
+  /** Documentos e prints avulsos (selecionados ou colados) e envio visual ao agente. */
   anexos = signal<File[]>([]);
-  /** Prints avulsos (selecionados ou colados) e envio visual ao agente. */
-  imagens = signal<File[]>([]);
   enviarImagens = signal(false);
   caseId = signal('');
   observacoes = signal('');
@@ -75,10 +74,6 @@ export class Curadoria implements OnDestroy {
   onTicketCuradoria(e: Event): void {
     this.ticketCuradoria.set(this.primeiroArquivo(e));
   }
-  onAnexos(e: Event): void {
-    const input = e.target as HTMLInputElement;
-    this.anexos.set(input.files ? Array.from(input.files) : []);
-  }
 
   toggleConfig(chave: keyof CuradoriaConfig): void {
     const atual = this.config();
@@ -105,14 +100,15 @@ export class Curadoria implements OnDestroy {
     const id = this.caseId().trim() || this.gerarId();
     this.caseIdAtual.set(id);
     this.estado.set('processando');
+    const sep = separarAnexos(this.anexos());
 
     this.api
       .analisarCuradoria({
         caseId: id,
         ticketOriginal: this.ticketOriginal()!,
         ticketCuradoria: this.ticketCuradoria()!,
-        anexos: this.anexos(),
-        imagens: this.imagens(),
+        anexos: sep.outros,
+        imagens: sep.imagens,
         enviarImagens: this.enviarImagens(),
         observacoes: this.observacoes().trim() || undefined,
         pontos: this.pontos().trim() || undefined,

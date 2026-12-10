@@ -74,6 +74,11 @@ export interface AgenteResultado {
    * resumeId para continuar a conversa (chat). Undefined se o CLI nao reportar.
    */
   sessionId?: string;
+  /**
+   * true = o tempo limite acabou e o texto e a resposta PARCIAL ja escrita (o aviso vem anexado
+   * ao texto). So ocorre nos agentes de texto.
+   */
+  parcial?: boolean;
 }
 
 /** Nomes possiveis de adaptador. */

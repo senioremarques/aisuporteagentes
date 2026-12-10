@@ -5,8 +5,8 @@ ações que **só leem ou buscam**, sem liberar ações que alteram o sistema.
 
 ## 1. Por que existia a caixa mesmo com o guardrail
 
-- O **guardrail** (`.kiro\steering\transparencia-acoes.md`, seção 8) controla o comportamento da LLM: ela não
-  anuncia nem pergunta antes de ler/buscar.
+- (Histórico) Havia um guardrail `transparencia-acoes.md` que fazia a LLM anunciar cada ação. Foi **removido em
+  01/12/2026** porque gastava créditos à toa. A aprovação continua sendo feita pela camada de permissões do Kiro.
 - A **caixa de aprovação** é do próprio Kiro (camada de permissões da ferramenta). O guardrail não a desliga.
   Sem regra, o Kiro libera sozinho apenas leitura de arquivos do workspace e alguns comandos git; comando
   PowerShell, web_search/web_fetch e leituras fora do workspace pedem aprovação.

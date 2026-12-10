@@ -29,17 +29,18 @@
       {
         "capability": "fs_read",
         "match": [
-          ".env",
-          "**/.env",
-          "**/.env/**",
-          "**/secrets/**",
-          "**/node_modules/**",
-          "**/.git/**",
-          "**/dist/**",
-          "**/build/**",
-          "**/.angular/**",
-          "**/target/**",
-          "**/coverage/**"
+          "./.env",
+          "./.env/**",
+          "./**/.env",
+          "./**/.env/**",
+          "./**/secrets/**",
+          "./**/node_modules/**",
+          "./**/.git/**",
+          "./**/dist/**",
+          "./**/build/**",
+          "./**/.angular/**",
+          "./**/target/**",
+          "./**/coverage/**"
         ],
         "effect": "deny"
       },
@@ -50,8 +51,8 @@
     ]
   },
   "kiroUpgrade": {
-    "revision": 2,
-    "fingerprint": "sha256:9e4162b6e4b23c9083fa1ee42e42aa4bfcbc3feb02f97eb2605aa93e7fe15921",
-    "source": "sha256:791687fd56cc2c4adbc1c79315beed546299b5f6922291e14835babaef2827bf"
+    "revision": 4,
+    "fingerprint": "sha256:ef434968761d8d141620f137649eb3d6045daa8877b418f025078f5d50516bf2",
+    "source": "sha256:66d4779319843901322db4612509efe69bfe072e74bb1ab0b400034cb3843208"
   }
 }

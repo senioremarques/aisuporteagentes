@@ -157,8 +157,10 @@ export function orcamento(): string[] {
   const parar = Math.max(1, max - 2);
   return [
     `4. Orcamento (obrigatorio): no maximo ${max} chamadas de ferramenta no total. A analise tem`,
-    '   teto de 3 minutos e cada ida ao modelo custa 5 a 15s: o tempo acaba por RODADAS, nao por',
-    `   ferramenta lenta. LIMITE RIGIDO: ao chegar em ${parar} chamadas, PARE e escreva a resposta.`,
+    '   teto de 3 minutos, mas a partida do agente ja consome ~1 minuto: sobram ~2 minutos para',
+    '   pesquisar E escrever. Cada ida ao modelo custa 5 a 15s: o tempo acaba por RODADAS, nao por',
+    `   ferramenta lenta. LIMITE RIGIDO: ao chegar em ${parar} chamadas OU na 6a rodada de ferramentas`,
+    '   (o que vier primeiro), PARE e escreva a resposta (a escrita leva 20 a 40s).',
     '   - Mapa: leia o catalogo e o escopo UMA vez, juntos na 1a rodada. Nao leia catalogo-projetos.md',
     '     nem mapa-servicos.md (o catalogo compacto ja basta). Nao releia arquivo ja lido.',
     '   - Codigo: no maximo 3 repos-alvo; comece pelo indicado no escopo-produtos.md para o tema.',

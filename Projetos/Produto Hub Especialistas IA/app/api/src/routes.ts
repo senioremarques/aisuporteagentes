@@ -1,9 +1,10 @@
 import { Router } from 'express';
-import multer from 'multer';
 import { randomUUID } from 'node:crypto';
 import type { AgentAdapter, AgenteRequest, CuradoriaRequest } from './adapters/agent-adapter.js';
 import { CATALOGO_AGENTES, agentePorId, ID_CONSULTA_PRODUTO } from './domain/agentes.js';
-import { EXTENSOES_ACEITAS, EXTENSOES_IMAGEM, extensaoDe, extrairTextoBruto, limparTexto } from './services/extracao.js';
+import { EXTENSOES_IMAGEM, extensaoDe, extrairTextoBruto, limparTexto } from './services/extracao.js';
+import { lerAnexos, type AnexosLidos } from './services/anexos.js';
+import { criarUpload } from './services/upload.js';
 import { ColetorImagens } from './services/imagens.js';
 import { buscarPistas } from './services/pistas-codigo.js';
 import { montarReposAlvo } from './services/repos-alvo.js';
@@ -22,13 +23,11 @@ import { montarPromptConsulta } from './services/prompt-agentes.js';
 import { reservarExecucao } from './services/concorrencia.js';
 import { modeloParaConsulta, modeloRobusto } from './services/modelo.js';
 import { ID_CRIADOR_TAREFAS } from './domain/agentes.js';
-import { LIMITES, faltandoEntradaIncidente, mascararCredenciais, normalizarTipo, usaTemplateIncidente, validarTarefa } from './domain/tarefa.js';
+import { LIMITES, faltandoEntradaDocumentacao, faltandoEntradaIncidente, faltandoEntradaServico, mascararCredenciais, normalizarTipo, usaTemplateIncidente, validarTarefa } from './domain/tarefa.js';
 import { montarErroObrigatorios } from './domain/obrigatorios.js';
 import { montarPromptTarefa, type CamposInformados } from './services/prompt-tarefa.js';
 import { lerHar, type ResultadoHar } from './services/har.js';
-import { TIMEOUT_TAG } from './adapters/kiro-cli-adapter.js';
-
-const MAX_TAMANHO_ARQUIVO = 10 * 1024 * 1024; // 10 MB
+import { TIMEOUT_TAG, TimeoutKiroError } from './adapters/kiro-cli-adapter.js';
 
 /** Mensagem unica de timeout, exibida em tela quando a analise estoura o tempo. */
 const MSG_TIMEOUT =
@@ -39,9 +38,16 @@ const MSG_TIMEOUT =
 function ehTimeout(err: unknown): boolean {
   return err instanceof Error && err.message.includes(TIMEOUT_TAG);
 }
-/** Imagens avulsas (prints colados/selecionados na tela) por analise. */
-const MAX_IMAGENS_AVULSAS = 10;
 
+/** Corpo do 504 dos agentes de texto: inclui sessionId e o resumo do que foi consultado, quando houver. */
+function corpoTimeout(err: unknown, caseId: string): Record<string, unknown> {
+  const base: Record<string, unknown> = { erro: MSG_TIMEOUT, timeout: true, caseId };
+  if (err instanceof TimeoutKiroError) {
+    if (err.sessionId) base.sessionId = err.sessionId;
+    if (err.pesquisa) base.pesquisa = err.pesquisa;
+  }
+  return base;
+}
 /**
  * Nome original do arquivo em UTF-8. O multer/busboy entrega o nome do multipart
  * como latin1, o que estraga acentos ("MÃ©dia"). Converte quando o resultado e UTF-8 valido.
@@ -60,18 +66,16 @@ const ehImagem = (f: Express.Multer.File) => EXTENSOES_IMAGEM.includes(extensaoD
 export function criarRouter(adaptador: AgentAdapter): Router {
   const router = Router();
 
-  const upload = multer({
-    storage: multer.memoryStorage(),
-    limits: { fileSize: MAX_TAMANHO_ARQUIVO },
-    fileFilter: (_req, file, cb) => {
-      const ext = extensaoDe(file.originalname);
-      if (EXTENSOES_ACEITAS.includes(ext as never)) {
-        cb(null, true);
-      } else {
-        cb(new Error(`Extensao nao permitida: .${ext}`));
-      }
-    },
-  });
+  /** Arquivos de uma lista multer no formato do leitor de anexos (nome em UTF-8). */
+  const comoEntrada = (lista: Express.Multer.File[]) => lista.map((f) => ({ nome: nomeOriginal(f), buffer: f.buffer }));
+
+  /** Registra no log so contagem e tipos dos anexos (nunca o conteudo). */
+  const resumoAnexosLog = (l: AnexosLidos | undefined, ticketQtd = 0) => {
+    const total = (l?.nomes.length ?? 0) + ticketQtd;
+    if (!total) return undefined;
+    const tipos = [...new Set([...(ticketQtd ? ['ticket'] : []), ...(l?.tipos ?? [])])];
+    return `${total} arquivo(s): ${tipos.join(',')}`;
+  };
 
   // Saude do servico + qual adaptador esta ativo (util para a demo/diagnostico).
   router.get('/health', (_req, res) => {
@@ -85,12 +89,7 @@ export function criarRouter(adaptador: AgentAdapter): Router {
 
   // Execucao do Curador Sara.
   // Campos de arquivo: ticketOriginal, ticketCuradoria (obrigatorios), anexos[] (opcional).
-  const campos = upload.fields([
-    { name: 'ticketOriginal', maxCount: 1 },
-    { name: 'ticketCuradoria', maxCount: 1 },
-    { name: 'anexos', maxCount: 10 },
-    { name: 'imagens', maxCount: MAX_IMAGENS_AVULSAS },
-  ]);
+  const campos = criarUpload(['ticketOriginal', 'ticketCuradoria', 'anexos', 'imagens']);
 
   // Fila: a tela consulta a posicao e, no fim, recebe a resposta da analise.
   router.get('/fila/:id', exigirUsuarioAprovado, consultarFila);
@@ -118,14 +117,9 @@ export function criarRouter(adaptador: AgentAdapter): Router {
       // Extracao (rapida): texto com a posicao de cada print + registro das imagens.
       const brutoOriginal = await extrairTextoBruto(nomeOriginal(ticketOriginalFile), ticketOriginalFile.buffer, coletor);
       const brutoCuradoria = await extrairTextoBruto(nomeOriginal(ticketCuradoriaFile), ticketCuradoriaFile.buffer, coletor);
-      const brutosAnexos: string[] = [];
-      for (const a of [...anexos, ...(files?.imagens ?? [])]) {
-        const nome = nomeOriginal(a);
-        if (ehImagem(a)) coletor.registrarAvulsa(nome, a.buffer);
-        else brutosAnexos.push(`#### ${nome}\n${await extrairTextoBruto(nome, a.buffer, coletor)}`);
-      }
+      const anexosLidos = await lerAnexos(comoEntrada([...anexos, ...(files?.imagens ?? [])]), coletor);
       coletor.organizar();
-      const anexosTexto = brutosAnexos.length ? limparTexto(coletor.resolver(brutosAnexos.join('\n\n'))) : undefined;
+      const anexosTexto = anexosLidos.montar() || undefined;
 
       const req_: CuradoriaRequest = {
         caseId,
@@ -182,6 +176,7 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         usuarioId: usuario?.id || 'anonimo',
         usuarioEmail: usuario?.email || 'anonimo',
         arquivos: `${nomeOriginal(ticketOriginalFile)},${nomeOriginal(ticketCuradoriaFile)}`,
+        anexos: resumoAnexosLog(anexosLidos),
       });
 
       // OCR (lento) so depois da vaga reservada; envio visual so se o adaptador ler imagens.
@@ -360,10 +355,7 @@ export function criarRouter(adaptador: AgentAdapter): Router {
   // Execucao GENERICA de agente (todos que nao sao a curadoria estruturada).
   // Aceita JSON puro OU multipart (com anexo opcional de ticket no campo "ticket").
   // Os demais campos vao em req.body (texto). Resposta: { caseId, texto }.
-  const uploadAgente = upload.fields([
-    { name: 'ticket', maxCount: 1 },
-    { name: 'imagens', maxCount: MAX_IMAGENS_AVULSAS },
-  ]);
+  const uploadAgente = criarUpload(['ticket', 'anexos', 'imagens']);
   router.post('/agente/:id/analisar', exigirUsuarioAprovado, uploadAgente, filaDeAnalise((r) => String(r.params.id)), async (req, res) => {
     const coletor = new ColetorImagens();
     let liberar: (() => void) | null = null;
@@ -415,9 +407,11 @@ export function criarRouter(adaptador: AgentAdapter): Router {
       for (const img of (files?.imagens ?? []).filter(ehImagem)) {
         coletor.registrarAvulsa(nomeOriginal(img), img.buffer);
       }
+      const anexosLidos = await lerAnexos(comoEntrada(files?.anexos ?? []), coletor);
       coletor.organizar();
       const ticketTexto = brutoTicket !== undefined ? limparTexto(coletor.resolver(brutoTicket)) : undefined;
-      const temImagens = coletor.resumo().relevantes > 0;
+      const anexosTexto = anexosLidos.montar();
+      const temImagens = coletor.resumo().relevantes > 0 || anexosLidos.nomes.length > 0;
 
       // Monta o prompt conforme o agente. Erros de validacao viram 400.
       let prompt: string;
@@ -427,6 +421,7 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         const m = e instanceof Error ? e.message : 'Entrada invalida.';
         return res.status(400).json({ erro: m });
       }
+      if (anexosTexto) prompt += `\n\n${anexosTexto}`;
 
       caseId = randomUUID().slice(0, 8);
       const usuario = usuarioDaRequisicao(req);
@@ -468,13 +463,14 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         usuarioId: usuario?.id || 'anonimo',
         usuarioEmail: usuario?.email || 'anonimo',
         perfil_resposta: perfilSeAplica(agente.id) ? perfil : undefined,
+        anexos: resumoAnexosLog(anexosLidos),
       });
 
       // OCR e pistas (lentos, sem custo de IA) so depois da vaga reservada.
       prompt += await prepararImagens(coletor, caseId, parseBool(req.body?.enviarImagens, false), agente.id);
       if (usaCodigo(agente.id, req.body)) {
         const b = req.body ?? {};
-        const textoCaso = [b.pontos, b.pergunta, b.produtoModulo, b.observacoes, b.mensagemErro, ticketTexto?.slice(0, 12000)]
+        const textoCaso = [b.pontos, b.pergunta, b.produtoModulo, b.observacoes, b.mensagemErro, ticketTexto?.slice(0, 12000), anexosTexto.slice(0, 6000)]
           .filter((v) => typeof v === 'string' && v.trim())
           .join('\n');
         prompt += await prepararPistas(textoCaso, caseId, agente.id);
@@ -502,11 +498,17 @@ export function criarRouter(adaptador: AgentAdapter): Router {
       const resultado = await adaptador.executarAgente(req_);
       // Filtro em codigo (sem IA), depois da resposta pronta: caminho local e, no perfil explicativo, codigo.
       const texto = filtrarRespostaAgente(resultado.texto, { agenteId: agente.id, perfil, caso: caseId });
-      return res.json({ caseId, agente: agente.id, texto, perfilResposta: perfil === 'explicativa' ? perfil : undefined });
+      return res.json({
+        caseId,
+        agente: agente.id,
+        texto,
+        perfilResposta: perfil === 'explicativa' ? perfil : undefined,
+        parcial: resultado.parcial ? true : undefined,
+      });
     } catch (err) {
       const mensagem = err instanceof Error ? err.message : 'Erro desconhecido';
       log({ caso: caseId, status: 'erro', agente: req.params.id, detalhe: mensagem.slice(0, 200) });
-      if (ehTimeout(err)) return res.status(504).json({ erro: MSG_TIMEOUT, timeout: true, caseId });
+      if (ehTimeout(err)) return res.status(504).json(corpoTimeout(err, caseId));
       return res.status(500).json({ erro: 'Erro interno ao processar a analise.' });
     } finally {
       liberar?.();
@@ -582,9 +584,12 @@ export function criarRouter(adaptador: AgentAdapter): Router {
       for (const img of (files?.imagens ?? []).filter(ehImagem)) {
         coletor.registrarAvulsa(nomeOriginal(img), img.buffer);
       }
+      // Anexos extras (so na 1a mensagem entram no prompt; a etapa 2 do investigador nao recebe novos).
+      const anexosLidos = await lerAnexos(comoEntrada(files?.anexos ?? []), coletor);
       coletor.organizar();
       const ticketTexto = brutoTicket !== undefined ? limparTexto(coletor.resolver(brutoTicket)) : undefined;
-      const temImagens = coletor.resumo().relevantes > 0;
+      const anexosTexto = continuacao ? '' : anexosLidos.montar();
+      const temImagens = coletor.resumo().relevantes > 0 || anexosLidos.nomes.length > 0;
 
       const textoMsg = ((req.body?.texto as string) || '').trim().slice(0, 8000);
       if (!textoMsg && !ticketTexto?.trim() && !temImagens) {
@@ -626,6 +631,7 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         usuarioId: usuario?.id || 'anonimo',
         usuarioEmail: usuario?.email || 'anonimo',
         perfil_resposta: aplicaPerfil ? perfil : undefined,
+        anexos: resumoAnexosLog(anexosLidos),
       });
 
       // Monta o prompt. 1a msg: prompt completo com guardrails (reusa montarPromptDoAgente).
@@ -671,13 +677,15 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         }
       }
 
+      if (anexosTexto) prompt += `\n\n${anexosTexto}`;
+
       // OCR + pistas so na 1a mensagem (continuacao herda o contexto). Na etapa 1 de
       // logs NAO preparamos pistas de codigo (seria busca de codigo, que deixamos p/ depois).
       if (!continuacao) {
         prompt += await prepararImagens(coletor, caseId, parseBool(req.body?.enviarImagens, false), agente.id);
         if (!ehLogsEtapa1 && usaCodigo(agente.id, req.body)) {
           const b = req.body ?? {};
-          const textoCaso = [b.pontos, textoMsg, b.produtoModulo, b.mensagemErro, ticketTexto?.slice(0, 12000)]
+          const textoCaso = [b.pontos, textoMsg, b.produtoModulo, b.mensagemErro, ticketTexto?.slice(0, 12000), anexosTexto.slice(0, 6000)]
             .filter((v) => typeof v === 'string' && v.trim())
             .join('\n');
           prompt += await prepararPistas(textoCaso, caseId, agente.id);
@@ -731,11 +739,12 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         // sessionId para o front continuar a conversa. Mantem o anterior se o CLI
         // nao reportar um novo (continuacao costuma preservar o mesmo id).
         sessionId: resultado.sessionId || sessionId,
+        parcial: resultado.parcial ? true : undefined,
       });
     } catch (err) {
       const mensagem = err instanceof Error ? err.message : 'Erro desconhecido';
       log({ caso: caseId, status: 'erro', agente: req.params.id, detalhe: mensagem.slice(0, 200) });
-      if (ehTimeout(err)) return res.status(504).json({ erro: MSG_TIMEOUT, timeout: true, caseId });
+      if (ehTimeout(err)) return res.status(504).json(corpoTimeout(err, caseId));
       return res.status(500).json({ erro: 'Erro interno ao processar a mensagem.' });
     } finally {
       liberar?.();
@@ -743,22 +752,9 @@ export function criarRouter(adaptador: AgentAdapter): Router {
     }
   });
 
-  // Upload do Criador de Tarefas: ticket + prints (extensoes de sempre) + .har do F12
-  // (campo "har", .har ou .json). Limite maior porque o .har costuma ter varios MB.
-  const uploadTarefa = multer({
-    storage: multer.memoryStorage(),
-    limits: { fileSize: 40 * 1024 * 1024 },
-    fileFilter: (_req, file, cb) => {
-      const ext = extensaoDe(file.originalname);
-      const ok = file.fieldname === 'har' ? ext === 'har' || ext === 'json' : EXTENSOES_ACEITAS.includes(ext as never);
-      if (ok) cb(null, true);
-      else cb(new Error(`Extensao nao permitida: .${ext}`));
-    },
-  }).fields([
-    { name: 'ticket', maxCount: 1 },
-    { name: 'imagens', maxCount: MAX_IMAGENS_AVULSAS },
-    { name: 'har', maxCount: 1 },
-  ]);
+  // Upload do Criador de Tarefas: ticket + anexos extras + prints + .har do F12 (campo "har",
+  // .har ou .json; limite maior porque o .har costuma ter varios MB).
+  const uploadTarefa = criarUpload(['ticket', 'anexos', 'imagens', 'har']);
 
   // Criador de Tarefas: rascunho da tarefa do Azure a partir do ticket do Zendesk.
   // Uma chamada por tarefa (sem rodadas desde 10/11/2026). Score, obrigatorios e status:
@@ -782,6 +778,21 @@ export function criarRouter(adaptador: AgentAdapter): Router {
       // Guardrails de entrada: mascara credenciais e corta cada campo no limite.
       const limpo = (v: unknown, max: number) =>
         typeof v === 'string' ? mascararCredenciais(v.trim()).slice(0, max) : '';
+      // Lista de itens (passos, chamadas): 1 item por linha, sem numeracao, ate o limite.
+      const limpoLista = (v: unknown, maxItem: number, limite: number) =>
+        typeof v === 'string'
+          ? v.split(/\r?\n/).map((l) => mascararCredenciais(l.replace(/^\s*(\d+[.)-]|[-*•])\s*/, '').trim()).slice(0, maxItem))
+              .filter(Boolean).slice(0, limite).join('\n')
+          : '';
+      const inc = usaTemplateIncidente(tipo);
+      const srv = tipo === 'servico';
+      const doc = tipo === 'documentacao';
+      // So entra o que pertence ao tipo (o resto e zerado, como a simulacao ja era).
+      const soInc = (v: string) => (inc ? v : '');
+      const soSrv = (v: string) => (srv ? v : '');
+      const soDoc = (v: string) => (doc ? v : '');
+      const realizadaBruta = limpo(body.simulacaoRealizada, 10);
+      const realizada = inc ? (/^(sim|s)$/i.test(realizadaBruta) ? 'sim' : /^(n[aã]o|nao|n)$/i.test(realizadaBruta) ? 'nao' : '') : '';
       const campos: CamposInformados = {
         ambiente: limpo(body.ambiente, LIMITES.curto),
         tenant: limpo(body.tenant, LIMITES.curto),
@@ -791,8 +802,40 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         impacto: limpo(body.impacto, LIMITES.descricao),
         contorno: limpo(body.contorno, LIMITES.descricao),
         paginaDocumentacao: limpo(body.paginaDocumentacao, 500),
-        simulacao: usaTemplateIncidente(tipo) ? limpo(body.simulacao, LIMITES.mensagem) : '',
-        tenantInterno: usaTemplateIncidente(tipo) ? limpo(body.tenantInterno, LIMITES.curto) : '',
+        // Simulacao: Sim -> texto + tenant/ambiente interno; Nao -> so o motivo.
+        simulacaoRealizada: realizada,
+        simulacao: realizada === 'sim' ? limpo(body.simulacao, LIMITES.mensagem) : '',
+        tenantInterno: realizada === 'sim' ? limpo(body.tenantInterno, LIMITES.curto) : '',
+        ambienteInterno: realizada === 'sim' ? limpo(body.ambienteInterno, LIMITES.curto) : '',
+        motivoNaoSimulou: realizada === 'nao' ? limpo(body.motivoNaoSimulou, LIMITES.descricao) : '',
+        // Artefato e resultado obtido (em Documentacao = descricao do problema): Incidente/Erro e Documentacao.
+        artefato: inc || doc ? limpo(body.artefato, LIMITES.descricao) : '',
+        resultadoObtido: inc || doc ? limpo(body.resultadoObtido, LIMITES.descricao) : '',
+        analistaResponsavel: soInc(limpo(body.analistaResponsavel, LIMITES.curto)),
+        resumo: soInc(limpo(body.resumo, LIMITES.resumo)),
+        chamadas: soInc(limpoLista(body.chamadas, LIMITES.chamada, LIMITES.chamadas)),
+        severidade: soInc(limpo(body.severidade, LIMITES.curto)),
+        justificativaSeveridade: soInc(limpo(body.justificativaSeveridade, LIMITES.descricao)),
+        passos: soInc(limpoLista(body.passos, LIMITES.passo, LIMITES.passos)),
+        motivoSemPassos: soInc(limpo(body.motivoSemPassos, LIMITES.descricao)),
+        resultadoEsperado: soInc(limpo(body.resultadoEsperado, LIMITES.descricao)),
+        navegador: soInc(limpo(body.navegador, LIMITES.curto)),
+        frequencia: soInc(limpo(body.frequencia, LIMITES.curto)),
+        desdeQuando: soInc(limpo(body.desdeQuando, LIMITES.curto)),
+        tentativas: soInc(limpo(body.tentativas, LIMITES.descricao)),
+        dataHora: soInc(limpo(body.dataHora, LIMITES.curto)),
+        evidenciaNaoObtida: soInc(limpo(body.evidenciaNaoObtida, LIMITES.descricao)),
+        integracao: soInc(limpo(body.integracao, LIMITES.curto)),
+        comportamentoIntegracao: soInc(limpo(body.comportamentoIntegracao, LIMITES.descricao)),
+        origemProblema: soSrv(limpo(body.origemProblema, LIMITES.descricao)),
+        servicoSolicitado: soSrv(limpo(body.servicoSolicitado, LIMITES.descricao)),
+        impactoOperacional: soSrv(limpo(body.impactoOperacional, LIMITES.descricao)),
+        impactoLegal: soSrv(limpo(body.impactoLegal, LIMITES.descricao)),
+        impactoFinanceiro: soSrv(limpo(body.impactoFinanceiro, LIMITES.descricao)),
+        impactoNegocio: soSrv(limpo(body.impactoNegocio, LIMITES.descricao)),
+        novaDocumentacao: soDoc(limpo(body.novaDocumentacao, LIMITES.descricao)),
+        solucao: soDoc(limpo(body.solucao, LIMITES.descricao)),
+        origem: soDoc(limpo(body.origem, LIMITES.curto)),
       };
       const relato = limpo(body.relato, LIMITES.mensagem);
       const tarefaId = sanitizarCaseId(typeof body.tarefaId === 'string' && body.tarefaId ? body.tarefaId : randomUUID().slice(0, 8));
@@ -804,24 +847,50 @@ export function criarRouter(adaptador: AgentAdapter): Router {
       // Incidente/Erro: todos os campos de entrada sao obrigatorios (exceto o .har). Validado em
       // codigo ANTES de OCR, vaga, cota e IA (nao gasta credito). A mensagem antiga "Anexe o
       // ticket..." continua vindo primeiro quando nao ha nenhuma entrada (teste-fila espera 400 dela).
+      const nImagens = [...(files?.imagens ?? []), ...(files?.anexos ?? [])].filter(ehImagem).length;
+      const semEntrada = !relato && !ticketFile && !nImagens && !files?.har?.length && !files?.anexos?.length;
       if (usaTemplateIncidente(tipo)) {
-        const nImagens = (files?.imagens ?? []).filter(ehImagem).length;
-        if (!relato && !ticketFile && !nImagens && !files?.har?.length) {
+        if (semEntrada) {
           return res.status(400).json({ erro: 'Anexe o ticket, cole o relato, envie prints ou o arquivo .har.' });
         }
         const faltando = faltandoEntradaIncidente({
           ticket: !!ticketFile,
-          imagens: nImagens,
           relato,
           ambiente: campos.ambiente ?? '',
           tenant: campos.tenant ?? '',
           clienteNome: campos.clienteNome ?? '',
           contexto: campos.contexto ?? '',
+          artefato: campos.artefato ?? '',
           impacto: campos.impacto ?? '',
           contorno: campos.contorno ?? '',
+          simulacaoRealizada: campos.simulacaoRealizada ?? '',
           simulacao: campos.simulacao ?? '',
           tenantInterno: campos.tenantInterno ?? '',
+          ambienteInterno: campos.ambienteInterno ?? '',
+          motivoNaoSimulou: campos.motivoNaoSimulou ?? '',
         });
+        if (faltando.length) return res.status(400).json(montarErroObrigatorios(faltando));
+      } else {
+        // Servico e Documentacao: os campos obrigatorios do template (400 antes de OCR, vaga e IA).
+        // Sem nenhuma entrada (nem campos), vale a mensagem antiga "Anexe o ticket...".
+        const semCampos = Object.values(campos).every((v) => !v);
+        if (semEntrada && semCampos) {
+          return res.status(400).json({ erro: 'Anexe o ticket, cole o relato, envie prints ou o arquivo .har.' });
+        }
+        const faltando =
+          tipo === 'servico'
+            ? faltandoEntradaServico({
+                tenant: campos.tenant ?? '',
+                clienteNome: campos.clienteNome ?? '',
+                origemProblema: campos.origemProblema ?? '',
+                servicoSolicitado: campos.servicoSolicitado ?? '',
+                impactoOperacional: campos.impactoOperacional ?? '',
+                impactoLegal: campos.impactoLegal ?? '',
+                impactoFinanceiro: campos.impactoFinanceiro ?? '',
+                impactoNegocio: campos.impactoNegocio ?? '',
+                impacto: campos.impacto ?? '',
+              })
+            : faltandoEntradaDocumentacao({ artefato: campos.artefato ?? '', resultadoObtido: campos.resultadoObtido ?? '' });
         if (faltando.length) return res.status(400).json(montarErroObrigatorios(faltando));
       }
 
@@ -831,13 +900,28 @@ export function criarRouter(adaptador: AgentAdapter): Router {
       for (const img of (files?.imagens ?? []).filter(ehImagem)) {
         coletor.registrarAvulsa(nomeOriginal(img), img.buffer);
       }
+      const anexosLidos = await lerAnexos(comoEntrada(files?.anexos ?? []), coletor);
       coletor.organizar();
       const ticket = brutoTicket !== undefined ? mascararCredenciais(limparTexto(coletor.resolver(brutoTicket))) : undefined;
+      // Texto dos anexos extras (o .har dos anexos entra pelas chamadas, nao repetido no texto).
+      const anexosTexto = anexosLidos.montar({ harNoTexto: false });
       const temImagens = coletor.resumo().relevantes > 0;
-      // .har do F12: lido pelo Hub, sem IA (so metodo, rota, status, erro e nomes de campos).
+      // .har do F12 (campo "har" e/ou .har em "anexos"): lido pelo Hub, sem IA (so metodo, rota,
+      // status, erro e nomes de campos).
       const harFile = files?.har?.[0];
-      const har: ResultadoHar | undefined = harFile ? lerHar(harFile.buffer) : undefined;
-      if (!relato && !ticket && !temImagens && !har?.linhas.length) {
+      const harCampo: ResultadoHar | undefined = harFile ? lerHar(harFile.buffer) : undefined;
+      const harAnexo = anexosLidos.har;
+      const har: ResultadoHar | undefined =
+        harCampo && harAnexo
+          ? {
+              chamadas: [],
+              linhas: [...harCampo.linhas, ...harAnexo.linhas].slice(0, 25),
+              totalRequisicoes: harCampo.totalRequisicoes + harAnexo.totalRequisicoes,
+              aviso: harCampo.aviso ?? harAnexo.aviso,
+            }
+          : (harCampo ?? harAnexo);
+      // Servico/Documentacao ja passaram pelos obrigatorios do template (os campos sao a entrada).
+      if (usaTemplateIncidente(tipo) && !relato && !ticket && !temImagens && !har?.linhas.length && !anexosLidos.nomes.length) {
         return res.status(400).json({ erro: 'Anexe o ticket, cole o relato, envie prints ou o arquivo .har.' });
       }
 
@@ -867,6 +951,7 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         tarefa: tarefaId,
         tipoTarefa: tipo,
         har: har ? `${har.linhas.length} chamada(s) de ${har.totalRequisicoes} requisicao(oes)` : undefined,
+        anexos: resumoAnexosLog(anexosLidos),
         usuarioId: usuario?.id || 'anonimo',
         usuarioEmail: usuario?.email || 'anonimo',
       });
@@ -881,6 +966,7 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         relato,
         ticket,
         chamadasHar: har?.linhas,
+        anexos: anexosTexto || undefined,
         imagens: secaoImagens,
       });
 
@@ -899,6 +985,8 @@ export function criarRouter(adaptador: AgentAdapter): Router {
         const anexos: string[] = [];
         if (ticketFile) anexos.push(`Ticket do Zendesk (${nomeOriginal(ticketFile)})`);
         if (har) anexos.push(`Arquivo .har (${har.linhas.length} chamada(s))`);
+        const outros = anexosLidos.nomes.filter((n) => !/\.har$/i.test(n) && !/\.(png|jpe?g)$/i.test(n));
+        if (outros.length) anexos.push(`Anexos: ${outros.join(', ')}`);
         const nPrints = coletor.resumo().relevantes;
         if (nPrints > 0) anexos.push(`${nPrints} print(s)`);
         const daIa = Array.isArray(bruto.evidencias) ? bruto.evidencias.filter((x: unknown) => typeof x === 'string' && x.trim()) : [];
@@ -1004,17 +1092,38 @@ function completarComInformados(bruto: any, c: CamposInformados, chamadasHar?: s
   if (vazio(bruto.impacto) && c.impacto && !temCategoria) bruto.impacto = c.impacto;
   if (vazio(bruto.contorno) && c.contorno) bruto.contorno = c.contorno;
   if (vazio(bruto.paginaDocumentacao) && c.paginaDocumentacao) bruto.paginaDocumentacao = c.paginaDocumentacao;
-  if (c.tenantInterno) {
+  // Campos novos do template: o que o analista informou preenche o que a IA deixou vazio.
+  for (const k of [
+    'analistaResponsavel', 'resumo', 'artefato', 'severidade', 'justificativaSeveridade', 'motivoSemPassos',
+    'resultadoEsperado', 'resultadoObtido', 'navegador', 'desdeQuando', 'tentativas', 'dataHora',
+    'evidenciaNaoObtida', 'integracao', 'comportamentoIntegracao', 'origemProblema', 'servicoSolicitado',
+    'impactoOperacional', 'impactoLegal', 'impactoFinanceiro', 'impactoNegocio', 'novaDocumentacao', 'solucao', 'origem',
+  ] as const) {
+    if (vazio(bruto[k]) && c[k]) bruto[k] = c[k];
+  }
+  // Frequencia e "foi realizada simulacao?" sao escolhas do analista (radio/select): valem mais que o inferido.
+  if (c.frequencia) bruto.frequencia = c.frequencia;
+  // Passo a passo informado (1 por linha) entra quando a IA nao listou nenhum.
+  const lerLista = (v: unknown) => (Array.isArray(v) ? v.some((x: unknown) => !vazio(x)) : !vazio(v));
+  if (c.passos && !lerLista(bruto.passos)) bruto.passos = c.passos.split('\n');
+  if (c.simulacaoRealizada || c.tenantInterno || c.ambienteInterno || c.motivoNaoSimulou) {
     if (!bruto.simulacao || typeof bruto.simulacao !== 'object') bruto.simulacao = {};
-    if (vazio(bruto.simulacao.tenant)) bruto.simulacao.tenant = c.tenantInterno;
+    if (c.simulacaoRealizada) bruto.simulacao.realizada = c.simulacaoRealizada;
+    if (vazio(bruto.simulacao.tenant) && c.tenantInterno) bruto.simulacao.tenant = c.tenantInterno;
+    if (vazio(bruto.simulacao.ambiente) && c.ambienteInterno) bruto.simulacao.ambiente = c.ambienteInterno;
+    if (vazio(bruto.simulacao.motivoNaoSimulou) && c.motivoNaoSimulou) bruto.simulacao.motivoNaoSimulou = c.motivoNaoSimulou;
   }
   if (!bruto.cliente || typeof bruto.cliente !== 'object') bruto.cliente = {};
   if (vazio(bruto.cliente.nome) && c.clienteNome) bruto.cliente.nome = c.clienteNome;
   if (vazio(bruto.cliente.codigo) && c.clienteCodigo) bruto.cliente.codigo = c.clienteCodigo;
   // A simulacao agora e texto livre estruturado pela IA (sem campos separados para copiar).
   // Chamadas: se a IA nao listou nenhuma e o .har trouxe, usa as do .har como estao.
+  // As chamadas digitadas pelo analista complementam o .har (sem repetir).
   const semChamadas = !Array.isArray(bruto.chamadas) || !bruto.chamadas.some((x: unknown) => !vazio(x));
-  if (semChamadas && chamadasHar?.length) bruto.chamadas = chamadasHar;
+  if (semChamadas && (c.chamadas || chamadasHar?.length)) {
+    const todas = [...(c.chamadas ? c.chamadas.split('\n') : []), ...(chamadasHar ?? [])];
+    bruto.chamadas = todas.filter((x, i) => todas.indexOf(x) === i);
+  }
 }
 
 function parseBool(valor: unknown, padrao: boolean): boolean {

@@ -282,6 +282,7 @@ function normalizar(s: string | null | undefined): string {
               <option value="pasta">Pasta (Produto &gt; Módulo)</option>
             </select>
             <button class="btn btn-tertiary" type="button" (click)="carregarCatalogo()" [disabled]="carregandoCat()">Atualizar lista</button>
+            @if (listaAtualizadaEm()) { <span class="det">lista atualizada às {{ listaAtualizadaEm() }}</span> }
           </div>
           <p class="rodape">
             {{ filtrados().length }} repositório(s).
@@ -943,6 +944,7 @@ export class Indice implements OnInit, OnDestroy {
 
   situacaoRepo(r: any): { texto: string; classe: string } {
     const p = r.pedido;
+    if (p && p.status === 'ok' && p.pendenteDuplicado) return { texto: 'Atualizado (pedido repetido ainda na fila)', classe: 'indexado' };
     if (p && p.status === 'solicitado') return { texto: `${p.acao === 'clonar' ? 'Clone' : 'Atualização'} solicitado(a) — aguardando sua tarefa`, classe: 'aguardando_clone' };
     if (p && p.status === 'erro' && Date.now() - new Date(p.quando || 0).getTime() < 86_400_000) return { texto: `Pedido falhou: ${p.detalhe || ''}`, classe: 'nao_existe_no_github' };
     if (r.naFila) return { texto: 'Na fila de indexação', classe: 'indexando' };
@@ -954,17 +956,45 @@ export class Indice implements OnInit, OnDestroy {
     return { texto: 'Não clonado', classe: 'nao_clonado' };
   }
 
-  carregarCatalogo(): void {
-    this.carregandoCat.set(true);
+  /** Hora da ultima carga da lista (mostrada ao lado de "Atualizar lista"). */
+  listaAtualizadaEm = signal<string | null>(null);
+  private assinaturaLista = '';
+  private ultimaCargaListaMs = 0;
+  private cargaListaEmCurso = false;
+
+  /**
+   * Lista ja aberta: recarrega sozinha (em silencio) quando o progresso dos downloads muda
+   * (resultado novo / pendentes / atualizacoes no GitHub / fila), no maximo 1 vez a cada 30 s.
+   * Lista nunca aberta continua sob demanda.
+   */
+  private recarregarListaSeMudou(st: any): void {
+    const assinatura = [st?.downloads?.ultimoResultadoEm, st?.downloads?.pendentes, st?.alertas?.atualizadosNoGitHub, st?.naFila].join('|');
+    const mudou = assinatura !== this.assinaturaLista;
+    this.assinaturaLista = assinatura;
+    if (!mudou || !this.catalogo().length || this.cargaListaEmCurso) return;
+    if (Date.now() - this.ultimaCargaListaMs < 30_000) {
+      this.assinaturaLista = ''; // tenta de novo no proximo ciclo (a mudanca nao se perde)
+      return;
+    }
+    this.carregarCatalogo(true);
+  }
+
+  carregarCatalogo(silencioso = false): void {
+    if (!silencioso) this.carregandoCat.set(true);
+    this.cargaListaEmCurso = true;
     this.api.indiceCatalogo(this.segredo).subscribe({
       next: (r) => {
         this.catalogo.set(r.linhas || []);
         this.geradoEquipesEm.set(r.geradoEquipesEm);
         if (r.pastas?.length) this.pastasCat.set(r.pastas);
+        this.ultimaCargaListaMs = Date.now();
+        this.listaAtualizadaEm.set(new Date().toLocaleTimeString('pt-BR'));
+        this.cargaListaEmCurso = false;
         this.carregandoCat.set(false);
       },
       error: () => {
-        this.erro.set('Não consegui carregar a lista de repositórios.');
+        if (!silencioso) this.erro.set('Não consegui carregar a lista de repositórios.');
+        this.cargaListaEmCurso = false;
         this.carregandoCat.set(false);
       },
     });
@@ -1084,6 +1114,7 @@ export class Indice implements OnInit, OnDestroy {
         this.rodando.set(!!st.rodando);
         this.pct.set(st.reposNoDisco ? Math.round((st.reposComIndice / st.reposNoDisco) * 100) : 0);
         this.erro.set(null);
+        this.recarregarListaSeMudou(st);
       },
       error: (e) => this.erro.set(e?.status === 401 ? 'Segredo de admin inválido.' : 'Não consegui ler o status do índice.'),
     });

@@ -752,3 +752,37 @@ codigo-fonte" na bolha (chat.ts confirmarEtapa2) e correcao do tema escuro (styl
   "Mover N repositorio(s) para <pasta>? O indice desses repos so volta na reindexacao final." -> (se a indexacao automatica estiver ativa: aviso + checkbox de pausar, marcado) -> resultado por repo.
 - **Script**: `hub-admin.ps1 -Acao mover -Repos 'a,b' -Destino 'Produto\Modulo'` e `-Acao nova-pasta -Destino '<pai>' -Nome '<nova>'`.
 - Verificacao sem IA: `.agents/tasks/mover-repos/verification.md`. So vale depois do build + restart do HubAPI (rotina da secao 20).
+
+## 42. Timeouts do consulta-codigo em 02-03/12 (casos 24064047, 7cae72cd, 2b86af63, 3a41c344, 21855e6f, 11f52543)
+
+- Todos timeout 180 s no `consulta-codigo` (card `consulta-rotina-produto`). Relatorio: `.agents/tasks/falhas-casos-20261203.md`.
+- **Bug do `project=` (corrigido)**: `nomeProjeto()` tira o "-" final; a linha "Pasta citada no caso" do `repos-alvo.ts` saia
+  `project=...-Painel-de-gestao<repo>` e o modelo chamava `...Painel-de-gestaosnr-hcm-backend` (inexistente: falha em 15-56 s por busca).
+  Agora sai `...-Painel-de-gestao-<repo>, ex.: project=<exemplo real>`. Regra: ao montar prefixo com `nomeProjeto`, juntar o "-" a mao.
+- **Partida ~50 s** (enviando_ao_agente -> 1o "pensando") + 6-10 rodadas de ~11 s + escrita 20-40 s nao cabe em 180 s. `orcamento()`
+  (guardrails.ts) agora avisa a partida e manda parar na 6a rodada (ou N-2 chamadas). So prompt: parada FORCADA em codigo = decisao do Evan.
+  Antes das pistas (`pistas_codigo`) ainda ha 13-28 s fora do teto do kiro-cli.
+
+## 43. Corte de 180 s deterministico, resposta parcial e instrumentacao da partida (dezembro/2026)
+
+- **Causa medida** (analise de 01-08/12 no `eventos.log`, agente codigo-x-documentacao: `.agents/tasks/falhas-codigo-x-doc-20261203/investigacao.md`):
+  39% das 1as mensagens precisavam de mais de 180 s (partida mediana 58 s + pesquisa + raciocinio + escrita). O corte antigo jogava fora o texto ja
+  escrito (1,7 a 6,3 mil chars em 5 de 10 timeouts) e esperava o evento `close` do processo, que chegou a atrasar 21 a 125 s (casos c618b64c, cc1e5dd1, 1d0fd589).
+  O teto de 180 s NAO mudou (decisao do Evan).
+- **Novo comportamento** (`adapters/kiro-cli-adapter.ts`, `services/resposta-parcial.ts`; sem IA, sem credito extra). A promessa de `rodarKiroCli` e decidida pelo Hub
+  (flag `resolvido`, `entregar()`/`falhar()` idempotentes) e nunca depende de o processo sair:
+  1. `runFinished` ja chegou e o processo nao saiu: espera `KIRO_RUNFINISHED_GRACA_MS` (padrao 5000) pelo `close` e entrega a resposta completa (evento `runfinished_sem_close`).
+     Se o teto chegar antes, entrega igual (evento `timeout_ignorado`).
+  2. Teto sem `runFinished`, agente de texto (codigo-x-documentacao, consulta-codigo, consulta-documentacao, consulta-kcs, investigador-logs) e texto escrito depois da ultima
+     ferramenta com pelo menos `KIRO_PARCIAL_MIN_CHARS` (padrao 600) a partir do 1o titulo Markdown: entrega **resposta parcial** (`parcial: true` no JSON das rotas; aviso fixo
+     `AVISO_PARCIAL` anexado depois dos filtros; a linha final cortada e removida; sem deteccao de lacuna). Evento `resposta_parcial` (`chars`) e `concluido` com `parcial=sim`.
+  3. Sem texto aproveitavel (ou criador-tarefas/curadoria, que devolvem JSON): rejeita com `TimeoutKiroError` (mensagem ainda comeca por `KIRO_TIMEOUT`) com `sessionId` e `pesquisa`
+     (resumo Markdown do que foi consultado, sem caminho local). As rotas `/agente/:id/analisar` e `/conversa/:id/mensagem` devolvem 504 `{erro, timeout, caseId, sessionId?, pesquisa?}`.
+  4. A arvore de processos e morta sem esperar o `close`: evento `timeout_kill` (`tentativa`, `ok`, `exit`, `stderr`), conferencia apos 3 s (`fase=conferencia`, `vivo`) e 2a tentativa
+     se ainda vivo (so olha o `filho` desta execucao, para nao atingir PID reaproveitado). No `close` tardio so se registra o consumo; se o `close` nunca vier, um timer de 20 s registra.
+- **Eventos novos**: `partida` (`seg` do spawn ate o 1o sinal do modelo, `primeiroByteSeg` ate o 1o dado no stdout, `agenteKiro`; uma vez por execucao; tambem `partidaSeg` no `timeout`),
+  `timeout_kill`, `resposta_parcial`, `timeout_ignorado`, `runfinished_sem_close`. Nenhum grava texto de ticket ou da resposta (so contagens, codigos de saida e nomes).
+- **Consumo**: na entrega antecipada (graca/teto) o evento `consumo` sai no `close` (ou ate 20 s depois), por isso o `concluido` dessas execucoes pode vir sem `creditos`.
+- **Testes sem IA**: `.agents/tasks/falhas-codigo-x-doc-20261203/tests/teste-parcial.mjs` e `teste-adaptador.mjs` (kiro-cli falso = node + arquivo `chat`; teto de teste 12 s porque o node leva 1 a 6 s para subir nesta VM).
+- **Ficou sem tratar**: partida de ~58 s (agora medida pelo evento `partida`); corte durante a pesquisa (sem texto: so diagnostico e `sessionId`; se uma sessao cortada retoma com `--resume-id` NAO foi testado);
+  orcamento de chamadas so no prompt; `exit=1` intermitente; `Tool Load`; OCR/pistas antes do spawn. So vale depois do build + restart do HubAPI (rotina da secao 20).

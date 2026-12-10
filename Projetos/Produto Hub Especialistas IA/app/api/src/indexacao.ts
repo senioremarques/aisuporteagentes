@@ -23,6 +23,8 @@ import { Router } from 'express';
 import { spawn } from 'node:child_process';
 import { existsSync, statSync, openSync, closeSync, readFileSync, writeFileSync, unlinkSync, mkdirSync, appendFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
+import * as os from 'node:os';
+import { deveReenfileirarAuto, listarSuspensos, registrarFalha, registrarSucesso } from './services/indexacao-falhas.js';
 import { join, resolve } from 'node:path';
 import { CAMINHOS_LOG, log } from './services/log.js';
 import { segredoConfere } from './monitor.js';
@@ -56,7 +58,13 @@ function arqPausaAuto(): string {
 }
 
 /** Teto por repositorio (repo gigante nao pode prender a fila para sempre). */
-const TIMEOUT_REPO_MS = Number(process.env.CBM_TIMEOUT_REPO_MS || 20 * 60_000);
+// Lido na hora de usar (o .env so e carregado depois dos imports).
+const timeoutRepoMs = (repo?: string) => {
+  // Repos gigantes (varios produtos dentro) tem teto proprio: CBM_REPOS_GIGANTES (lista por virgula) e CBM_TIMEOUT_GIGANTE_MS (padrao 6 h).
+  const gigantes = (process.env.CBM_REPOS_GIGANTES || 'snr-gestao-pessoas-fontes').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+  if (repo && gigantes.includes(repo.toLowerCase())) return Number(process.env.CBM_TIMEOUT_GIGANTE_MS || 6 * 60 * 60_000);
+  return Number(process.env.CBM_TIMEOUT_REPO_MS || 20 * 60_000);
+};
 
 const ARQ_ESTADO = join(CAMINHOS_LOG.dirLogs, 'indexacao.json');
 
@@ -242,18 +250,41 @@ function indexarUm(item: ItemFila, modo: Modo): Promise<{ ok: boolean; detalhe: 
       stdio: ['pipe', fdOut, fdErr],
       windowsHide: true,
     });
+    // Prioridade abaixo do normal no filho que o proprio Hub criou (sem privilegio novo); falha e ignorada.
+    // Efeito sobre a partida do agente e HIPOTESE (nao provado): a indexacao disputa CPU com o kiro-cli.
+    let prioridadeOk = false;
+    try {
+      if (filho.pid) {
+        os.setPriority(filho.pid, os.constants.priority.PRIORITY_BELOW_NORMAL);
+        prioridadeOk = true;
+      }
+    } catch {
+      /* segue com a prioridade normal */
+    }
+    log({ caso: 'indexacao', status: 'indexacao_prioridade', repo: item.repo, ok: prioridadeOk ? 'sim' : 'nao', resumo: prioridadeOk ? `Indexacao de ${item.repo} iniciada com prioridade abaixo do normal.` : `Nao foi possivel baixar a prioridade da indexacao de ${item.repo}; segue com a prioridade normal.` });
     let encerrado = false;
+    let finalizado = false;
+    let timerPreso: ReturnType<typeof setTimeout> | undefined;
     const timer = setTimeout(() => {
       encerrado = true;
       try {
-        spawn('taskkill', ['/PID', String(filho.pid), '/T', '/F'], { windowsHide: true });
+        const k = spawn('taskkill', ['/PID', String(filho.pid), '/T', '/F'], { windowsHide: true });
+        k.on('error', () => { /* ignora: o temporizador abaixo libera a fila */ });
       } catch {
         /* ignora */
       }
-    }, TIMEOUT_REPO_MS);
+      // Se o processo nao fechar apos o encerramento, libera a fila mesmo assim (antes ficava presa no await).
+      timerPreso = setTimeout(() => {
+        log({ caso: 'indexacao', status: 'indexacao_processo_preso', repo: item.repo, resumo: `Processo de indexacao de ${item.repo} (pid ${filho.pid}) nao respondeu ao encerramento; fila liberada.` });
+        finalizar(false, `passou de ${timeoutRepoMs(item.repo) / 60000} min; o processo nao respondeu ao encerramento (fila liberada)`);
+      }, 60_000);
+    }, timeoutRepoMs(item.repo));
 
     const finalizar = (ok: boolean, detalhe: string) => {
+      if (finalizado) return;
+      finalizado = true;
       clearTimeout(timer);
+      if (timerPreso) clearTimeout(timerPreso);
       try {
         closeSync(fdOut);
         closeSync(fdErr);
@@ -267,12 +298,14 @@ function indexarUm(item: ItemFila, modo: Modo): Promise<{ ok: boolean; detalhe: 
           /* ignora */
         }
       }
+      if (ok) registrarSucesso(item.repo);
+      else registrarFalha(item.repo, detalhe);
       resolve({ ok, detalhe });
     };
 
     filho.on('error', (e) => finalizar(false, `nao consegui executar o codebase-memory: ${e.message}`));
     filho.on('close', (code) => {
-      if (encerrado) return finalizar(false, `passou de ${TIMEOUT_REPO_MS / 60000} min e foi interrompido`);
+      if (encerrado) return finalizar(false, `passou de ${timeoutRepoMs(item.repo) / 60000} min e foi interrompido`);
       let texto = '';
       let erro = '';
       try {
@@ -398,6 +431,21 @@ function enfileirar(itens: ItemFila[], naFrente: boolean, origem: string): numbe
  * Verificacao automatica (a cada 15 min, dentro do servico): repos NOVOS no disco
  * (clone) sem indice entram primeiro; depois os que mudaram desde o indice (pull).
  */
+const suspensosAvisados = new Set<string>();
+function avisarSuspenso(repo: string): void {
+  const k = repo.toLowerCase();
+  if (suspensosAvisados.has(k)) return;
+  suspensosAvisados.add(k);
+  const s = listarSuspensos().find((x) => x.repo === k);
+  log({
+    caso: 'indexacao',
+    status: 'indexacao_suspensa',
+    repo,
+    falhas: s?.falhas,
+    resumo: `Verificacao automatica nao enfileira mais ${repo}: ${s?.falhas ?? '?'} falha(s) seguida(s) de indexacao. Para tentar de novo, use "Reindexar agora" na tela.`,
+  });
+}
+
 export function verificacaoAutomatica(): void {
   try {
     const pausa = indexacaoAutoPausada();
@@ -408,8 +456,24 @@ export function verificacaoAutomatica(): void {
       return;
     }
     const repos = descobrirRepos();
-    const semIndice = repos.filter((r) => !indiceExistente(r.caminho));
-    const desatualizados = repos.filter((r) => indiceDesatualizado(r.caminho));
+    // Repo cujo indexador caiu (crash) nas ultimas 24 h nao volta sozinho para a fila (cada tentativa gasta horas de CPU).
+    // Para tentar de novo: "Reindexar agora" na tela. Depois de 24 h a verificacao tenta de novo.
+    const limite = Date.now() - 24 * 3600_000;
+    const caiu = new Set<string>();
+    for (const x of estado.resultados) {
+      if (new Date(x.quando).getTime() < limite) continue;
+      if (x.status === 'erro' && /crash/i.test(x.detalhe)) caiu.add(x.repo.toLowerCase());
+      else if (x.status === 'ok') caiu.delete(x.repo.toLowerCase());
+    }
+    // Circuit breaker: repo com falhas seguidas (CBM_MAX_FALHAS_AUTO, padrao 2) nao volta sozinho; so por pedido manual.
+    const elegivel = (r: { repo: string }) => {
+      if (caiu.has(r.repo.toLowerCase())) return false;
+      if (deveReenfileirarAuto(r.repo)) return true;
+      avisarSuspenso(r.repo);
+      return false;
+    };
+    const semIndice = repos.filter((r) => !indiceExistente(r.caminho) && elegivel(r));
+    const desatualizados = repos.filter((r) => indiceDesatualizado(r.caminho) && elegivel(r));
     const n1 = semIndice.length ? enfileirar(semIndice, false, 'Verificacao automatica (sem indice)') : 0;
     const n2 = desatualizados.length ? enfileirar(desatualizados, false, 'Verificacao automatica (repo atualizado)') : 0;
     estado.ultimaVerificacao = new Date().toISOString();
@@ -757,7 +821,7 @@ interface LinhaCatalogo {
   grupoSugerido: string;
   pastaSugerida: string;
   /** Ultimo pedido feito pelo Hub para este repo (clonar/atualizar) e o resultado. */
-  pedido: { acao: string; grupo?: string; pasta?: string; solicitadoEm: string; status: string; detalhe?: string; quando?: string } | null;
+  pedido: { acao: string; grupo?: string; pasta?: string; solicitadoEm: string; status: string; detalhe?: string; quando?: string; pendenteDuplicado?: boolean } | null;
   /** O branch principal no GitHub esta a frente do clone local (validacao a cada 3h). */
   atrasadoNoGitHub: boolean;
 }
@@ -799,7 +863,14 @@ function pedidosPorRepo(): Map<string, NonNullable<LinhaCatalogo['pedido']>> {
   const m = new Map<string, NonNullable<LinhaCatalogo['pedido']>>();
   for (const p of lerJsonl<PedidoHub>(ARQ_PEDIDOS())) {
     const r = res.get(p.id);
-    m.set(p.repo.toLowerCase(), {
+    const chave = p.repo.toLowerCase();
+    const anterior = m.get(chave);
+    // Pedido repetido ainda pendente: mantem o resultado do pedido anterior (mesma acao) que ja foi processado.
+    if (!r && anterior && anterior.acao === p.acao && anterior.status !== 'solicitado') {
+      m.set(chave, { ...anterior, pendenteDuplicado: true });
+      continue;
+    }
+    m.set(chave, {
       acao: p.acao,
       grupo: p.grupo,
       pasta: p.pasta,
@@ -810,6 +881,16 @@ function pedidosPorRepo(): Map<string, NonNullable<LinhaCatalogo['pedido']>> {
     });
   }
   return m;
+}
+
+/** Pedidos (acao|repo) gravados que a tarefa ainda nao processou. */
+function pedidosPendentes(): Set<string> {
+  const feitos = new Set(lerJsonl<ResultadoHub>(ARQ_RESULTADOS()).map((r) => r.id));
+  return new Set(
+    lerJsonl<PedidoHub>(ARQ_PEDIDOS())
+      .filter((p) => !feitos.has(p.id))
+      .map((p) => `${p.acao}|${p.repo.toLowerCase()}`),
+  );
 }
 
 /** Equipes genericas de ACESSO (todo mundo esta nelas): nao servem para escolher a pasta. */
@@ -1087,6 +1168,7 @@ export function criarRotasIndexacao(): Router {
       feitosNestaRodada: ok,
       errosNestaRodada: erros.length,
       aquecedor: estadoAquecedor,
+      suspensos: listarSuspensos(),
       alertas: {
         clonadosSemIndice: semIndiceLista.length,
         clonadosSemIndiceForaDaFila: semIndiceLista.filter((r) => !naFilaSet.has(r.toLowerCase())).length,
@@ -1171,6 +1253,8 @@ export function criarRotasIndexacao(): Router {
     const paraTarefa: { acao: 'clonar' | 'atualizar'; repo: string; pasta?: string; grupo?: string }[] = [];
     const reindexar: ItemFila[] = [];
     const recusados: string[] = [];
+    const jaPendentes: string[] = [];
+    const pendentes = pedidosPendentes();
     for (const bruto of itens) {
       const i = (bruto || {}) as { acao?: string; repo?: string; pasta?: string; grupo?: string };
       const nome = String(i.repo || '').trim();
@@ -1183,10 +1267,12 @@ export function criarRotasIndexacao(): Router {
         const pedida = String(i.pasta || i.grupo || l.pastaSugerida || '').replace(/\\/g, '/');
         const v = validarPastaDestino(pedida);
         if (!v.ok) { recusados.push(`${l.repo}: pasta "${pedida}" invalida (${v.erro})`); continue; }
+        if (pendentes.has(`clonar|${l.repo.toLowerCase()}`)) { jaPendentes.push(l.repo); continue; }
         paraTarefa.push({ acao: 'clonar', repo: l.repo, pasta: v.rel });
       } else if (i.acao === 'atualizar') {
         const real = localizarRepo(l.repo);
         if (!real) { recusados.push(`${l.repo}: nao esta clonado`); continue; }
+        if (pendentes.has(`atualizar|${l.repo.toLowerCase()}`)) { jaPendentes.push(l.repo); continue; }
         paraTarefa.push({ acao: 'atualizar', repo: l.repo, pasta: real.pasta, grupo: real.produto });
       } else if (i.acao === 'reindexar') {
         const real = localizarRepo(l.repo);
@@ -1210,8 +1296,10 @@ export function criarRotasIndexacao(): Router {
         [
           n ? `${n} pedido(s) gravado(s) e a tarefa da sua conta foi acionada para começar agora (se já estiver rodando, ela pega estes pedidos na sequência). O Hub reindexa cada repositório assim que ele for baixado. Acompanhe no quadro "Downloads pela sua conta".` : '',
           reindexar.length ? `${reindexar.length} repo(s) na frente da fila de indexacao.` : '',
+          jaPendentes.length ? `${jaPendentes.length} ja estavam aguardando a tarefa (nao repetidos).` : '',
         ].filter(Boolean).join(' ') || 'Nada a fazer.',
       recusados,
+      jaPendentes,
     });
   });
 

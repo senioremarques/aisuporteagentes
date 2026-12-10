@@ -1,5 +1,5 @@
 # Catalogo compacto de repositorios (gerado pelo Hub)
-Gerado em 30/11/2026, 15:45:22. 832 repositorios em 20 pastas; 832 com indice no Hub (marca [I]).
+Gerado em 10/12/2026, 13:22:05. 832 repositorios em 20 pastas; 832 com indice no Hub (marca [I]).
 CAMINHO de um repo: C:/Users/Evan.Marques/Desktop/Workspace/Projetos/Repositorios/<pasta do titulo ##>/<repo>
 PROJECT no indice (search_code/search_graph/get_code_snippet): o caminho acima sem ":" e com "/", "\" e espacos trocados por "-".
   Ex.: C-Users-Evan.Marques-Desktop-Workspace-Projetos-Repositorios-Gestao-de-pessoas-HCM-X-snr-remuneracao-backend

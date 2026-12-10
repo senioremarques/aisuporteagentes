@@ -192,6 +192,11 @@
           ↻ Tentar de novo
         </button>
       }
+      @if (retomada() && !processando()) {
+        <button type="button" class="btn-retentar btn-continuar" (click)="continuarDeOndeParou()">
+          ▶ Continuar de onde parou
+        </button>
+      }
     </div>
   }
 </div>
@@ -200,7 +205,7 @@
 <div class="input-barra">
   <label class="clipe" title="Anexar PDF ou imagens">
     📎
-    <input type="file" multiple accept=".txt,.md,.pdf,.png,.jpg,.jpeg" (change)="onAnexo($event)" hidden />
+    <input type="file" multiple [attr.accept]="acceptAnexos" (change)="onAnexo($event)" hidden />
   </label>
   <div class="campo-wrap">
     @if (anexos().length) {

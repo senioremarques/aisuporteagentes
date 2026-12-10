@@ -6,7 +6,7 @@ import { HubApiService } from '../../core/hub-api.service';
 import { ImagemTarefa, RascunhoTarefa, TipoTarefa } from '../../core/models';
 import { copiarHtml } from '../../core/markdown';
 import { textoAlertaObrigatorios } from '../../core/obrigatorios';
-import { ImagensCaso } from '../../shared/imagens-caso/imagens-caso';
+import { AnexosCaso, separarAnexos } from '../../shared/anexos-caso/anexos-caso';
 import { tarefaHtml, tarefaTexto } from './template-tarefa';
 
 type Estado = 'form' | 'processando' | 'rascunho';
@@ -28,11 +28,11 @@ const OBRIGATORIOS_INCIDENTE = [
   'Tenant',
   'Cliente',
   'Módulo',
+  'Artefato, rotina ou local',
   'Impacto no negócio',
   'Contorno temporário',
-  'Simulação interna',
-  'Tenant interno da simulação',
-  'Prints (ao menos 1)',
+  'Simulação interna realizada (Sim/Não)',
+  'Se Sim: descrição e tenant ou ambiente interno; se Não: motivo',
 ];
 
 const OBRIGATORIOS_SERVICO = [
@@ -74,7 +74,7 @@ const TIPOS: OpcaoTipo[] = [
  */
 @Component({
   selector: 'app-tarefa',
-  imports: [FormsModule, RouterLink, ImagensCaso],
+  imports: [FormsModule, RouterLink, AnexosCaso],
   templateUrl: './tarefa.html',
   styleUrl: './tarefa.scss',
 })
@@ -107,8 +107,19 @@ export class Tarefa {
   paginaDocumentacao = signal('');
   simulacao = signal('');
   tenantInterno = signal('');
-  imagens = signal<File[]>([]);
-  enviarImagens = signal(false);
+  /** Texto do ambiente quando a opcao "Outro" esta selecionada. */
+  ambienteOutro = signal('');
+  /**
+   * Demais campos do template (texto), por chave com o mesmo nome enviado ao backend:
+   * analistaResponsavel, resumo, artefato, chamadas, severidade, justificativaSeveridade, passos,
+   * motivoSemPassos, resultadoEsperado, resultadoObtido, navegador, frequencia, desdeQuando,
+   * tentativas, dataHora, evidenciaNaoObtida, integracao, comportamentoIntegracao,
+   * simulacaoRealizada ('sim' | 'nao'), ambienteInterno, motivoNaoSimulou, origemProblema,
+   * servicoSolicitado, impactoOperacional/Legal/Financeiro/Negocio, novaDocumentacao, solucao, origem.
+   */
+  extras = signal<Record<string, string>>({});
+  /** Anexos adicionais (.har, planilha, Word, PDF, imagens avulsas ou coladas). */
+  anexos = signal<File[]>([]);
 
   // ---- Rascunho ----
   tarefaId = signal<string | null>(null);
@@ -127,6 +138,7 @@ export class Tarefa {
   /** So Incidente e Erro tem simulacao interna, contorno e ambiente do cliente. */
   temSimulacao = computed(() => this.tipo() === 'incidente' || this.tipo() === 'erro');
   ehServico = computed(() => this.tipo() === 'servico');
+  ehDocumentacao = computed(() => this.tipo() === 'documentacao');
   tituloPagina = computed(() => {
     const o = this.opcaoTipo();
     return o ? `Criador de tarefas - ${o.nome}` : 'Criador de tarefas';
@@ -138,32 +150,78 @@ export class Tarefa {
   podeGerar = computed(
     () =>
       !!this.tipo() &&
-      (this.temSimulacao() ||
-        !!this.ticket() || !!this.relato().trim() || this.imagens().length > 0 || !!this.har()),
+      (this.temSimulacao() || this.ehServico() || this.ehDocumentacao() ||
+        !!this.ticket() || !!this.relato().trim() || this.anexos().length > 0 || !!this.har()),
   );
 
   /** True depois do 1o clique em "Gerar" com obrigatorio faltando. */
   tentouEnviar = signal(false);
 
-  /** Incidente/Erro: todos os campos de entrada obrigatorios, exceto o .har (espelha o back). */
-  faltando = computed<{ chave: string; rotulo: string }[]>(() => {
-    if (!this.temSimulacao()) return [];
-    const amb = this.ambiente();
-    const checks: [string, string, boolean][] = [
-      ['ticket', 'Ticket do Zendesk (PDF)', !!this.ticket()],
-      ['relato', 'Relato / contexto', !!this.relato().trim()],
-      ['ambiente', 'Ambiente', amb === 'Produção' || amb === 'Homologação'],
-      ['tenant', 'Tenant', !!this.tenant().trim()],
-      ['clienteNome', 'Cliente', !!this.clienteNome().trim()],
-      ['contexto', 'Módulo', !!this.contexto().trim()],
-      ['impacto', 'Impacto no negócio', !!this.impacto().trim()],
-      ['contorno', 'Contorno temporário', !!this.contorno().trim()],
-      ['simulacao', 'Simulação interna', !!this.simulacao().trim()],
-      ['tenantInterno', 'Tenant interno da simulação', !!this.tenantInterno().trim()],
-      ['imagens', 'Prints (ao menos 1)', this.imagens().length > 0],
-    ];
-    return checks.filter((c) => !c[2]).map((c) => ({ chave: c[0], rotulo: c[1] }));
+  /**
+   * Campos obrigatorios do tipo escolhido (espelha faltandoEntrada* de app/api/src/domain/tarefa.ts;
+   * o backend e quem valida). Incidente/Erro: todos, exceto o .har. Servico e Documentacao: os
+   * marcados no template. Cada item: [chave, rotulo, preenchido].
+   */
+  private checks = computed<[string, string, boolean][]>(() => {
+    const tem = (k: string) => !!this.v(k).trim();
+    if (this.temSimulacao()) {
+      const real = this.v('simulacaoRealizada');
+      const l: [string, string, boolean][] = [
+        ['ticket', 'Ticket do Zendesk (PDF)', !!this.ticket()],
+        ['relato', 'Relato / contexto', !!this.relato().trim()],
+        ['ambiente', 'Ambiente', !!this.ambienteEnviado()],
+        ['tenant', 'Tenant', !!this.tenant().trim()],
+        ['clienteNome', 'Cliente', !!this.clienteNome().trim()],
+        ['contexto', 'Módulo', !!this.contexto().trim()],
+        ['artefato', 'Artefato, rotina ou local', tem('artefato')],
+        ['impacto', 'Impacto no negócio', !!this.impacto().trim()],
+        ['contorno', 'Contorno temporário', !!this.contorno().trim()],
+        ['simulacaoRealizada', 'Foi realizada simulação interna?', real === 'sim' || real === 'nao'],
+      ];
+      if (real === 'sim') {
+        l.push(['simulacao', 'Simulação interna', !!this.simulacao().trim()]);
+        l.push(['tenantInterno', 'Tenant ou ambiente interno da simulação', !!(this.tenantInterno().trim() || tem('ambienteInterno'))]);
+      } else if (real === 'nao') {
+        l.push(['motivoNaoSimulou', 'Motivo de não ter simulado', tem('motivoNaoSimulou')]);
+      }
+      return l;
+    }
+    if (this.ehServico()) {
+      return [
+        ['tenantOuCliente', 'Tenant ou cliente', !!(this.tenant().trim() || this.clienteNome().trim())],
+        ['origemProblema', 'Origem do problema', tem('origemProblema')],
+        ['servicoSolicitado', 'Descrição do serviço solicitado', tem('servicoSolicitado')],
+        [
+          'impacto',
+          'Impacto ao cliente (ao menos uma categoria)',
+          ['impactoOperacional', 'impactoLegal', 'impactoFinanceiro', 'impactoNegocio'].some(tem),
+        ],
+      ];
+    }
+    if (this.ehDocumentacao()) {
+      return [
+        ['artefato', 'Artefatos', tem('artefato')],
+        ['resultadoObtido', 'Descrição do problema da documentação', tem('resultadoObtido')],
+      ];
+    }
+    return [];
   });
+
+  faltando = computed<{ chave: string; rotulo: string }[]>(() =>
+    this.checks().filter((c) => !c[2]).map((c) => ({ chave: c[0], rotulo: c[1] })),
+  );
+
+  /** Valor de um campo de `extras` (vazio se ainda nao preenchido). */
+  v(chave: string): string {
+    return this.extras()[chave] ?? '';
+  }
+
+  set(chave: string, valor: string): void {
+    this.extras.update((e) => ({ ...e, [chave]: valor }));
+  }
+
+  /** Ambiente que vai ao backend: Producao, Homologacao ou o texto de "Outro" (vazio se sem texto). */
+  ambienteEnviado = computed(() => (this.ambiente() === 'Outro' ? this.ambienteOutro().trim() : this.ambiente()));
 
   /** Aviso de topo; some sozinho quando o analista completa os campos. */
   alertaObrigatorios = computed<string | null>(() =>
@@ -220,19 +278,24 @@ export class Tarefa {
       tipo: this.tipo()!,
       tarefaId: this.tarefaId() ?? undefined,
       relato: this.relato().trim(),
-      ambiente: this.ehServico() ? '' : this.ambiente(),
+      ambiente: this.ehServico() ? '' : this.ambienteEnviado(),
       tenant: this.tenant().trim(),
       clienteNome: this.clienteNome().trim(),
       contexto: this.contexto().trim(),
-      impacto: this.impacto().trim(),
+      impacto: this.ehServico() ? '' : this.impacto().trim(),
       contorno: this.temSimulacao() ? this.contorno().trim() : '',
       paginaDocumentacao: this.tipo() === 'documentacao' ? this.paginaDocumentacao().trim() : '',
       simulacao: this.temSimulacao() ? this.simulacao().trim() : '',
       tenantInterno: this.temSimulacao() ? this.tenantInterno().trim() : '',
-      enviarImagens: this.enviarImagens(),
+      ...this.extrasDoTipo(),
     } as Record<string, string | boolean | object | undefined>;
 
-    this.api.gerarTarefa(campos, this.ticket(), this.imagens(), this.har()).subscribe({
+    // Imagens vao em 'imagens'; um .har escolhido nos anexos vale se o campo dedicado estiver vazio.
+    const sep = separarAnexos(this.anexos(), true);
+    // Com o campo dedicado preenchido, o .har dos anexos segue em 'anexos' (o backend junta os dois).
+    const har = this.har() ?? sep.har;
+    const outros = this.har() && sep.har ? [...sep.outros, sep.har] : sep.outros;
+    this.api.gerarTarefa(campos, this.ticket(), sep.imagens, har, outros).subscribe({
       next: (resp) => {
         this.tarefaId.set(resp.tarefaId);
         this.rascunho.set(resp.rascunho);
@@ -280,7 +343,28 @@ export class Tarefa {
     this.paginaDocumentacao.set('');
     this.simulacao.set('');
     this.tenantInterno.set('');
-    this.imagens.set([]);
+    this.ambienteOutro.set('');
+    this.extras.set({});
+    this.anexos.set([]);
+  }
+
+  /** Campos de `extras` que pertencem ao tipo escolhido (o backend tambem zera o que sobra). */
+  private extrasDoTipo(): Record<string, string> {
+    const por: Record<string, string[]> = {
+      incidente: [
+        'analistaResponsavel', 'resumo', 'artefato', 'chamadas', 'severidade', 'justificativaSeveridade',
+        'passos', 'motivoSemPassos', 'resultadoEsperado', 'resultadoObtido', 'navegador', 'frequencia',
+        'desdeQuando', 'tentativas', 'dataHora', 'evidenciaNaoObtida', 'integracao',
+        'comportamentoIntegracao', 'simulacaoRealizada', 'ambienteInterno', 'motivoNaoSimulou',
+      ],
+      servico: ['origemProblema', 'servicoSolicitado', 'impactoOperacional', 'impactoLegal', 'impactoFinanceiro', 'impactoNegocio'],
+      documentacao: ['artefato', 'resultadoObtido', 'novaDocumentacao', 'solucao', 'origem'],
+    };
+    const t = this.tipo();
+    const chaves = por[t === 'erro' ? 'incidente' : (t ?? '')] ?? [];
+    const out: Record<string, string> = {};
+    for (const k of chaves) out[k] = this.v(k).trim();
+    return out;
   }
 
   /** Quantas pendencias sao obrigatorias (as demais so aparecem em "O que falta"). */

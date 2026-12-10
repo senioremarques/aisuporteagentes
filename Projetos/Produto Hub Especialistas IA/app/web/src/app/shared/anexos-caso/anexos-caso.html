@@ -1,0 +1,43 @@
+<div class="anexos">
+  <label class="titulo-campo" for="anexos-caso-input">{{ rotulo() }}</label>
+  <div class="zona">
+    <input id="anexos-caso-input" type="file" multiple [attr.accept]="accept"
+           (change)="onSelecionar($event)" aria-describedby="anexos-caso-ajuda" />
+    <span class="dica">ou cole um print com <kbd>Ctrl</kbd>+<kbd>V</kbd> em qualquer ponto da tela</span>
+  </div>
+  <small id="anexos-caso-ajuda" class="ajuda">
+    Aceita TXT, MD, CSV, LOG, JSON, HAR, PDF, Word (.docx), Excel (.xlsx) e imagens PNG/JPG. Até
+    {{ maxArquivos }} arquivos, 10 MB cada (.har até 40 MB). Os prints que estão dentro do PDF do
+    ticket já são lidos automaticamente, na posição em que aparecem. Para imagens avulsas, diga
+    nas observações a que cada uma se refere (ex.: "print-colado-1 = cadastro do ciclo").
+  </small>
+  @if (lista().length) {
+    <ul class="lista" aria-label="Arquivos selecionados">
+      @for (p of lista(); track p.arquivo; let i = $index) {
+        <li class="item">
+          @if (p.url) {
+            <img [src]="p.url" [alt]="'Prévia de ' + p.arquivo.name" />
+          }
+          <span class="nome" [title]="p.arquivo.name">{{ p.arquivo.name }}</span>
+          <span class="tam">{{ tamanho(p.arquivo.size) }}</span>
+          <button type="button" class="remover" (click)="remover(i)" [attr.aria-label]="'Remover ' + p.arquivo.name">×</button>
+        </li>
+      }
+    </ul>
+  }
+  @if (aviso()) {
+    <small class="aviso" role="status">{{ aviso() }}</small>
+  }
+  @if (permitirVisual()) {
+    <label class="chk">
+      <input type="checkbox" [checked]="enviar()" (change)="enviar.set($any($event.target).checked)" />
+      Enviar imagens ao agente (leitura visual)
+    </label>
+    <small class="ajuda">
+      Desmarcado: o agente usa só o texto lido dos prints por OCR local, sem custo extra.
+      Marcado: além do OCR, o agente pode abrir até 5 prints que julgar importantes para conferir
+      valores e telas. Cada print aberto consome créditos do Kiro. Vale para os prints do PDF e
+      para as imagens deste campo.
+    </small>
+  }
+</div>

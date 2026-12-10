@@ -16,7 +16,6 @@ obrigatórias e têm precedência sobre conveniência técnica.
 - Permitido sem pedir (autorizado pelo Evan), SEMPRE avisando antes o quê e por quê:
   `Restart-Service HubAPI` / `Restart-Service HubNginx` quando um build/config exigir. Antes,
   checar `Get-Process kiro-cli` (não derrubar análise em andamento); depois, validar `/api/health`.
-  Detalhes em `transparencia-acoes.md`.
 
 ## 2. Como testar o Hub (sem levantar alertas)
 

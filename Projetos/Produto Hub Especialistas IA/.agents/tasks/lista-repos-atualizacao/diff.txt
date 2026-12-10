@@ -1,0 +1,181 @@
+﻿diff --git a/Projetos/Produto Hub Especialistas IA/app/api/src/indexacao.ts b/Projetos/Produto Hub Especialistas IA/app/api/src/indexacao.ts
+index 3b20d28..769a288 100644
+--- a/Projetos/Produto Hub Especialistas IA/app/api/src/indexacao.ts	
++++ b/Projetos/Produto Hub Especialistas IA/app/api/src/indexacao.ts	
+@@ -57,5 +57,6 @@ function arqPausaAuto(): string {
+ 
+ /** Teto por repositorio (repo gigante nao pode prender a fila para sempre). */
+-const TIMEOUT_REPO_MS = Number(process.env.CBM_TIMEOUT_REPO_MS || 20 * 60_000);
++// Lido na hora de usar (o .env so e carregado depois dos imports).
++const timeoutRepoMs = () => Number(process.env.CBM_TIMEOUT_REPO_MS || 20 * 60_000);
+ 
+ const ARQ_ESTADO = join(CAMINHOS_LOG.dirLogs, 'indexacao.json');
+@@ -244,15 +245,26 @@ function indexarUm(item: ItemFila, modo: Modo): Promise<{ ok: boolean; detalhe:
+     });
+     let encerrado = false;
++    let finalizado = false;
++    let timerPreso: ReturnType<typeof setTimeout> | undefined;
+     const timer = setTimeout(() => {
+       encerrado = true;
+       try {
+-        spawn('taskkill', ['/PID', String(filho.pid), '/T', '/F'], { windowsHide: true });
++        const k = spawn('taskkill', ['/PID', String(filho.pid), '/T', '/F'], { windowsHide: true });
++        k.on('error', () => { /* ignora: o temporizador abaixo libera a fila */ });
+       } catch {
+         /* ignora */
+       }
+-    }, TIMEOUT_REPO_MS);
++      // Se o processo nao fechar apos o encerramento, libera a fila mesmo assim (antes ficava presa no await).
++      timerPreso = setTimeout(() => {
++        log({ caso: 'indexacao', status: 'indexacao_processo_preso', repo: item.repo, resumo: `Processo de indexacao de ${item.repo} (pid ${filho.pid}) nao respondeu ao encerramento; fila liberada.` });
++        finalizar(false, `passou de ${timeoutRepoMs() / 60000} min; o processo nao respondeu ao encerramento (fila liberada)`);
++      }, 60_000);
++    }, timeoutRepoMs());
+ 
+     const finalizar = (ok: boolean, detalhe: string) => {
++      if (finalizado) return;
++      finalizado = true;
+       clearTimeout(timer);
++      if (timerPreso) clearTimeout(timerPreso);
+       try {
+         closeSync(fdOut);
+@@ -273,5 +285,5 @@ function indexarUm(item: ItemFila, modo: Modo): Promise<{ ok: boolean; detalhe:
+     filho.on('error', (e) => finalizar(false, `nao consegui executar o codebase-memory: ${e.message}`));
+     filho.on('close', (code) => {
+-      if (encerrado) return finalizar(false, `passou de ${TIMEOUT_REPO_MS / 60000} min e foi interrompido`);
++      if (encerrado) return finalizar(false, `passou de ${timeoutRepoMs() / 60000} min e foi interrompido`);
+       let texto = '';
+       let erro = '';
+@@ -758,5 +770,5 @@ interface LinhaCatalogo {
+   pastaSugerida: string;
+   /** Ultimo pedido feito pelo Hub para este repo (clonar/atualizar) e o resultado. */
+-  pedido: { acao: string; grupo?: string; pasta?: string; solicitadoEm: string; status: string; detalhe?: string; quando?: string } | null;
++  pedido: { acao: string; grupo?: string; pasta?: string; solicitadoEm: string; status: string; detalhe?: string; quando?: string; pendenteDuplicado?: boolean } | null;
+   /** O branch principal no GitHub esta a frente do clone local (validacao a cada 3h). */
+   atrasadoNoGitHub: boolean;
+@@ -800,5 +812,12 @@ function pedidosPorRepo(): Map<string, NonNullable<LinhaCatalogo['pedido']>> {
+   for (const p of lerJsonl<PedidoHub>(ARQ_PEDIDOS())) {
+     const r = res.get(p.id);
+-    m.set(p.repo.toLowerCase(), {
++    const chave = p.repo.toLowerCase();
++    const anterior = m.get(chave);
++    // Pedido repetido ainda pendente: mantem o resultado do pedido anterior (mesma acao) que ja foi processado.
++    if (!r && anterior && anterior.acao === p.acao && anterior.status !== 'solicitado') {
++      m.set(chave, { ...anterior, pendenteDuplicado: true });
++      continue;
++    }
++    m.set(chave, {
+       acao: p.acao,
+       grupo: p.grupo,
+@@ -813,4 +832,14 @@ function pedidosPorRepo(): Map<string, NonNullable<LinhaCatalogo['pedido']>> {
+ }
+ 
++/** Pedidos (acao|repo) gravados que a tarefa ainda nao processou. */
++function pedidosPendentes(): Set<string> {
++  const feitos = new Set(lerJsonl<ResultadoHub>(ARQ_RESULTADOS()).map((r) => r.id));
++  return new Set(
++    lerJsonl<PedidoHub>(ARQ_PEDIDOS())
++      .filter((p) => !feitos.has(p.id))
++      .map((p) => `${p.acao}|${p.repo.toLowerCase()}`),
++  );
++}
++
+ /** Equipes genericas de ACESSO (todo mundo esta nelas): nao servem para escolher a pasta. */
+ const RE_EQUIPE_GENERICA = /readonly|read-only|-arq|arq-|sre|manutencao|-read$|-write$|admin|all|todos/i;
+@@ -1172,4 +1201,6 @@ export function criarRotasIndexacao(): Router {
+     const reindexar: ItemFila[] = [];
+     const recusados: string[] = [];
++    const jaPendentes: string[] = [];
++    const pendentes = pedidosPendentes();
+     for (const bruto of itens) {
+       const i = (bruto || {}) as { acao?: string; repo?: string; pasta?: string; grupo?: string };
+@@ -1184,8 +1215,10 @@ export function criarRotasIndexacao(): Router {
+         const v = validarPastaDestino(pedida);
+         if (!v.ok) { recusados.push(`${l.repo}: pasta "${pedida}" invalida (${v.erro})`); continue; }
++        if (pendentes.has(`clonar|${l.repo.toLowerCase()}`)) { jaPendentes.push(l.repo); continue; }
+         paraTarefa.push({ acao: 'clonar', repo: l.repo, pasta: v.rel });
+       } else if (i.acao === 'atualizar') {
+         const real = localizarRepo(l.repo);
+         if (!real) { recusados.push(`${l.repo}: nao esta clonado`); continue; }
++        if (pendentes.has(`atualizar|${l.repo.toLowerCase()}`)) { jaPendentes.push(l.repo); continue; }
+         paraTarefa.push({ acao: 'atualizar', repo: l.repo, pasta: real.pasta, grupo: real.produto });
+       } else if (i.acao === 'reindexar') {
+@@ -1211,6 +1244,8 @@ export function criarRotasIndexacao(): Router {
+           n ? `${n} pedido(s) gravado(s) e a tarefa da sua conta foi acionada para come├ºar agora (se j├í estiver rodando, ela pega estes pedidos na sequ├¬ncia). O Hub reindexa cada reposit├│rio assim que ele for baixado. Acompanhe no quadro "Downloads pela sua conta".` : '',
+           reindexar.length ? `${reindexar.length} repo(s) na frente da fila de indexacao.` : '',
++          jaPendentes.length ? `${jaPendentes.length} ja estavam aguardando a tarefa (nao repetidos).` : '',
+         ].filter(Boolean).join(' ') || 'Nada a fazer.',
+       recusados,
++      jaPendentes,
+     });
+   });
+diff --git a/Projetos/Produto Hub Especialistas IA/app/web/src/app/pages/indice/indice.ts b/Projetos/Produto Hub Especialistas IA/app/web/src/app/pages/indice/indice.ts
+index 655e2cc..80cf788 100644
+--- a/Projetos/Produto Hub Especialistas IA/app/web/src/app/pages/indice/indice.ts	
++++ b/Projetos/Produto Hub Especialistas IA/app/web/src/app/pages/indice/indice.ts	
+@@ -283,4 +283,5 @@ function normalizar(s: string | null | undefined): string {
+             </select>
+             <button class="btn btn-tertiary" type="button" (click)="carregarCatalogo()" [disabled]="carregandoCat()">Atualizar lista</button>
++            @if (listaAtualizadaEm()) { <span class="det">lista atualizada ├ás {{ listaAtualizadaEm() }}</span> }
+           </div>
+           <p class="rodape">
+@@ -944,4 +945,5 @@ export class Indice implements OnInit, OnDestroy {
+   situacaoRepo(r: any): { texto: string; classe: string } {
+     const p = r.pedido;
++    if (p && p.status === 'ok' && p.pendenteDuplicado) return { texto: 'Atualizado (pedido repetido ainda na fila)', classe: 'indexado' };
+     if (p && p.status === 'solicitado') return { texto: `${p.acao === 'clonar' ? 'Clone' : 'Atualiza├º├úo'} solicitado(a) ΓÇö aguardando sua tarefa`, classe: 'aguardando_clone' };
+     if (p && p.status === 'erro' && Date.now() - new Date(p.quando || 0).getTime() < 86_400_000) return { texto: `Pedido falhou: ${p.detalhe || ''}`, classe: 'nao_existe_no_github' };
+@@ -955,6 +957,30 @@ export class Indice implements OnInit, OnDestroy {
+   }
+ 
+-  carregarCatalogo(): void {
+-    this.carregandoCat.set(true);
++  /** Hora da ultima carga da lista (mostrada ao lado de "Atualizar lista"). */
++  listaAtualizadaEm = signal<string | null>(null);
++  private assinaturaLista = '';
++  private ultimaCargaListaMs = 0;
++  private cargaListaEmCurso = false;
++
++  /**
++   * Lista ja aberta: recarrega sozinha (em silencio) quando o progresso dos downloads muda
++   * (resultado novo / pendentes / atualizacoes no GitHub / fila), no maximo 1 vez a cada 30 s.
++   * Lista nunca aberta continua sob demanda.
++   */
++  private recarregarListaSeMudou(st: any): void {
++    const assinatura = [st?.downloads?.ultimoResultadoEm, st?.downloads?.pendentes, st?.alertas?.atualizadosNoGitHub, st?.naFila].join('|');
++    const mudou = assinatura !== this.assinaturaLista;
++    this.assinaturaLista = assinatura;
++    if (!mudou || !this.catalogo().length || this.cargaListaEmCurso) return;
++    if (Date.now() - this.ultimaCargaListaMs < 30_000) {
++      this.assinaturaLista = ''; // tenta de novo no proximo ciclo (a mudanca nao se perde)
++      return;
++    }
++    this.carregarCatalogo(true);
++  }
++
++  carregarCatalogo(silencioso = false): void {
++    if (!silencioso) this.carregandoCat.set(true);
++    this.cargaListaEmCurso = true;
+     this.api.indiceCatalogo(this.segredo).subscribe({
+       next: (r) => {
+@@ -962,8 +988,12 @@ export class Indice implements OnInit, OnDestroy {
+         this.geradoEquipesEm.set(r.geradoEquipesEm);
+         if (r.pastas?.length) this.pastasCat.set(r.pastas);
++        this.ultimaCargaListaMs = Date.now();
++        this.listaAtualizadaEm.set(new Date().toLocaleTimeString('pt-BR'));
++        this.cargaListaEmCurso = false;
+         this.carregandoCat.set(false);
+       },
+       error: () => {
+-        this.erro.set('N├úo consegui carregar a lista de reposit├│rios.');
++        if (!silencioso) this.erro.set('N├úo consegui carregar a lista de reposit├│rios.');
++        this.cargaListaEmCurso = false;
+         this.carregandoCat.set(false);
+       },
+@@ -1085,4 +1115,5 @@ export class Indice implements OnInit, OnDestroy {
+         this.pct.set(st.reposNoDisco ? Math.round((st.reposComIndice / st.reposNoDisco) * 100) : 0);
+         this.erro.set(null);
++        this.recarregarListaSeMudou(st);
+       },
+       error: (e) => this.erro.set(e?.status === 401 ? 'Segredo de admin inv├ílido.' : 'N├úo consegui ler o status do ├¡ndice.'),
+

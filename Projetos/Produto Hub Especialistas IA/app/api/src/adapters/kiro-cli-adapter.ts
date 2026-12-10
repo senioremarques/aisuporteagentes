@@ -15,6 +15,7 @@ import { log } from '../services/log.js';
 import { catalogoParaLacunas, priorizarRepoPorCaminho } from '../indexacao.js';
 import { detectarLacunaCodigo, gravarLacuna, removerLinhaLacuna } from '../services/lacuna-codigo.js';
 import { removerCaminhoLocal } from '../services/filtro-resposta.js';
+import { AVISO_PARCIAL, extrairParcial, resumirPesquisa } from '../services/resposta-parcial.js';
 
 /**
  * KiroCliAdapter — INTEGRACAO HEADLESS REAL VIA kiro-cli.
@@ -56,6 +57,46 @@ function timeoutDoAgente(agenteId?: string): number {
 
 /** Marca de erro por estouro de tempo, para a rota responder 504 com mensagem clara. */
 export const TIMEOUT_TAG = 'KIRO_TIMEOUT';
+
+/**
+ * Erro de timeout com o que o front precisa para o analista continuar: o sessionId da sessao
+ * cortada (para "Continuar de onde parou") e o resumo do que o agente ja tinha consultado.
+ * A mensagem continua comecando por TIMEOUT_TAG (as rotas detectam por ela).
+ */
+export class TimeoutKiroError extends Error {
+  sessionId?: string;
+  pesquisa?: string;
+  constructor(message: string, extra?: { sessionId?: string; pesquisa?: string }) {
+    super(message);
+    this.name = 'TimeoutKiroError';
+    this.sessionId = extra?.sessionId;
+    this.pesquisa = extra?.pesquisa;
+  }
+}
+
+/**
+ * Agentes de TEXTO (Markdown), que aceitam resposta parcial no corte do teto. Os que devolvem
+ * JSON (criador-tarefas, curadoria) ficam de fora: um JSON cortado quebraria o parse.
+ */
+const AGENTES_COM_RESPOSTA_PARCIAL = new Set([
+  'codigo-x-documentacao',
+  'consulta-codigo',
+  'consulta-documentacao',
+  'consulta-kcs',
+  'investigador-logs',
+]);
+
+/** Espera pelo 'close' do processo depois do runFinished (ms). Lido na hora de usar. */
+const runFinishedGracaMs = (): number => {
+  const n = Number(process.env.KIRO_RUNFINISHED_GRACA_MS || 5000);
+  return Number.isFinite(n) && n >= 0 ? n : 5000;
+};
+
+/** Minimo de caracteres para aceitar uma resposta parcial. Lido na hora de usar. */
+const parcialMinChars = (): number => {
+  const n = Number(process.env.KIRO_PARCIAL_MIN_CHARS || 600);
+  return Number.isFinite(n) && n > 0 ? n : 600;
+};
 
 /**
  * Mata a ARVORE de processos (kiro-cli + o MCP que ele spawna).
@@ -139,10 +180,40 @@ function lerConsumoDaSessao(sessionId: string | undefined, inicioMs: number): nu
  */
 const encerramentoGraciosoMs = (): number => Number(process.env.KIRO_ENCERRAMENTO_GRACIOSO_MS || 0);
 
+/** Estado por execucao (escrita do modelo, resposta final e marcos da partida). */
+interface EstadoExecucao {
+  fase?: string;
+  inicioFase?: number;
+  textoChars: number;
+  pensamentoChars: number;
+  /** Texto de agent_message_chunk desde o ultimo tool_call (limite 80 mil chars). */
+  textoRodada: string;
+  /** runFinished.data.finalText, quando chegou. */
+  finalTexto?: string;
+  /** Instante do spawn. */
+  t0?: number;
+  /** Instante do 1o dado no stdout. */
+  primeiroByteEm?: number;
+  /** Instante do 1o sinal do modelo (chunk ou tool_call). */
+  partidaEm?: number;
+  agenteKiro?: string;
+}
+
+const TEXTO_RODADA_MAX = 80_000;
+
+/** Retorno de uma execucao do kiro-cli. `parcial` = resposta cortada pelo teto de tempo. */
+interface ResultadoKiro {
+  finalText: string;
+  creditos?: number;
+  contextoPct?: number;
+  sessionId?: string;
+  parcial?: boolean;
+}
+
 /** Ferramentas acompanhadas ao vivo numa execucao (toolCallId -> estado). */
 type MapaFerramentas = Map<
   string,
-  { nome: string; inicio: number; fim?: number; descricao: string; temArgs: boolean }
+  { nome: string; inicio: number; fim?: number; descricao: string; temArgs: boolean; ok?: boolean }
 >;
 
 /**
@@ -151,7 +222,7 @@ type MapaFerramentas = Map<
  */
 function descreverFerramenta(nome: string, args?: Record<string, unknown>): string {
   const a = args || {};
-  const txt = (k: string): string => (typeof a[k] === 'string' ? String(a[k]).slice(0, 160) : '');
+  const txt = (k: string): string => (typeof a[k] === 'string' ? String(a[k]).slice(0, 400) : '');
   const lista = (k: string): string =>
     Array.isArray(a[k]) ? (a[k] as unknown[]).map(String).slice(0, 3).join(', ').slice(0, 200) : '';
   const caminho = txt('path') || txt('includePattern') || txt('directory') || txt('dir') || lista('paths');
@@ -305,16 +376,20 @@ export class KiroCliAdapter implements AgentAdapter {
       r = await rodar(false);
     }
     const { finalText, creditos, contextoPct, sessionId } = r;
+    const parcial = r.parcial === true;
     const textoBruto = this.limparPreambulo(finalText.trim());
     this.registrarReposNaoEncontrados(req.caseId, textoBruto);
     // Lacuna de codigo: detecta com o texto original (ainda com a linha LACUNA_CODIGO) e so entao
     // tira a linha tecnica do que o analista le. O Criador de Tarefas (JSON) nao e tocado.
-    this.registrarLacunaCodigo(req.caseId, textoBruto, req.agenteId, agenteKiro);
+    // Resposta parcial nao entra: o texto cortado geraria falso "nao localizado".
+    if (!parcial) this.registrarLacunaCodigo(req.caseId, textoBruto, req.agenteId, agenteKiro);
     const semLinha = req.agenteId === 'criador-tarefas' ? textoBruto : removerLinhaLacuna(textoBruto);
     const semLacuna = semLinha || textoBruto;
     // Defesa para qualquer rota: nenhum link vscode:/file: nem caminho da maquina sai do adaptador
     // (idempotente; nunca lanca). O Criador de Tarefas (JSON) passa pelo filtro profundo na rota.
-    const texto = req.agenteId === 'criador-tarefas' ? semLacuna : removerCaminhoLocal(semLacuna).texto || semLacuna;
+    const filtrado = req.agenteId === 'criador-tarefas' ? semLacuna : removerCaminhoLocal(semLacuna).texto || semLacuna;
+    // O aviso entra DEPOIS dos filtros (texto fixo do Hub, nao do modelo).
+    const texto = parcial && filtrado ? `${filtrado}\n\n---\n\n${AVISO_PARCIAL}` : filtrado;
     const tempo = ((Date.now() - inicio) / 1000).toFixed(1);
     log({
       caso: req.caseId,
@@ -327,12 +402,13 @@ export class KiroCliAdapter implements AgentAdapter {
       contextoPct: contextoPct !== undefined ? contextoPct.toFixed(1) : undefined,
       promptChars: req.prompt.length,
       sessionId: sessionId || undefined,
+      parcial: parcial ? 'sim' : undefined,
     });
 
     if (!texto) {
       throw new Error('O agente nao retornou conteudo.');
     }
-    return { texto, sessionId };
+    return parcial ? { texto, sessionId, parcial: true } : { texto, sessionId };
   }
 
   /**
@@ -409,7 +485,7 @@ export class KiroCliAdapter implements AgentAdapter {
     agenteId?: string,
     /** false = nao exige os conectores prontos (segunda tentativa apos exit 3). */
     exigirMcp = true,
-  ): Promise<{ finalText: string; creditos?: number; contextoPct?: number; sessionId?: string }> {
+  ): Promise<ResultadoKiro> {
     const agente = agenteKiro ?? this.opts.agente;
     return new Promise((resolve, reject) => {
       const args = ['chat', '--no-interactive', '--trust-all-tools', '--output-format', 'stream-json'];
@@ -449,6 +525,7 @@ export class KiroCliAdapter implements AgentAdapter {
         args.push('--resume-id', resumeId);
       }
 
+      log({ caso: caseId, status: 'spawn_kirocli', agente: agenteKiro, resumo: 'Iniciando o processo do kiro-cli' });
       const filho = spawn(this.opts.bin, args, {
         env: { ...process.env, KIRO_API_KEY: this.opts.apiKey },
         // cwd = raiz dos fontes, para os agentes enxergarem os projetos.
@@ -460,10 +537,18 @@ export class KiroCliAdapter implements AgentAdapter {
       let stderr = '';
       // Consumo de TODA execucao (concluida, erro ou timeout) e registrado no 'close'.
       const inicioExec = Date.now();
-      let cortadoPorTimeout = false;
-      let erroTimeout: Error | null = null;
       let forcado: ReturnType<typeof setTimeout> | null = null;
       let consumoRegistrado = false;
+      // Entrega unica: a promessa e resolvida/rejeitada UMA vez (timer, runFinished, close ou error),
+      // e nunca depende de o processo sair (o 'close' chegou a demorar 125 s apos o corte).
+      let resolvido = false;
+      let desfechoFinal: 'concluido' | 'timeout' = 'concluido';
+      let graca: ReturnType<typeof setTimeout> | null = null;
+      let seguranca: ReturnType<typeof setTimeout> | null = null;
+      const ferramentas: MapaFerramentas = new Map();
+      const estado = this.estadoEscrita(ferramentas);
+      estado.t0 = inicioExec;
+      estado.agenteKiro = agenteKiro;
       const registrarConsumo = (desfecho: 'concluido' | 'erro' | 'timeout'): number | undefined => {
         if (consumoRegistrado) return undefined;
         consumoRegistrado = true;
@@ -491,9 +576,45 @@ export class KiroCliAdapter implements AgentAdapter {
       // linha do stream-json e lida assim que chega, e cada ferramenta vira um
       // evento legivel no log do caso (o que fez, onde, quanto tempo levou).
       let linhaPendente = '';
-      const ferramentas: MapaFerramentas = new Map();
       const limiteMs = timeoutDoAgente(agenteId);
+
+      const montarResultado = (finalText: string, extra?: { parcial?: boolean }) => {
+        const consumo = this.extrairConsumo(stdout);
+        return {
+          finalText,
+          creditos: consumo.creditos,
+          contextoPct: consumo.contextoPct,
+          sessionId: this.extrairSessionId(stdout),
+          ...(extra?.parcial ? { parcial: true } : {}),
+        };
+      };
+      const limparTimers = () => {
+        clearTimeout(timer);
+        if (graca) clearTimeout(graca);
+      };
+      const entregar = (r: ResultadoKiro) => {
+        if (resolvido) return;
+        resolvido = true;
+        limparTimers();
+        resolve(r);
+        // Rede de seguranca: se o 'close' nunca vier, o consumo ainda e registrado.
+        if (!consumoRegistrado) {
+          seguranca = setTimeout(() => {
+            registrarConsumo(desfechoFinal);
+            this.encerrarArvore(caseId, filho, false);
+          }, 20_000);
+          seguranca.unref();
+        }
+      };
+      const falhar = (e: Error) => {
+        if (resolvido) return;
+        resolvido = true;
+        limparTimers();
+        reject(e);
+      };
+
       const timer = setTimeout(() => {
+        if (resolvido) return;
         // Antes de matar, descobre O QUE o agente estava fazendo (ultima ferramenta
         // em andamento) e quantas chamadas ja fez — para o log explicar o travamento.
         const diag = this.diagnosticarTravamento(stdout);
@@ -517,39 +638,90 @@ export class KiroCliAdapter implements AgentAdapter {
           textoChars: this.estadoEscrita(ferramentas).textoChars,
           pensamentoChars: this.estadoEscrita(ferramentas).pensamentoChars,
         });
+        const est = this.estadoEscrita(ferramentas);
+        // O runFinished ja chegou (o processo so nao saiu): a resposta esta completa. Entrega.
+        if (est.finalTexto) {
+          log({
+            caso: caseId,
+            status: 'timeout_ignorado',
+            limiteSeg: limiteMs / 1000,
+            resumo: 'O tempo limite acabou, mas a resposta completa ja tinha sido gerada; entregue normalmente.',
+          });
+          entregar(montarResultado(est.finalTexto));
+          this.encerrarArvore(caseId, filho, true);
+          return;
+        }
         log({
           caso: caseId,
           status: 'timeout',
           limiteSeg: limiteMs / 1000,
           ultimaAcao: diag.ultimaAcao,
           ferramentas: diag.totalFerramentas,
+          partidaSeg: est.partidaEm !== undefined ? Math.round((est.partidaEm - inicioExec) / 100) / 10 : undefined,
         });
-        cortadoPorTimeout = true;
-        erroTimeout = new Error(
-          `${TIMEOUT_TAG}: tempo limite de ${limiteMs / 1000}s atingido (caso ${caseId}). ` +
-            `Ultima acao: ${diag.ultimaAcao}. Ferramentas executadas: ${diag.totalFerramentas}.`,
-        );
-        // 1) Encerramento EDUCADO (taskkill sem /F): da chance de o kiro-cli gravar o consumo
-        //    (usage_summary) antes de sair. 2) Se nao sair em ENCERRAMENTO_GRACIOSO_MS, mata a
-        //    arvore (kiro-cli + MCP) a forca para nao deixar orfaos.
+        desfechoFinal = 'timeout';
+        // Mata a arvore (kiro-cli + MCP) SEM esperar o 'close': a promessa e decidida aqui.
+        // (Encerramento educado opcional: KIRO_ENCERRAMENTO_GRACIOSO_MS > 0, padrao 0.)
         if (encerramentoGraciosoMs() > 0 && filho.pid) {
           try {
             execFile('taskkill', ['/PID', String(filho.pid), '/T'], { windowsHide: true }, () => undefined);
           } catch {
             /* segue para o forcado */
           }
-          forcado = setTimeout(() => {
-            matarArvore(filho.pid);
-            filho.kill();
-          }, encerramentoGraciosoMs());
+          forcado = setTimeout(() => this.encerrarArvore(caseId, filho, true), encerramentoGraciosoMs());
         } else {
-          matarArvore(filho.pid);
-          filho.kill();
+          this.encerrarArvore(caseId, filho, true);
         }
+        const sessionId = this.extrairSessionId(stdout);
+        // Agentes de texto: entrega o que ja foi escrito depois da ultima ferramenta (com aviso).
+        if (agenteId && AGENTES_COM_RESPOSTA_PARCIAL.has(agenteId)) {
+          const parcial = extrairParcial(est.textoRodada, parcialMinChars());
+          if (parcial) {
+            log({
+              caso: caseId,
+              status: 'resposta_parcial',
+              chars: parcial.length,
+              resumo: `Tempo limite atingido: entregue a resposta parcial (${parcial.length} caracteres ja escritos).`,
+            });
+            entregar({ ...montarResultado(parcial, { parcial: true }), sessionId });
+            return;
+          }
+        }
+        falhar(
+          new TimeoutKiroError(
+            `${TIMEOUT_TAG}: tempo limite de ${limiteMs / 1000}s atingido (caso ${caseId}). ` +
+              `Ultima acao: ${diag.ultimaAcao}. Ferramentas executadas: ${diag.totalFerramentas}.`,
+            {
+              sessionId,
+              pesquisa: resumirPesquisa(
+                [...ferramentas.values()].map((f) => ({ nome: f.nome, descricao: f.descricao, ok: f.ok })),
+              ),
+            },
+          ),
+        );
       }, limiteMs);
+
+      // runFinished chegou: espera um pouco pelo 'close' (consumo e saida limpa) e, passado o prazo,
+      // entrega e encerra a arvore. Antes, o 'close' chegou a demorar 2 minutos (caso 1d0fd589).
+      const aoRunFinished = () => {
+        if (resolvido || graca) return;
+        graca = setTimeout(() => {
+          const texto = this.estadoEscrita(ferramentas).finalTexto;
+          if (resolvido || !texto) return;
+          log({
+            caso: caseId,
+            status: 'runfinished_sem_close',
+            gracaMs: runFinishedGracaMs(),
+            resumo: 'A resposta ja estava pronta, mas o processo do kiro-cli nao saiu a tempo; entregue sem esperar por ele.',
+          });
+          entregar(montarResultado(texto));
+          this.encerrarArvore(caseId, filho, true);
+        }, runFinishedGracaMs());
+      };
 
       filho.stdout.on('data', (d) => {
         const pedaco = d.toString();
+        if (estado.primeiroByteEm === undefined) estado.primeiroByteEm = Date.now();
         stdout += pedaco;
         // Le linha a linha (o ultimo pedaco pode estar incompleto: guarda para o proximo).
         linhaPendente += pedaco;
@@ -557,7 +729,7 @@ export class KiroCliAdapter implements AgentAdapter {
         linhaPendente = linhas.pop() ?? '';
         for (const linha of linhas) {
           try {
-            this.acompanharFerramenta(caseId, linha, ferramentas);
+            this.acompanharFerramenta(caseId, linha, ferramentas, aoRunFinished);
           } catch {
             /* acompanhamento nunca pode derrubar a analise */
           }
@@ -566,21 +738,45 @@ export class KiroCliAdapter implements AgentAdapter {
       filho.stderr.on('data', (d) => (stderr += d.toString()));
 
       filho.on('error', (err) => {
-        clearTimeout(timer);
+        if (resolvido) {
+          registrarConsumo(desfechoFinal);
+          return;
+        }
         if (forcado) clearTimeout(forcado);
         registrarConsumo('erro');
-        reject(new Error(`Falha ao executar kiro-cli: ${err.message}`));
+        falhar(new Error(`Falha ao executar kiro-cli: ${err.message}`));
       });
 
       filho.on('close', (code) => {
-        clearTimeout(timer);
+        limparTimers();
         if (forcado) clearTimeout(forcado);
-        // Timeout: o processo ja saiu (educado ou forcado). Registra o consumo e rejeita.
-        if (cortadoPorTimeout) {
-          if (code !== 0 || !this.extrairFinalText(stdout)) {
-            registrarConsumo('timeout');
-            matarArvore(filho.pid); // garante que nenhum MCP filho ficou orfao
-            reject(erroTimeout);
+        if (seguranca) clearTimeout(seguranca);
+        // Ja entregue (timeout, resposta parcial ou runFinished): so fecha as pontas soltas.
+        // O consumo de execucao cortada costuma vir "nao medido" (limitacao do Kiro).
+        if (resolvido) {
+          registrarConsumo(desfechoFinal);
+          matarArvore(filho.pid); // garante que nenhum MCP filho ficou orfao
+          return;
+        }
+        // runFinished ja trouxe a resposta completa e o processo saiu com codigo != 0 (ex.: encerramento
+        // sujo): a resposta esta pronta, entrega em vez de descartar. Sem texto, segue o erro de sempre.
+        if (code !== 0) {
+          const prontoTexto = this.estadoEscrita(ferramentas).finalTexto;
+          if (prontoTexto) {
+            const consumoPronto = this.extrairConsumo(stdout);
+            const creditosPronto = registrarConsumo('concluido');
+            log({
+              caso: caseId,
+              status: 'runfinished_exit_erro',
+              exit: String(code),
+              resumo: `A resposta ja estava completa, mas o kiro-cli saiu com codigo ${code}; entregue a resposta pronta.`,
+            });
+            entregar({
+              finalText: prontoTexto,
+              creditos: creditosPronto ?? consumoPronto.creditos,
+              contextoPct: consumoPronto.contextoPct,
+              sessionId: this.extrairSessionId(stdout),
+            });
             return;
           }
         }
@@ -597,22 +793,22 @@ export class KiroCliAdapter implements AgentAdapter {
             );
             // Marca para o executarAgente tentar de novo sem exigir o indice.
             (erroMcp as Error & { codigo?: string }).codigo = 'MCP_STARTUP';
-            reject(erroMcp);
+            falhar(erroMcp);
             return;
           }
-          reject(new Error(`kiro-cli saiu com codigo ${code}. ${stderr.slice(0, 500)}`));
+          falhar(new Error(`kiro-cli saiu com codigo ${code}. ${stderr.slice(0, 500)}`));
           return;
         }
         const texto = this.extrairFinalText(stdout);
         if (!texto) {
           registrarConsumo('erro');
-          reject(new Error('Nao foi possivel extrair finalText do stream-json do kiro-cli.'));
+          falhar(new Error('Nao foi possivel extrair finalText do stream-json do kiro-cli.'));
           return;
         }
         const consumo = this.extrairConsumo(stdout);
         const sessionId = this.extrairSessionId(stdout);
         const creditos = registrarConsumo('concluido');
-        resolve({ finalText: texto, creditos: creditos ?? consumo.creditos, contextoPct: consumo.contextoPct, sessionId });
+        entregar({ finalText: texto, creditos: creditos ?? consumo.creditos, contextoPct: consumo.contextoPct, sessionId });
       });
 
       // Envia o prompt e fecha o stdin para o agente processar.
@@ -629,21 +825,77 @@ export class KiroCliAdapter implements AgentAdapter {
    * Registra so nome da ferramenta, caminho e termo buscado (nunca conteudo).
    */
   /** Estado de escrita/pensamento por execucao (chave = mapa de ferramentas da execucao). */
-  private escrita = new WeakMap<
-    MapaFerramentas,
-    { fase?: string; inicioFase?: number; textoChars: number; pensamentoChars: number }
-  >();
+  private escrita = new WeakMap<MapaFerramentas, EstadoExecucao>();
 
-  private estadoEscrita(mapa: MapaFerramentas) {
+  private estadoEscrita(mapa: MapaFerramentas): EstadoExecucao {
     let e = this.escrita.get(mapa);
     if (!e) {
-      e = { textoChars: 0, pensamentoChars: 0 };
+      e = { textoChars: 0, pensamentoChars: 0, textoRodada: '' };
       this.escrita.set(mapa, e);
     }
     return e;
   }
 
-  private acompanharFerramenta(caseId: string, linha: string, mapa: MapaFerramentas): void {
+  /**
+   * Mata a arvore de processos do kiro-cli e registra o resultado (evento `timeout_kill`: ok, codigo
+   * de saida e stderr resumido do taskkill). Reconfere apos 3 s e repete UMA vez se o processo
+   * continuar vivo. So olha o `filho` desta execucao (exitCode/signalCode), para nunca atingir um
+   * PID reaproveitado por outro processo. Nunca lanca e nao bloqueia a entrega.
+   */
+  private encerrarArvore(caseId: string, filho: ReturnType<typeof spawn>, registrar: boolean): void {
+    const pid = filho.pid;
+    if (!pid) return;
+    const vivo = (): boolean => {
+      if (filho.exitCode !== null || filho.signalCode !== null) return false;
+      try {
+        process.kill(pid, 0);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const tentar = (tentativa: number): void => {
+      try {
+        if (process.platform === 'win32') {
+          execFile('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true }, (err, _out, errOut) => {
+            if (!registrar) return;
+            const codigo = err ? (err as NodeJS.ErrnoException & { code?: number | string }).code : 0;
+            log({
+              caso: caseId,
+              status: 'timeout_kill',
+              tentativa,
+              ok: err ? 'nao' : 'sim',
+              exit: codigo === undefined ? 'desconhecido' : String(codigo),
+              stderr: String(errOut || '').trim().replace(/\s+/g, ' ').slice(0, 200) || undefined,
+            });
+          });
+        } else {
+          try {
+            process.kill(-pid, 'SIGKILL');
+          } catch {
+            filho.kill('SIGKILL');
+          }
+          if (registrar) log({ caso: caseId, status: 'timeout_kill', tentativa, ok: 'sim', exit: '0' });
+        }
+      } catch {
+        /* nunca derruba a entrega */
+      }
+    };
+    tentar(1);
+    const conferir = setTimeout(() => {
+      const aindaVivo = vivo();
+      if (registrar) log({ caso: caseId, status: 'timeout_kill', fase: 'conferencia', vivo: aindaVivo ? 'sim' : 'nao' });
+      if (aindaVivo) tentar(2);
+    }, 3_000);
+    conferir.unref();
+  }
+
+  private acompanharFerramenta(
+    caseId: string,
+    linha: string,
+    mapa: MapaFerramentas,
+    aoRunFinished?: () => void,
+  ): void {
     const t = linha.trim();
     if (!t.startsWith('{')) return;
     let ev: any;
@@ -652,16 +904,49 @@ export class KiroCliAdapter implements AgentAdapter {
     } catch {
       return;
     }
+    // Resposta final pronta: o processo ainda pode demorar a sair (ver rodarKiroCli).
+    if (ev?.type === 'runFinished') {
+      const final = ev?.data?.finalText;
+      if (typeof final === 'string' && final.trim()) {
+        this.estadoEscrita(mapa).finalTexto = final;
+        aoRunFinished?.();
+      }
+      return;
+    }
     const upd = ev?.data?.update;
-    // Texto/pensamento do modelo: so contagem (nunca conteudo), para saber no monitor se o
-    // tempo final foi ESCRITA da resposta ou PENSAMENTO interno.
     const tipoUpd = upd?.sessionUpdate as string | undefined;
+    // Partida: tempo do spawn ate o 1o sinal do modelo (chunk ou tool_call). Registrada UMA vez.
+    if (tipoUpd === 'agent_message_chunk' || tipoUpd === 'agent_thought_chunk' || tipoUpd === 'tool_call') {
+      const est0 = this.estadoEscrita(mapa);
+      if (est0.partidaEm === undefined && est0.t0 !== undefined) {
+        est0.partidaEm = Date.now();
+        const seg = Math.round((est0.partidaEm - est0.t0) / 100) / 10;
+        const primeiroByteSeg =
+          est0.primeiroByteEm !== undefined ? Math.round((est0.primeiroByteEm - est0.t0) / 100) / 10 : undefined;
+        log({
+          caso: caseId,
+          status: 'partida',
+          seg,
+          primeiroByteSeg,
+          agenteKiro: est0.agenteKiro,
+          resumo: `Partida: ${seg}s do inicio do processo ate o primeiro sinal do modelo.`,
+        });
+      }
+    }
+    // Texto/pensamento do modelo: contagem (nunca vai ao log) e, para os agentes de texto, o texto da
+    // rodada atual fica em memoria so para a resposta parcial.
     if (tipoUpd === 'agent_message_chunk' || tipoUpd === 'agent_thought_chunk') {
       const est = this.estadoEscrita(mapa);
-      const n = String(upd.content?.text ?? '').length;
+      const textoChunk = String(upd.content?.text ?? '');
+      const n = textoChunk.length;
       const pensando = tipoUpd === 'agent_thought_chunk';
       if (pensando) est.pensamentoChars += n;
-      else est.textoChars += n;
+      else {
+        est.textoChars += n;
+        if (est.textoRodada.length < TEXTO_RODADA_MAX) {
+          est.textoRodada = (est.textoRodada + textoChunk).slice(0, TEXTO_RODADA_MAX);
+        }
+      }
       const fase = pensando ? 'pensando' : 'escrevendo_resposta';
       if (est.fase !== fase) {
         est.fase = fase;
@@ -684,6 +969,7 @@ export class KiroCliAdapter implements AgentAdapter {
       est.fase = undefined;
       est.textoChars = 0;
       est.pensamentoChars = 0;
+      est.textoRodada = '';
     }
 
     const nome =
@@ -718,6 +1004,7 @@ export class KiroCliAdapter implements AgentAdapter {
     const st = upd.status as string | undefined;
     if (!reg.fim && (st === 'completed' || st === 'failed')) {
       reg.fim = Date.now();
+      reg.ok = st === 'completed';
       const seg = Math.round((reg.fim - reg.inicio) / 100) / 10;
       const lenta = seg > 20 ? ' — LENTA' : '';
       log({

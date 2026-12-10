@@ -137,6 +137,7 @@ export class HubApiService {
     payload: Record<string, unknown>,
     ticket?: File | null,
     imagens: File[] = [],
+    anexos: File[] = [],
   ): Observable<RespostaAgente> {
     const form = new FormData();
     for (const [chave, valor] of Object.entries(payload)) {
@@ -146,6 +147,7 @@ export class HubApiService {
     }
     if (ticket) form.append('ticket', ticket);
     imagens.forEach((img) => form.append('imagens', img));
+    anexos.forEach((a) => form.append('anexos', a));
     return this.naFila<RespostaAgente>(`${this.base}/agente/${agenteId}/analisar`, form);
   }
 
@@ -159,6 +161,7 @@ export class HubApiService {
     payload: Record<string, unknown>,
     ticket?: File | null,
     imagens: File[] = [],
+    anexos: File[] = [],
   ): Observable<RespostaChat> {
     const form = new FormData();
     for (const [chave, valor] of Object.entries(payload)) {
@@ -168,6 +171,7 @@ export class HubApiService {
     }
     if (ticket) form.append('ticket', ticket);
     imagens.forEach((img) => form.append('imagens', img));
+    anexos.forEach((a) => form.append('anexos', a));
     return this.naFila<RespostaChat>(`${this.base}/conversa/${agenteId}/mensagem`, form);
   }
 
@@ -180,6 +184,7 @@ export class HubApiService {
     ticket: File | null,
     imagens: File[],
     har: File | null = null,
+    anexos: File[] = [],
   ): Observable<RespostaTarefa> {
     const form = new FormData();
     for (const [chave, valor] of Object.entries(campos)) {
@@ -189,6 +194,7 @@ export class HubApiService {
     if (ticket) form.append('ticket', ticket);
     if (har) form.append('har', har);
     imagens.forEach((img) => form.append('imagens', img));
+    anexos.forEach((a) => form.append('anexos', a));
     return this.naFila<RespostaTarefa>(`${this.base}/tarefa/gerar`, form);
   }
 

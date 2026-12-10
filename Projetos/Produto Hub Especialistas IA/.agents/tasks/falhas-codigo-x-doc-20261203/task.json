@@ -1,0 +1,7 @@
+{
+  "task_id": "task-falhas-codigo-x-doc-20261203",
+  "task_description": "Corrigir de forma estrutural os timeouts de 180 s do agente Analista de Codigo x Documentacao no Hub: encerramento deterministico no adaptador do kiro-cli, resposta parcial em vez de erro seco, diagnostico + botao Continuar de onde parou no chat, instrumentacao da partida e higiene do laco de indexacao. Teto de 180 s NAO muda. Base: investigacao.md e plano.md na mesma pasta.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}

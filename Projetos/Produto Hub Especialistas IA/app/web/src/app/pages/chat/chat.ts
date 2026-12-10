@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { HubApiService } from '../../core/hub-api.service';
+import { ACCEPT_ANEXOS, separarAnexos } from '../../shared/anexos-caso/anexos-caso';
 import { AgenteCatalogo, FonteAnalise } from '../../core/models';
 import { markdownParaHtml, copiarTexto, limparReferenciasLocais } from '../../core/markdown';
 import { textoAlertaObrigatorios } from '../../core/obrigatorios';
@@ -231,9 +232,17 @@ export class Chat implements OnInit {
     this.fontes.set({ ...this.fontes(), [f]: valor });
   }
 
+  /** Tipos aceitos no clipe (mesmos do componente de anexos e do backend). */
+  readonly acceptAnexos = ACCEPT_ANEXOS;
+
   onAnexo(e: Event): void {
     const input = e.target as HTMLInputElement;
-    if (input.files) this.anexos.set([...this.anexos(), ...Array.from(input.files)]);
+    if (input.files) {
+      const validos = Array.from(input.files).filter((f) => ACCEPT_ANEXOS.split(',').some((x) => f.name.toLowerCase().endsWith(x)));
+      const recusados = input.files.length - validos.length;
+      this.erro.set(recusados ? `${recusados} arquivo(s) não incluído(s): tipo não permitido (.doc e .xls: salve como .docx/.xlsx).` : null);
+      this.anexos.set([...this.anexos(), ...validos].slice(0, 20));
+    }
     input.value = '';
   }
 
@@ -246,25 +255,52 @@ export class Chat implements OnInit {
   /** True depois de um erro/timeout: mostra o botao "Tentar de novo". */
   podeRetentar = signal(false);
 
+  /**
+   * Preenchido quando o 504 trouxe sessionId (sessao cortada que pode ser retomada).
+   * Mostra o botao "Continuar de onde parou". Nao altera o signal sessionId().
+   */
+  retomada = signal<{ sessionId: string } | null>(null);
+
+  /** Texto fixo enviado ao retomar a sessao cortada. */
+  private readonly TEXTO_CONTINUAR =
+    'Conclua a análise agora: escreva a resposta final com o que você já pesquisou, com no máximo 2 consultas novas, e marque como Não confirmado o que faltar.';
+
   /** Reenvia a ultima mensagem que falhou (mesmo texto e anexos), sem redigitar. */
   tentarDeNovo(): void {
     const u = this.ultimoEnvio;
     if (!u || this.processando()) return;
+    this.retomada.set(null);
     // Tira da conversa a bolha de falha e a pergunta repetida (ela volta no reenvio).
     const msgs = this.mensagens().filter((m) => !m.falha);
     const ultimaVoce = [...msgs].reverse().find((m) => m.autor === 'voce');
-    this.mensagens.set(ultimaVoce && ultimaVoce.texto === u.texto ? msgs.filter((m) => m !== ultimaVoce) : msgs);
+    if (!this.sessionId()) {
+      // Conversa que nunca teve resposta: o reenvio e a 1a mensagem de novo.
+      this.mensagens.set([]);
+    } else {
+      this.mensagens.set(ultimaVoce && ultimaVoce.texto === u.texto ? msgs.filter((m) => m !== ultimaVoce) : msgs);
+    }
     this.entrada.set(u.texto);
     this.anexos.set(u.anexos);
     this.podeRetentar.set(false);
     this.enviar();
   }
 
-  enviar(): void {
-    if (!this.podeEnviar()) return;
+  /**
+   * Retoma a sessao cortada por timeout (sessionId vindo do 504) e pede a resposta final.
+   * O sessionId vale so para esta chamada; "Tentar de novo" segue reenviando a mensagem original.
+   */
+  continuarDeOndeParou(): void {
+    const r = this.retomada();
+    if (!r || this.processando()) return;
+    this.enviar({ texto: this.TEXTO_CONTINUAR, sessionId: r.sessionId });
+  }
+
+  enviar(retomar?: { texto: string; sessionId: string }): void {
+    if (!retomar && !this.podeEnviar()) return;
+    if (retomar && this.processando()) return;
     // Investigador, 1a mensagem (etapa 1): Kibana, Periodo e Primitiva sao obrigatorios.
     // Etapa 2 e "Tentar de novo" nao caem aqui (iniciada() ou campos ja preenchidos).
-    if (this.ehLogs() && !this.iniciada()) {
+    if (!retomar && this.ehLogs() && !this.iniciada()) {
       if (this.faltandoLogs().length) {
         this.tentouEnviar.set(true);
         setTimeout(() => document.getElementById('alerta-obrig')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
@@ -273,21 +309,26 @@ export class Chat implements OnInit {
     }
     this.tentouEnviar.set(false);
     // Investigador so com campos: a bolha mostra o resumo do que foi pedido.
-    const texto =
-      this.entrada().trim() ||
-      (this.ehLogs() && !this.iniciada() ? this.resumoCamposLog() : '');
-    const anexos = this.anexos();
+    const texto = retomar
+      ? retomar.texto
+      : this.entrada().trim() ||
+        (this.ehLogs() && !this.iniciada() ? this.resumoCamposLog() : '');
+    const anexos = retomar ? [] : this.anexos();
     const primeira = !this.iniciada();
-    this.ultimoEnvio = { texto, anexos: [...anexos] };
+    // A continuacao NAO substitui o ultimo envio: "Tentar de novo" reenvia a mensagem original.
+    if (!retomar) this.ultimoEnvio = { texto, anexos: [...anexos] };
     this.podeRetentar.set(false);
+    this.retomada.set(null);
 
     // Bolha do usuario.
     this.mensagens.set([
       ...this.mensagens(),
       { autor: 'voce', texto, anexos: anexos.map((a) => a.name) },
     ]);
-    this.entrada.set('');
-    this.anexos.set([]);
+    if (!retomar) {
+      this.entrada.set('');
+      this.anexos.set([]);
+    }
     this.erro.set(null);
     this.processando.set(true);
 
@@ -295,7 +336,7 @@ export class Chat implements OnInit {
     const f = this.fontes();
     const payload: Record<string, unknown> = {
       texto,
-      sessionId: this.sessionId() ?? undefined,
+      sessionId: retomar?.sessionId ?? this.sessionId() ?? undefined,
       consultarCodigo: f.codigo,
       consultarDocumentacao: f.documentacao,
       consultarKcs: f.kcs,
@@ -309,11 +350,13 @@ export class Chat implements OnInit {
     // Investigador, 1a mensagem: campos estruturados (como no Kibana) vao junto do texto.
     if (this.ehLogs() && primeira) Object.assign(payload, this.camposLogPayload());
 
-    // Separa ticket (1o PDF/doc) das imagens, como o backend espera.
-    const imagens = anexos.filter((a) => /\.(png|jpe?g)$/i.test(a.name));
-    const ticket = anexos.find((a) => !/\.(png|jpe?g)$/i.test(a.name)) || null;
+    // Imagens vao em 'imagens'; o 1o PDF/TXT/MD e o ticket; os demais (docx, xlsx, csv, har...)
+    // vao em 'anexos' (nada e descartado).
+    const sep = separarAnexos(anexos);
+    const ticket = sep.outros.find((a) => /\.(pdf|txt|md)$/i.test(a.name)) || null;
+    const demais = sep.outros.filter((a) => a !== ticket);
 
-    this.api.enviarMensagemChat(this.agenteId(), payload, ticket, imagens).subscribe({
+    this.api.enviarMensagemChat(this.agenteId(), payload, ticket, sep.imagens, demais).subscribe({
       next: (resp) => {
         this.sessionId.set(resp.sessionId ?? this.sessionId());
         // Investigador: a 1a resposta (etapa 1) oferece analisar o codigo. Detecta a
@@ -343,13 +386,22 @@ export class Chat implements OnInit {
         const ehTimeout = err?.status === 504 || err?.error?.timeout === true;
         const msg = err?.error?.erro || 'Falha ao enviar a mensagem.';
         const caseId = err?.error?.caseId as string | undefined;
+        // Investigador, etapa 1 (so logs): retomar iria para a etapa 2 (codigo) com outro agente; nao oferece
+        // o botao e mantem o comportamento anterior ("Tentar de novo").
+        const sessaoCortada =
+          ehTimeout && !(this.ehLogs() && primeira) && typeof err?.error?.sessionId === 'string' && err.error.sessionId
+            ? (err.error.sessionId as string)
+            : null;
+        const pesquisa =
+          sessaoCortada && typeof err?.error?.pesquisa === 'string' ? limparReferenciasLocais(err.error.pesquisa as string).trim() : '';
         if (ehTimeout) {
+          const extra = pesquisa ? '\n\n' + pesquisa : '';
           this.mensagens.set([
             ...this.mensagens(),
             {
               autor: 'agente',
-              texto: '⏱️ ' + msg,
-              html: this.sanitizer.bypassSecurityTrustHtml(markdownParaHtml('⏱️ **Tempo limite atingido.** ' + msg)),
+              texto: '⏱️ ' + msg + extra,
+              html: this.sanitizer.bypassSecurityTrustHtml(markdownParaHtml('⏱️ **Tempo limite atingido.** ' + msg + extra)),
               caseId,
               falha: true,
             },
@@ -358,8 +410,10 @@ export class Chat implements OnInit {
         this.erro.set(msg);
         this.processando.set(false);
         this.podeRetentar.set(true);
+        // Com sessionId (504 retomavel): guarda para o botao e mantem a pergunta do usuario na tela.
+        if (sessaoCortada) this.retomada.set({ sessionId: sessaoCortada });
         // Primeira mensagem falhou: permite remarcar fontes (desfaz o "iniciada").
-        if (primeira) this.mensagens.set(this.mensagens().filter((m) => m.autor !== 'voce' || this.mensagens().indexOf(m) !== this.mensagens().length - 1));
+        if (primeira && !sessaoCortada) this.mensagens.set(this.mensagens().filter((m) => m.autor !== 'voce' || this.mensagens().indexOf(m) !== this.mensagens().length - 1));
       },
     });
   }
@@ -367,6 +421,7 @@ export class Chat implements OnInit {
   novaConversa(): void {
     this.mensagens.set([]);
     this.sessionId.set(null);
+    this.retomada.set(null);
     this.entrada.set('');
     this.anexos.set([]);
     this.erro.set(null);

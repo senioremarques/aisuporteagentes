@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-003",
+  "type": "fix",
+  "description": "Higiene do indexador do codebase-memory, independente das FEAT-001/002: (a) circuit breaker para a verificacao automatica, que hoje reenfileira o repo gigante snr-gestao-pessoas-fontes 15 min apos cada falha (laco medido: 30 falhas de 5.400 s ate 04/12, depois 3-4 h por tentativa ate crash exit=-1073741819); (b) prioridade abaixo do normal para o worker de indexacao, para nao disputar CPU com a partida do kiro-cli. O efeito na partida do agente e HIPOTESE (nao provada); a mudanca e de baixo risco e nao altera nenhuma resposta de analise.",
+  "status": "completed",
+  "steps": [
+    "Ler app/api/src/indexacao.ts em torno de timeoutRepoMs (~61), do spawn do worker (~247) com a funcao finalizar (~255-330), de verificacaoAutomatica (~418) e das rotas GET /indice/status e POST /indice/reindexar, para localizar onde registrar sucesso/falha e onde a fila e enfileirada.",
+    "Criar app/api/src/services/indexacao-falhas.ts (puro, caminho do arquivo injetavel para teste): le/grava app/api/data/indexacao-falhas.json ({ [repo]: { falhas, ultima, motivo } }) com escrita atomica (arquivo temporario + rename) e try/catch (falha de I/O nunca derruba a indexacao); funcoes registrarFalha(repo, motivo), registrarSucesso(repo), deveReenfileirarAuto(repo, max) e listarSuspensos(max). max = Number(process.env.CBM_MAX_FALHAS_AUTO ?? 2), lido na hora de usar; 0 desliga a suspensao.",
+    "Em indexacao.ts: chamar registrarFalha quando o repo termina com erro (todos os caminhos de finalizar(false, ...), incluindo o crash e o timeout) e registrarSucesso quando indexa. Em verificacaoAutomatica(), pular (nao enfileirar) repo suspenso e logar UMA vez por processo {caso:'indexacao', status:'indexacao_suspensa', repo, falhas, resumo} em portugues. Pedidos manuais da tela (reindexar, solicitar, priorizarRepoPorCaminho) continuam enfileirando normalmente; um sucesso zera o contador.",
+    "Em GET /indice/status incluir suspensos: [{ repo, falhas, desde, motivo }] (nao alterar a tela nesta entrega; so o JSON).",
+    "Logo apos o spawn do worker de indexacao (~linha 247), chamar os.setPriority(filho.pid, os.constants.priority.PRIORITY_BELOW_NORMAL) dentro de try/catch (ignorar erro) e logar uma vez por repo {status:'indexacao_prioridade', repo, ok}. Importar os de 'node:os' (ou do modo usado no arquivo).",
+    "Criar .agents/tasks/falhas-codigo-x-doc-20261203/tests/teste-indexacao-falhas.mjs: usa o dist com arquivo de dados em pasta temporaria; cenarios: 2 falhas suspendem, 1 falha nao, sucesso zera, max=0 desliga, arquivo corrompido nao lanca. Rodar."
+  ],
+  "acceptance_criteria": [
+    "npm run build em app/api sai com codigo 0",
+    "teste-indexacao-falhas.mjs imprime OK em todos os cenarios",
+    "A verificacao automatica nunca reenfileira um repo suspenso, mas 'Indexar o que falta'/'Reindexar agora' e a prioridade por leitura do agente continuam funcionando",
+    "Se os.setPriority falhar, a indexacao segue normalmente",
+    "GET /api/indice/status continua com os campos anteriores e ganha 'suspensos'",
+    "Nenhum Restart-Service, tarefa agendada ou alteracao de ACL foi feito; o ajuste de prioridade e feito pelo proprio Hub no filho que ele cria"
+  ],
+  "verification": [
+    "cd 'C:/Users/Evan.Marques/Desktop/Workspace/Projetos/Produto Hub Especialistas IA/app/api' ; npm run build  -> exit 0",
+    "node '.agents/tasks/falhas-codigo-x-doc-20261203/tests/teste-indexacao-falhas.mjs' -> todos os cenarios imprimem OK"
+  ],
+  "blocked_reason": null,
+  "findings": "Implementado: services/indexacao-falhas.ts (novo; data/indexacao-falhas.json, escrita atomica, max = CBM_MAX_FALHAS_AUTO padrao 2, 0 desliga); indexacao.ts: registrarSucesso/registrarFalha dentro de finalizar() (cobre crash, timeout, processo preso e erro de spawn), verificacaoAutomatica pula repo suspenso e loga 'indexacao_suspensa' uma vez por processo, GET /indice/status ganhou 'suspensos', os.setPriority(PRIORITY_BELOW_NORMAL) no filho com try/catch e log 'indexacao_prioridade' (ok=sim|nao). Pedidos manuais e priorizarRepoPorCaminho nao foram alterados. Efeito na partida do agente continua HIPOTESE (nao provada). Verificacao: npm run build exit 0; teste-indexacao-falhas.mjs com 8 cenarios OK. Nao testado: execucao real da indexacao (proibida), setPriority no Windows em producao. SEM COMMIT: app/api/src/indexacao.ts ja tinha alteracoes de terceiros. Arquivos tocados: app/api/src/indexacao.ts (modificado), app/api/src/services/indexacao-falhas.ts (novo), .agents/tasks/falhas-codigo-x-doc-20261203/tests/teste-indexacao-falhas.mjs (novo), features/FEAT-003.json. Limitacao: o shell travou varias vezes depois de imprimir a saida (timeout sem afetar os resultados). Passa a valer so apos build + restart do HubAPI (feito pelo orquestrador)."
+}

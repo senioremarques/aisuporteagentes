@@ -34,17 +34,8 @@
       marcado no ponto da conversa em que aparece.
     </span>
 
-    <app-imagens-caso [(imagens)]="imagens" [(enviar)]="enviarImagens" />
-
-    <div class="campo">
-      <label class="label-bold" for="curadoria-anexos">Outros documentos (opcional)</label>
-      <input id="curadoria-anexos" type="file" multiple accept=".txt,.md,.pdf" (change)="onAnexos($event)" />
-      @if (anexos().length) {
-        <span class="arquivo-ok">{{ anexos().length }} arquivo(s) selecionado(s)</span>
-      }
-      <span class="helper">TXT, MD ou PDF (máx. 10 MB por arquivo). O conteúdo e os prints são enviados ao agente.</span>
-    </div>
-
+    <app-anexos-caso [(arquivos)]="anexos" [(enviar)]="enviarImagens" [permitirVisual]="true"
+                     rotulo="Outros documentos e imagens (opcional)" />
     <div class="campo">
       <label class="label-bold">Numero do caso (opcional)</label>
       <input type="text" class="txt" placeholder="Ex.: 1422504" [ngModel]="caseId()" (ngModelChange)="caseId.set($event)" />

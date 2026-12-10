@@ -1,0 +1,29 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "severity": "baixa",
+      "arquivo": "app/api/src/routes.ts (/conversa/:id/mensagem) e app/web/src/app/pages/chat/chat.ts",
+      "problema": "Em mensagens de continuação (com sessionId, inclusive a etapa 2 do investigador) os anexos são lidos por lerAnexos, mas o texto é descartado (anexosTexto = ''). O clipe do chat continua aceitando anexos nessas mensagens e a tela não avisa que eles não entram na análise. Confirmado pelo código.",
+      "correcao": "Avisar na tela, ou no 'aviso' da resposta, que anexos só valem na 1ª mensagem. Como alternativa, desabilitar o clipe depois de iniciada a conversa, ou injetar anexosTexto também na continuação. Evitar a leitura inútil (lerAnexos/OCR) quando continuacao for true."
+    },
+    {
+      "severity": "baixa",
+      "arquivo": "app/api/src/routes.ts (/tarefa/gerar, tipo documentacao)",
+      "problema": "Para Documentação, o .har (campo 'har' ou em 'anexos') ainda é lido e entra no prompt via chamadasHar, embora a tela esconda o campo .har nesse tipo e completarComInformados não use as chamadas. Aumenta o prompt sem uso. Confirmado pelo código.",
+      "correcao": "Passar chamadasHar: tipo === 'documentacao' ? undefined : har?.linhas em montarPromptTarefa. Opcionalmente ignorar o .har em Documentação."
+    },
+    {
+      "severity": "baixa",
+      "arquivo": "app/api/src/indexacao.ts, app/web/src/app/pages/indice/indice.ts, Agentes/catalogo-compacto.md, .kiro/permissoes e .kiro/steering (staged), .agents/tasks/integracoes-orquestracao e lista-repos-atualizacao",
+      "problema": "O diff do working tree mistura alterações fora do escopo deste pedido (índice de repositórios, catálogo, steering e permissões do .kiro, outras tasks). Não afetam o Criador de Tarefas nem os anexos, mas entram junto na revisão e em um eventual commit. Confirmado pelo git status.",
+      "correcao": "Ao commitar, separar essas alterações das do Criador de Tarefas/anexos. Este review não cobriu o mérito delas."
+    },
+    {
+      "severity": "baixa",
+      "arquivo": "app/api/src/services/upload.ts",
+      "problema": "Multer usa memoryStorage e só confere o total (60 MB) depois de receber. Com 5 execuções simultâneas isso pode chegar a cerca de 300 MB de pico. O risco já foi registrado no plan.md e no comentário do arquivo. Provável, não medido.",
+      "correcao": "Aceitável para o uso atual. Se aparecer pressão de memória na VM, baixar ANEXOS_MAX_MB_TOTAL para 40 pelo .env, sem mudar código."
+    }
+  ]
+}

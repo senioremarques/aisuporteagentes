@@ -5,7 +5,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { HubApiService } from '../../core/hub-api.service';
 import { AgenteCatalogo, FonteAnalise } from '../../core/models';
 import { copiarTexto, dividirEmSecoes, limparReferenciasLocais } from '../../core/markdown';
-import { ImagensCaso } from '../../shared/imagens-caso/imagens-caso';
+import { AnexosCaso, separarAnexos } from '../../shared/anexos-caso/anexos-caso';
 
 type Estado = 'form' | 'processando' | 'resultado';
 
@@ -31,7 +31,7 @@ const ROTULO_FONTE: Record<FonteAnalise, string> = {
  */
 @Component({
   selector: 'app-agente',
-  imports: [FormsModule, RouterLink, ImagensCaso],
+  imports: [FormsModule, RouterLink, AnexosCaso],
   templateUrl: './agente.html',
   styleUrl: './agente.scss',
 })
@@ -96,8 +96,8 @@ export class Agente implements OnInit {
   observacoes = signal('');
   /** Dicas do analista: o que a resposta precisa cobrir (opcional). */
   pontos = signal('');
-  /** Prints avulsos (selecionados ou colados) e envio visual ao agente. */
-  imagens = signal<File[]>([]);
+  /** Anexos adicionais (arquivos e prints selecionados ou colados) e envio visual ao agente. */
+  anexos = signal<File[]>([]);
   enviarImagens = signal(false);
 
   /** Mostra campo "pagina da documentacao" quando a documentacao entra na analise. */
@@ -121,7 +121,7 @@ export class Agente implements OnInit {
     if (this.ehLogs()) {
       return this.modo() === 'id' ? !!this.correlationId().trim() : !!this.mensagemErro().trim();
     }
-    const temEntrada = !!this.pergunta().trim() || !!this.ticket() || this.imagens().length > 0;
+    const temEntrada = !!this.pergunta().trim() || !!this.ticket() || this.anexos().length > 0;
     // No card unificado, exige escolher ao menos uma fonte (senao o backend recusa).
     if (this.ehConsultaProduto()) return temEntrada && this.temFonte();
     return temEntrada;
@@ -179,7 +179,8 @@ export class Agente implements OnInit {
     this.copiado.set(false);
     this.estado.set('processando');
 
-    this.api.analisarAgente(this.agenteId(), this.montarPayload(), this.ticket(), this.imagens()).subscribe({
+    const sep = separarAnexos(this.anexos());
+    this.api.analisarAgente(this.agenteId(), this.montarPayload(), this.ticket(), sep.imagens, sep.outros).subscribe({
       next: (resp) => {
         this.texto.set(limparReferenciasLocais(resp.texto));
         this.explicativa.set(resp.perfilResposta === 'explicativa');
@@ -236,7 +237,7 @@ export class Agente implements OnInit {
     this.caseIdAtual.set(null);
     this.copiado.set(false);
     this.ticket.set(null);
-    this.imagens.set([]);
+    this.anexos.set([]);
     this.estado.set('form');
   }
 

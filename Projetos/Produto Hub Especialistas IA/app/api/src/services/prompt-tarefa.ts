@@ -23,6 +23,56 @@ export interface CamposInformados {
   simulacao?: string;
   /** Tenant usado na simulacao interna. */
   tenantInterno?: string;
+  /** Ambiente interno usado na simulacao (base/versao). */
+  ambienteInterno?: string;
+  /** Simulacao interna realizada: 'sim' | 'nao' | ''. */
+  simulacaoRealizada?: string;
+  /** Se nao simulou: testes feitos e motivo. */
+  motivoNaoSimulou?: string;
+
+  // ---- Template de Incidente/Erro (opcionais, exceto artefato) ----
+  analistaResponsavel?: string;
+  resumo?: string;
+  artefato?: string;
+  /** Primitivas/chamadas, 1 por linha. */
+  chamadas?: string;
+  severidade?: string;
+  justificativaSeveridade?: string;
+  /** Passo a passo do cliente, 1 por linha. */
+  passos?: string;
+  motivoSemPassos?: string;
+  resultadoEsperado?: string;
+  /** Resultado obtido (em Documentacao: descricao do problema da documentacao). */
+  resultadoObtido?: string;
+  navegador?: string;
+  frequencia?: string;
+  desdeQuando?: string;
+  tentativas?: string;
+  dataHora?: string;
+  evidenciaNaoObtida?: string;
+  integracao?: string;
+  comportamentoIntegracao?: string;
+
+  // ---- Servico ----
+  origemProblema?: string;
+  servicoSolicitado?: string;
+  impactoOperacional?: string;
+  impactoLegal?: string;
+  impactoFinanceiro?: string;
+  impactoNegocio?: string;
+
+  // ---- Documentacao ----
+  novaDocumentacao?: string;
+  solucao?: string;
+  origem?: string;
+}
+
+/** "Rotulo: valor"; lista de varias linhas vira "Rotulo (1 por linha):" + itens "- x". Vazio some. */
+function linhaInformada(rotulo: string, valor?: string): string {
+  const v = (valor || '').trim();
+  if (!v) return '';
+  const itens = v.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  return itens.length > 1 ? `${rotulo}:\n${itens.map((i) => `- ${i}`).join('\n')}` : `${rotulo}: ${v}`;
 }
 
 export interface EntradaTarefa {
@@ -34,6 +84,8 @@ export interface EntradaTarefa {
   ticket?: string;
   /** Chamadas lidas do .har pelo Hub (ja sem tokens/valores). */
   chamadasHar?: string[];
+  /** Secao "ANEXOS ADICIONAIS" ja pronta (docx/xlsx/csv/txt/pdf lidos pelo Hub; mascarada e truncada). */
+  anexos?: string;
   /** Secao de imagens (indice + OCR) montada pelo coletor. */
   imagens?: string;
 }
@@ -157,6 +209,12 @@ export function montarPromptTarefa(e: EntradaTarefa): string {
       c.clienteCodigo && !(c.clienteNome || '').includes(c.clienteCodigo) && `Codigo do cliente: ${c.clienteCodigo}`,
       c.contexto && `Modulo: ${c.contexto}`,
       c.impacto && `Impacto: ${c.impacto}`,
+      linhaInformada('Origem do problema', c.origemProblema),
+      linhaInformada('Descricao do servico solicitado', c.servicoSolicitado),
+      linhaInformada('Impacto Operacional', c.impactoOperacional),
+      linhaInformada('Impacto Legal', c.impactoLegal),
+      linhaInformada('Impacto Financeiro', c.impactoFinanceiro),
+      linhaInformada('Impacto de Negocio', c.impactoNegocio),
     ].filter(Boolean).join('\n');
     return [
       'Voce e o agente Criador de Tarefas da Senior. Monte o RASCUNHO da tarefa de SERVICO que o analista',
@@ -171,6 +229,7 @@ export function montarPromptTarefa(e: EntradaTarefa): string {
       ...bloco('CHAMADAS LIDAS DO .HAR PELO HUB (F12; sem tokens e sem valores)', (e.chamadasHar ?? []).map((l) => `- ${l}`).join('\n')),
       ...bloco('RELATO / CONTEXTO DO ANALISTA', e.relato),
       ...bloco('TICKET DO ZENDESK', e.ticket),
+      e.anexos || '',
       e.imagens || '',
     ]
       .filter((l) => l !== '')
@@ -187,6 +246,30 @@ export function montarPromptTarefa(e: EntradaTarefa): string {
     c.contorno && `Contorno temporario: ${c.contorno}`,
     c.tenantInterno && `Tenant interno da simulacao: ${c.tenantInterno}`,
     c.paginaDocumentacao && `Pagina da documentacao: ${c.paginaDocumentacao}`,
+    linhaInformada('Analista tecnico responsavel', c.analistaResponsavel),
+    linhaInformada('Breve resumo do problema', c.resumo),
+    linhaInformada(e.tipo === 'documentacao' ? 'Artefatos a ajustar e local no sistema' : 'Artefato, rotina ou local', c.artefato),
+    linhaInformada('Primitivas/chamadas (1 por linha)', c.chamadas),
+    linhaInformada('Severidade selecionada', c.severidade),
+    linhaInformada('Justificativa da severidade', c.justificativaSeveridade),
+    linhaInformada('Passo a passo do cliente (1 por linha)', c.passos),
+    linhaInformada('Motivo de nao haver passo a passo', c.motivoSemPassos),
+    linhaInformada('Resultado esperado', c.resultadoEsperado),
+    linhaInformada(e.tipo === 'documentacao' ? 'Descricao do problema da documentacao' : 'Resultado obtido', c.resultadoObtido),
+    linhaInformada('Navegador', c.navegador),
+    linhaInformada('Frequencia', c.frequencia),
+    linhaInformada('Desde quando ocorre', c.desdeQuando),
+    linhaInformada('O que ja foi tentado e o resultado', c.tentativas),
+    linhaInformada('Data e horario aproximado', c.dataHora),
+    linhaInformada('Evidencia nao obtida e justificativa', c.evidenciaNaoObtida),
+    linhaInformada('Integracao envolvida', c.integracao),
+    linhaInformada('Comportamento esperado na integracao', c.comportamentoIntegracao),
+    c.simulacaoRealizada && `Simulacao interna realizada: ${c.simulacaoRealizada === 'sim' ? 'Sim' : 'Nao'}`,
+    linhaInformada('Ambiente interno da simulacao', c.ambienteInterno),
+    linhaInformada('Se nao simulou, testes feitos e motivo', c.motivoNaoSimulou),
+    linhaInformada('Nova documentacao/melhoria', c.novaDocumentacao),
+    linhaInformada('Solucao (conteudo correto)', c.solucao),
+    linhaInformada('Origem (numero da tarefa)', c.origem),
   ].filter(Boolean).join('\n');
 
   return [
@@ -239,6 +322,8 @@ export function montarPromptTarefa(e: EntradaTarefa): string {
     '   relata...", "o analista informa..."). Nao deduza causa, modulo ou versao que nao esteja escrito.',
     '14. Severidade, frequencia, desdeQuando, tentativas, navegador, ambiente, dataHora, integracao: SO se o',
     '   texto afirmar; senao "". evidencias: anexos e logs citados (ticket, prints, .har, contextId).',
+    '15. Campos do bloco CAMPOS INFORMADOS PELO ANALISTA (passos e chamadas, 1 por linha) sao fatos dele:',
+    '   mantenha o conteudo e ajuste so a redacao. "Simulacao interna realizada" Sim/Nao vale como esta.',
     '',
     ...(usaTemplateIncidente(e.tipo) ? ESPECIFICO_INCIDENTE(ROTULO_TIPO[e.tipo]) : ESPECIFICO_DOC),
     '',
@@ -250,6 +335,7 @@ export function montarPromptTarefa(e: EntradaTarefa): string {
     ...bloco('CHAMADAS LIDAS DO .HAR PELO HUB (F12; sem tokens e sem valores)', (e.chamadasHar ?? []).map((l) => `- ${l}`).join('\n')),
     ...bloco('RELATO / CONTEXTO DO ANALISTA', e.relato),
     ...bloco('TICKET DO ZENDESK', e.ticket),
+    e.anexos || '',
     e.imagens || '',
   ]
     .filter((l) => l !== '')
